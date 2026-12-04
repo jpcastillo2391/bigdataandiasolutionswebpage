@@ -1,0 +1,119 @@
+{
+  "lang": "en",
+  "brand": "Big Data & IA Solutions",
+  "legal": "Soluciones de Inteligencia y Datos Avanzados, S.A.",
+  "switch": "Español",
+  "nav": {"index": "Home", "servicios": "Services", "casos": "Case studies", "demo": "Live demo", "nosotros": "About us", "contacto": "Contact"},
+  "cta_quote": "Request a quote",
+  "cta_call": "Book a call",
+  "cta_wa": "WhatsApp",
+  "wa_hello": "Hi, I'd like to learn more about your data and AI services.",
+  "titles": {"index": "Data and AI for your business", "servicios": "Services", "casos": "Case studies", "demo": "Live demo", "nosotros": "About us", "contacto": "Contact and quote"},
+  "desc": "Data architecture, ETL, cloud, executive dashboards, machine learning and LLMs for companies in Central America and worldwide.",
+
+  "home": {
+    "h1": "We turn your data into decisions and AI that works for your business",
+    "lead": "We design, build and run cloud data platforms, executive dashboards and AI solutions, from architecture to training your team.",
+    "stats": [["10+ years", "in data engineering and architecture"], ["AWS + Azure", "Databricks, Fabric and Snowflake"], ["−70%", "data delivery latency in past projects"], ["2M+", "records per week in critical environments"]],
+    "pillars_h": "From raw data to decisions",
+    "pillars_p": "Three layers, one team accountable for making them work together.",
+    "pillars": [["Data", "We integrate your sources (ERP, databases, APIs, files) into a reliable cloud platform."], ["Analytics", "Executive dashboards and KPIs leadership uses to decide every week."], ["Intelligence", "Machine learning models and LLM assistants built on your own data."]],
+    "more": "See all services",
+    "cases_h": "Results from our team",
+    "cases_more": "See case studies",
+    "demo_h": "Try it before you hire us",
+    "demo_p": "Explore a sample executive dashboard and chat with a demo AI assistant.",
+    "demo_btn": "Open live demo"
+  },
+
+  "services_h": "What we do",
+  "services_p": "Six service lines covering the full data lifecycle, from source to AI model.",
+  "services": [
+    {"icon": "arch", "c": "#ff2e4d", "t": "Data architecture and strategy", "l": ["Data architecture advisory: Medallion lakehouse, Data Warehouse and data marts", "Assessment and modernization roadmap", "Data governance, quality and security", "Dimensional modeling and semantic layers"]},
+    {"icon": "etl", "c": "#e0338f", "t": "Engineering, ETL and integrations", "l": ["ETL/ELT design and cross-platform integrations (APIs, ERP/SAP, files, databases)", "Initial and incremental (CDC) loads", "Legacy ETL migration (SSIS, Informatica) to the cloud", "Real-time or batch processing"]},
+    {"icon": "dash", "c": "#b13bff", "t": "Executive dashboards and analytics", "l": ["Executive dashboards and corporate metrics in Power BI and Tableau", "KPI definitions that fit your data", "Corporate and business data analysis", "Commercial analytics: promotions, elasticities and revenue"]},
+    {"icon": "ai", "c": "#8a4bff", "t": "Machine learning and AI", "l": ["Forecasting, classification and segmentation models", "Computer vision and applied robotics", "MLOps: model deployment, monitoring and versioning", "Intelligent process automation"]},
+    {"icon": "llm", "c": "#5a63ff", "t": "LLMs and generative AI", "l": ["Assistants and agents over your company's documents and data (RAG)", "LLM integration in the cloud or on-premise", "Privacy and control of sensitive data", "Integration with your systems and workflows"]},
+    {"icon": "edu", "c": "#2f7bff", "t": "Cloud, DevOps and training", "l": ["Platforms on Azure, AWS, Fabric and Databricks with CI/CD", "Training by level: executive, analyst and engineer", "L2/L3 support, monitoring and SLAs", "Cloud cost optimization"]}
+  ],
+  "quote_this": "Quote this service",
+  "process_h": "How we work",
+  "process_p": "Short, measurable deliveries with your team involved from day one.",
+  "steps": [["Assessment", "We understand goals, sources and data maturity."], ["Architecture", "We design the solution, its cost and the delivery plan."], ["Build", "We develop in iterations with CI/CD and testing."], ["Adoption", "We train your team and document everything."], ["Operation", "Monitoring, support and continuous improvement."]],
+  "stack_h": "Technologies we master",
+  "stack": ["Azure Data Factory", "Databricks", "Microsoft Fabric", "Synapse", "AWS Glue", "Redshift", "Snowflake", "Airflow", "Kafka", "PySpark", "Power BI", "Tableau", "Denodo", "SAP", "MLflow", "scikit-learn", "PyTorch", "Docker", "Kubernetes", "GitHub Actions", "Azure DevOps"],
+
+  "cases_h": "Case studies",
+  "cases_p": "Projects delivered by members of our team. Client names are omitted for confidentiality.",
+  "case_lbl": ["Challenge", "Solution", "Result"],
+  "cases": [
+    {"sector": "Multilateral development bank", "t": "Portfolio dashboard for the Board of Directors", "m": "1 view", "ml": "certified portfolio view", "p": "The Board needed to track open programs, approved amounts, expected disbursements and progress by country, and reporting was manual.", "s": "Star-schema data mart with KPIs agreed with the business, and executive dashboards in Power BI.", "r": "Directors now use a single certified view of the portfolio instead of manual reports.", "tags": ["Power BI", "Star schema", "KPIs"]},
+    {"sector": "Health insurance", "t": "Migration of a critical Data Warehouse", "m": "~30", "ml": "databases migrated", "p": "Move a Data Warehouse with thousands of tables between data centers without interrupting 24/7 operations.", "s": "Phased migration: inventory, prioritization, execution plans, validation and stabilization.", "r": "Migration completed with minimal disruption, processing about 2 million records per week.", "tags": ["SQL Server", "SSIS", "Azure Synapse"]},
+    {"sector": "Multinational manufacturer", "t": "Replacing a licensed replication tool", "m": "0", "ml": "third-party licenses after the switch", "p": "A third-party replication tool brought licensing costs and little control.", "s": "Metadata-driven ingestion framework in Azure Data Factory with parameterized, reusable pipelines and centralized monitoring.", "r": "The tool was decommissioned and the team gained operational control and alerting in one place.", "tags": ["Azure Data Factory", "Metadata-driven", "Log Analytics"]},
+    {"sector": "Corporate services", "t": "Near-real-time data for operations", "m": "−70%", "ml": "delivery latency", "p": "Operations reports days behind, fed by APIs, spreadsheets and SharePoint.", "s": "Medallion architecture on AWS and Snowflake orchestrated with Airflow, with automated source synchronization.", "r": "Delivery latency dropped 70% and reporting became near real time.", "tags": ["AWS", "Snowflake", "Airflow"]},
+    {"sector": "Consumer goods", "t": "Promotion and revenue analytics", "m": "Q40M", "ml": "in investment analyzed", "p": "There was no clear view of the real return on promotions, discounts and combos.", "s": "Price elasticity models and promotion impact dashboards in Databricks and Power BI.", "r": "The analysis supported reallocating about Q40 million in commercial investment.", "tags": ["Databricks", "PySpark", "Elasticities"]},
+    {"sector": "Banking", "t": "Data mart for a loyalty program", "m": "1", "ml": "analytical foundation for the program", "p": "Integrate customer, card, points and redemption data from core banking under strict confidentiality rules.", "s": "Pipelines in Azure Data Factory and Databricks feeding a Microsoft Fabric data mart.", "r": "The program has a governed analytical foundation for its reporting.", "tags": ["Microsoft Fabric", "Databricks", "Governance"]}
+  ],
+
+  "demo_h": "Live demo",
+  "demo_p": "Two examples of what we build. All data is fictitious.",
+  "dash": {"h": "Executive sales dashboard", "note": "Sample data", "region": "Region", "all": "All", "regions": ["Guatemala", "El Salvador", "Honduras", "Costa Rica"], "k": ["Year-to-date sales", "Growth", "Margin", "Next-quarter forecast"], "trend": "Monthly sales and forecast", "actual": "Actual", "forecast": "Forecast", "by": "Sales by category", "cats": ["Beverages", "Snacks", "Dairy", "Cleaning", "Personal care"], "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "unit": "USD thousands"},
+  "bot": {
+    "h": "AI assistant",
+    "note": "Demo with predefined answers. In a real project we connect it to an LLM with your company's documents.",
+    "hello": "Hi, I'm the Big Data & IA Solutions assistant. Ask me about services, timelines, costs or how to get started.",
+    "ph": "Type your question…",
+    "send": "Send",
+    "chips": ["What services do you offer?", "How much does a dashboard cost?", "How long does a project take?", "Can you build a chatbot on our documents?"],
+    "fallback": "Good question. It's best to look at your specific case: request a quote or book a call on the Contact tab.",
+    "kb": [
+      [["service", "offer", "do you do"], "We work in six lines: data architecture, ETL and integrations, executive dashboards, machine learning, LLMs and generative AI, and cloud with training. They're all on the Services tab."],
+      [["cost", "price", "budget", "dashboard"], "It depends on the data sources and number of KPIs. After an assessment session we send a proposal with scope, timeline and investment."],
+      [["long", "time", "week", "timeline"], "A first dashboard or pipeline is usually delivered in a few weeks. We work in short iterations so you see progress from the start."],
+      [["chatbot", "document", "llm", "gpt", "rag", "assistant"], "Yes. We build assistants that answer from your manuals, policies and data (RAG), in the cloud or on your own servers, with privacy in mind."],
+      [["cloud", "azure", "aws", "fabric", "databricks"], "We work with Azure, AWS, Microsoft Fabric, Databricks and Snowflake, with continuous integration and deployment."],
+      [["train", "course", "workshop"], "We train by level: executives (using data to decide), analysts (Power BI, SQL) and engineers (cloud, pipelines, AI)."],
+      [["start", "contact", "quote", "call"], "You can request a quote or book a call on the Contact tab, or message us on WhatsApp."]
+    ]
+  },
+
+  "about_h": "Our team",
+  "about_p": "Data and artificial intelligence under one roof.",
+  "people": [
+    {"n": "José Pablo Castillo Rodas, MSc", "r": "Co-founder · Cloud Data Architect", "p": ["10+ years designing enterprise data platforms, migrating Data Warehouses and legacy ETL to the cloud, and leading teams of 10 to 35 people.", "Mechatronics Engineer, MSc in Business Intelligence & Data Analytics and MBA in Financial Services. Accredited Databricks Platform Architect on Azure and AWS."], "tags": ["Azure Data Factory", "Databricks", "Microsoft Fabric", "AWS", "Power BI", "Denodo", "PySpark", "MLflow"]},
+    {"n": "Juan Fernando Medrano, Eng.", "r": "Co-founder · AI and Robotics Engineer", "p": ["Specialist in artificial intelligence and robotics, focused on bringing AI models, vision and automation to real business problems.", "Leads the AI models, LLMs and intelligent automation lines."], "tags": ["Machine Learning", "LLMs", "Robotics", "Automation"]}
+  ],
+  "sectors_h": "Sectors where we have experience",
+  "sectors": ["Banking and finance", "Multilateral development banking", "Health insurance", "Retail and consumer goods", "Restaurants and franchises", "Logistics and industry", "Loyalty programs"],
+  "values_h": "How we work with you",
+  "values": [["Transparency", "Scope, cost and progress always visible."], ["Measurable delivery", "Every iteration ends in something you can use."], ["Your team grows", "We document and train so you don't depend on us."]],
+
+  "contact": {
+    "h": "Let's talk about your project",
+    "p": "Request a quote or book a 45-minute assessment call.",
+    "tab_quote": "Request a quote",
+    "tab_call": "Book a call",
+    "signin_h": "Sign in to fill this faster",
+    "signin_p": "With your Google account we fill in your name and email automatically.",
+    "signed": "Signed in as",
+    "signout": "Sign out",
+    "f_you": "Your details", "f_name": "Full name", "f_company": "Company", "f_email": "Email", "f_phone": "Phone / WhatsApp", "f_role": "Job title", "f_country": "Country", "country_default": "",
+    "f_services": "Services of interest", "f_project": "Your project", "f_budget": "Estimated budget (USD)", "budgets": ["To be defined", "Under 5,000", "5,000 – 15,000", "15,000 – 50,000", "Over 50,000"],
+    "f_when": "When would you like to start?", "whens": ["As soon as possible", "In 1 to 3 months", "In 3 to 6 months", "Just exploring"],
+    "f_detail": "Describe your needs", "f_detail_ph": "E.g.: Our sales data lives in SAP and Excel and we want a daily-updated executive dashboard in Power BI.",
+    "send": "Send quote request", "sending": "Sending…", "send_wa": "Send via WhatsApp",
+    "privacy": "Your data is only used to answer this request.",
+    "next_h": "What happens next?", "next": ["We review your request and reach out to schedule a call.", "45-minute assessment session.", "We send a proposal with scope, timeline and investment."],
+    "direct": "Prefer to write to us directly?",
+    "call_fallback": "Online booking is coming soon. Meanwhile, message us on WhatsApp or email and we'll set up the call.",
+    "js": {
+      "missing": "Please complete", "name": "your name", "company": "the company", "email": "a valid email", "services": "at least one service", "detail": "a description (20 characters minimum)",
+      "ok": "Thank you, {name}! We received your request and will reply to {email}.",
+      "fail": "We couldn't send the form. You can send it <a href=\"{mail}\">by email</a> or with the WhatsApp button; your details are already included.",
+      "subject": "New quote request", "title": "Quote request",
+      "lbl": {"name": "Name", "company": "Company", "role": "Job title", "email": "Email", "phone": "Phone", "country": "Country", "services": "Services", "budget": "Budget", "when": "Start", "verified": "Email verified with Google"}
+    }
+  },
+
+  "foot": {"h": "Ready to turn your data into results?", "p": "Tell us your challenge. On a call we'll show you how we'd solve it.", "loc": "Guatemala · remote service across the region", "rights": "All rights reserved."}
+}

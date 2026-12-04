@@ -1,0 +1,551 @@
+{
+ "lang": "es",
+ "brand": "Big Data & IA Solutions",
+ "legal": "Soluciones de Inteligencia y Datos Avanzados, S.A.",
+ "switch": "English",
+ "nav": {
+  "index": "Inicio",
+  "servicios": "Servicios",
+  "casos": "Casos de éxito",
+  "demo": "Demo en vivo",
+  "nosotros": "Nosotros",
+  "contacto": "Contacto"
+ },
+ "cta_quote": "Solicitar cotización",
+ "cta_call": "Agendar llamada",
+ "cta_wa": "WhatsApp",
+ "wa_hello": "Hola, me interesa conocer más sobre sus servicios de datos e IA.",
+ "titles": {
+  "index": "Datos e IA para su negocio",
+  "servicios": "Servicios",
+  "casos": "Casos de éxito",
+  "demo": "Demo en vivo",
+  "nosotros": "Nosotros",
+  "contacto": "Contacto y cotización"
+ },
+ "desc": "Arquitectura de datos, ETL, nube, tableros directivos, machine learning y LLMs para empresas en Centroamérica y el mundo.",
+ "home": {
+  "h1": "Convertimos sus datos en decisiones e inteligencia artificial que trabaja para su negocio",
+  "lead": "Diseñamos, construimos y operamos plataformas de datos en la nube, tableros directivos y soluciones de IA, desde la arquitectura hasta la capacitación de su equipo.",
+  "stats": [
+   [
+    "10+ años",
+    "en ingeniería y arquitectura de datos"
+   ],
+   [
+    "AWS + Azure",
+    "Databricks, Fabric y Snowflake"
+   ],
+   [
+    "−70%",
+    "latencia de entrega de datos en proyectos previos"
+   ],
+   [
+    "2M+",
+    "registros por semana en entornos críticos"
+   ]
+  ],
+  "pillars_h": "Del dato crudo a la decisión",
+  "pillars_p": "Tres capas, un solo equipo responsable de que funcionen juntas.",
+  "pillars": [
+   [
+    "Datos",
+    "Integramos sus fuentes (ERP, bases de datos, APIs, archivos) en una plataforma confiable en la nube."
+   ],
+   [
+    "Analítica",
+    "Tableros directivos y KPIs que la dirección usa para decidir cada semana."
+   ],
+   [
+    "Inteligencia",
+    "Modelos de machine learning y asistentes con LLMs sobre sus propios datos."
+   ]
+  ],
+  "more": "Ver todos los servicios",
+  "cases_h": "Resultados de nuestro equipo",
+  "cases_more": "Ver casos de éxito",
+  "demo_h": "Pruébelo antes de contratar",
+  "demo_p": "Explore un tablero directivo de ejemplo y converse con un asistente de IA de demostración.",
+  "demo_btn": "Abrir demo en vivo"
+ },
+ "services_h": "Lo que hacemos",
+ "services_p": "Seis líneas de servicio que cubren el ciclo completo del dato, de la fuente al modelo de IA.",
+ "services": [
+  {
+   "icon": "arch",
+   "c": "#ff2e4d",
+   "t": "Arquitectura y estrategia de datos",
+   "l": [
+    "Asesoría en arquitectura de datos: lakehouse Medallion, Data Warehouse y data marts",
+    "Diagnóstico y hoja de ruta de modernización",
+    "Gobierno, calidad y seguridad de datos",
+    "Modelado dimensional y capas semánticas"
+   ]
+  },
+  {
+   "icon": "etl",
+   "c": "#e0338f",
+   "t": "Ingeniería, ETL e integraciones",
+   "l": [
+    "Diseño de ETL/ELT e integraciones entre plataformas (APIs, ERP/SAP, archivos, bases de datos)",
+    "Cargas iniciales e incrementales (CDC)",
+    "Migración de ETL legados (SSIS, Informatica) a la nube",
+    "Procesamiento en tiempo real o por lotes"
+   ]
+  },
+  {
+   "icon": "dash",
+   "c": "#b13bff",
+   "t": "Tableros directivos y analítica",
+   "l": [
+    "Tableros directivos y métricas corporativas en Power BI y Tableau",
+    "Definición de KPIs acordes a sus datos",
+    "Análisis de datos corporativos y de negocio",
+    "Analítica comercial: promociones, elasticidades y revenue"
+   ]
+  },
+  {
+   "icon": "ai",
+   "c": "#8a4bff",
+   "t": "Machine Learning e IA",
+   "l": [
+    "Modelos de pronóstico, clasificación y segmentación",
+    "Visión por computadora y robótica aplicada",
+    "MLOps: despliegue, monitoreo y versionado de modelos",
+    "Automatización inteligente de procesos"
+   ]
+  },
+  {
+   "icon": "llm",
+   "c": "#5a63ff",
+   "t": "LLMs e IA generativa",
+   "l": [
+    "Asistentes y agentes sobre los documentos y datos de su empresa (RAG)",
+    "Integración de LLMs en la nube u on-premise",
+    "Privacidad y control de datos sensibles",
+    "Integración con sus sistemas y flujos de trabajo"
+   ]
+  },
+  {
+   "icon": "edu",
+   "c": "#2f7bff",
+   "t": "Nube, DevOps y capacitación",
+   "l": [
+    "Plataformas en Azure, AWS, Fabric y Databricks con CI/CD",
+    "Capacitación por niveles: directivo, analista e ingeniero",
+    "Soporte L2/L3, monitoreo y SLAs",
+    "Optimización de costos en la nube"
+   ]
+  }
+ ],
+ "quote_this": "Cotizar este servicio",
+ "process_h": "Cómo trabajamos",
+ "process_p": "Entregas cortas y medibles, con su equipo involucrado desde el primer día.",
+ "steps": [
+  [
+   "Diagnóstico",
+   "Entendemos objetivos, fuentes y madurez de datos."
+  ],
+  [
+   "Arquitectura",
+   "Diseñamos la solución, el costo y el plan de entrega."
+  ],
+  [
+   "Construcción",
+   "Desarrollamos por iteraciones con CI/CD y pruebas."
+  ],
+  [
+   "Adopción",
+   "Capacitamos a su equipo y documentamos todo."
+  ],
+  [
+   "Operación",
+   "Monitoreo, soporte y mejora continua."
+  ]
+ ],
+ "stack_h": "Tecnologías que dominamos",
+ "stack": [
+  "Azure Data Factory",
+  "Databricks",
+  "Microsoft Fabric",
+  "Synapse",
+  "AWS Glue",
+  "Redshift",
+  "Snowflake",
+  "Airflow",
+  "Kafka",
+  "PySpark",
+  "Power BI",
+  "Tableau",
+  "Denodo",
+  "SAP",
+  "MLflow",
+  "scikit-learn",
+  "PyTorch",
+  "Docker",
+  "Kubernetes",
+  "GitHub Actions",
+  "Azure DevOps"
+ ],
+ "cases_h": "Casos de éxito",
+ "cases_p": "Proyectos realizados por los miembros de nuestro equipo. Omitimos los nombres de los clientes por confidencialidad.",
+ "case_lbl": [
+  "Reto",
+  "Solución",
+  "Resultado"
+ ],
+ "cases": [
+  {
+   "sector": "Banca multilateral",
+   "t": "Tablero de portafolio para la Junta Directiva",
+   "m": "1 vista",
+   "ml": "certificada del portafolio",
+   "p": "La Junta necesitaba seguir programas abiertos, montos aprobados, desembolsos esperados y avance por país, y el reporte era manual.",
+   "s": "Data mart en modelo estrella con KPIs acordados con negocio y tableros directivos en Power BI.",
+   "r": "Los directores consultan una sola vista certificada del portafolio en lugar de reportes manuales.",
+   "tags": [
+    "Power BI",
+    "Modelo estrella",
+    "KPIs"
+   ]
+  },
+  {
+   "sector": "Seguros de salud",
+   "t": "Migración de un Data Warehouse crítico",
+   "m": "~30",
+   "ml": "bases de datos migradas",
+   "p": "Mover un Data Warehouse de miles de tablas entre centros de datos sin interrumpir la operación 24/7.",
+   "s": "Migración por fases: inventario, priorización, planes de ejecución, validación y estabilización.",
+   "r": "Migración completada con interrupción mínima, procesando alrededor de 2 millones de registros por semana.",
+   "tags": [
+    "SQL Server",
+    "SSIS",
+    "Azure Synapse"
+   ]
+  },
+  {
+   "sector": "Industria multinacional",
+   "t": "Reemplazo de una herramienta de replicación con licencia",
+   "m": "0",
+   "ml": "licencias de terceros tras el cambio",
+   "p": "Una herramienta de replicación de terceros generaba costos de licencia y poco control.",
+   "s": "Framework de ingesta en Azure Data Factory guiado por metadatos, con pipelines parametrizados y reutilizables y monitoreo centralizado.",
+   "r": "Se dio de baja la herramienta y el equipo ganó control operativo y alertas en un solo lugar.",
+   "tags": [
+    "Azure Data Factory",
+    "Metadata-driven",
+    "Log Analytics"
+   ]
+  },
+  {
+   "sector": "Servicios corporativos",
+   "t": "Datos casi en tiempo real para operaciones",
+   "m": "−70%",
+   "ml": "latencia de entrega",
+   "p": "Reportes de operaciones con días de retraso, alimentados por APIs, hojas de cálculo y SharePoint.",
+   "s": "Arquitectura Medallion en AWS y Snowflake con orquestación en Airflow y sincronización automática de fuentes.",
+   "r": "La latencia de entrega bajó 70% y los reportes pasaron a ser casi en tiempo real.",
+   "tags": [
+    "AWS",
+    "Snowflake",
+    "Airflow"
+   ]
+  },
+  {
+   "sector": "Consumo masivo",
+   "t": "Analítica de promociones y revenue",
+   "m": "Q40M",
+   "ml": "en inversión analizada",
+   "p": "No había claridad del retorno real de promociones, descuentos y combos.",
+   "s": "Modelos de elasticidad de precios y tableros de impacto promocional en Databricks y Power BI.",
+   "r": "Los análisis respaldaron la reasignación de inversión comercial por alrededor de Q40 millones.",
+   "tags": [
+    "Databricks",
+    "PySpark",
+    "Elasticidades"
+   ]
+  },
+  {
+   "sector": "Banca",
+   "t": "Data mart para un programa de lealtad",
+   "m": "1",
+   "ml": "base analítica para el programa",
+   "p": "Integrar datos de clientes, tarjetas, puntos y canjes desde el core bancario, con reglas estrictas de confidencialidad.",
+   "s": "Pipelines en Azure Data Factory y Databricks hacia un data mart en Microsoft Fabric.",
+   "r": "El programa cuenta con una base analítica gobernada para sus reportes.",
+   "tags": [
+    "Microsoft Fabric",
+    "Databricks",
+    "Gobierno"
+   ]
+  }
+ ],
+ "demo_h": "Demo en vivo",
+ "demo_p": "Dos ejemplos de lo que construimos. Todos los datos son ficticios.",
+ "dash": {
+  "h": "Tablero directivo de ventas",
+  "note": "Datos de ejemplo",
+  "region": "Región",
+  "all": "Todas",
+  "regions": [
+   "Guatemala",
+   "El Salvador",
+   "Honduras",
+   "Costa Rica"
+  ],
+  "k": [
+   "Ventas del año",
+   "Crecimiento",
+   "Margen",
+   "Pronóstico próximo trimestre"
+  ],
+  "trend": "Ventas mensuales y pronóstico",
+  "actual": "Real",
+  "forecast": "Pronóstico",
+  "by": "Ventas por categoría",
+  "cats": [
+   "Bebidas",
+   "Snacks",
+   "Lácteos",
+   "Limpieza",
+   "Cuidado personal"
+  ],
+  "months": [
+   "Ene",
+   "Feb",
+   "Mar",
+   "Abr",
+   "May",
+   "Jun",
+   "Jul",
+   "Ago",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dic"
+  ],
+  "unit": "USD miles"
+ },
+ "bot": {
+  "h": "Asistente de IA",
+  "note": "Demo con respuestas predefinidas. En un proyecto real lo conectamos a un LLM con los documentos de su empresa.",
+  "hello": "Hola, soy el asistente de Big Data & IA Solutions. Pregúnteme por servicios, tiempos, costos o cómo empezar.",
+  "ph": "Escriba su pregunta…",
+  "send": "Enviar",
+  "chips": [
+   "¿Qué servicios ofrecen?",
+   "¿Cuánto cuesta un tablero?",
+   "¿Cuánto tarda un proyecto?",
+   "¿Pueden hacer un chatbot con nuestros documentos?"
+  ],
+  "fallback": "Buena pregunta. Lo mejor es verlo con su caso concreto: puede solicitar una cotización o agendar una llamada en la pestaña Contacto.",
+  "kb": [
+   [
+    [
+     "servicio",
+     "hacen",
+     "ofrecen"
+    ],
+    "Trabajamos en seis líneas: arquitectura de datos, ETL e integraciones, tableros directivos, machine learning, LLMs e IA generativa, y nube con capacitación. Todas aparecen en la pestaña Servicios."
+   ],
+   [
+    [
+     "cuesta",
+     "precio",
+     "costo",
+     "presupuesto",
+     "tablero"
+    ],
+    "Depende de las fuentes de datos y del número de indicadores. Tras una sesión de diagnóstico le enviamos una propuesta con alcance, tiempos e inversión."
+   ],
+   [
+    [
+     "tarda",
+     "tiempo",
+     "semana",
+     "plazo"
+    ],
+    "Un primer tablero o pipeline suele entregarse en pocas semanas. Trabajamos por iteraciones cortas para que vea avances desde el inicio."
+   ],
+   [
+    [
+     "chatbot",
+     "documento",
+     "llm",
+     "gpt",
+     "rag",
+     "asistente"
+    ],
+    "Sí. Construimos asistentes que responden con base en sus manuales, políticas y datos (RAG), en la nube o en sus propios servidores, cuidando la privacidad."
+   ],
+   [
+    [
+     "nube",
+     "azure",
+     "aws",
+     "fabric",
+     "databricks"
+    ],
+    "Trabajamos con Azure, AWS, Microsoft Fabric, Databricks y Snowflake, con integración y despliegue continuos."
+   ],
+   [
+    [
+     "capacit",
+     "curso",
+     "entren"
+    ],
+    "Damos capacitación por niveles: directivos (cómo usar datos para decidir), analistas (Power BI, SQL) e ingenieros (nube, pipelines, IA)."
+   ],
+   [
+    [
+     "empez",
+     "inici",
+     "contact",
+     "cotiz",
+     "llamada"
+    ],
+    "Puede solicitar una cotización o agendar una llamada en la pestaña Contacto, o escribirnos por WhatsApp."
+   ]
+  ]
+ },
+ "about_h": "Nuestro equipo",
+ "about_p": "Datos e inteligencia artificial bajo un mismo techo.",
+ "people": [
+  {
+   "n": "MSc. José Pablo Castillo Rodas",
+   "r": "Cofundador · Cloud Data Architect",
+   "p": [
+    "Más de 10 años diseñando plataformas de datos empresariales, migrando Data Warehouses y ETL legados a la nube y liderando equipos de 10 a 35 personas.",
+    "Ingeniero en Mecatrónica, MSc. en Business Intelligence & Data Analytics y MBA en Servicios Financieros. Acreditado como Databricks Platform Architect en Azure y AWS."
+   ],
+   "tags": [
+    "Azure Data Factory",
+    "Databricks",
+    "Microsoft Fabric",
+    "AWS",
+    "Power BI",
+    "Denodo",
+    "PySpark",
+    "MLflow"
+   ]
+  },
+  {
+   "n": "Ing. Juan Fernando Medrano",
+   "r": "Cofundador · Ingeniero en IA y Robótica",
+   "p": [
+    "Especialista en inteligencia artificial y robótica, enfocado en llevar modelos de IA, visión y automatización a problemas reales de negocio.",
+    "Lidera las líneas de modelos de IA, LLMs y automatización inteligente."
+   ],
+   "tags": [
+    "Machine Learning",
+    "LLMs",
+    "Robótica",
+    "Automatización"
+   ]
+  }
+ ],
+ "sectors_h": "Sectores donde tenemos experiencia",
+ "sectors": [
+  "Banca y finanzas",
+  "Banca multilateral de desarrollo",
+  "Seguros de salud",
+  "Retail y consumo masivo",
+  "Restaurantes y franquicias",
+  "Logística e industria",
+  "Programas de lealtad"
+ ],
+ "values_h": "Cómo somos",
+ "values": [
+  [
+   "Transparencia",
+   "Alcance, costo y avance siempre visibles."
+  ],
+  [
+   "Entrega medible",
+   "Cada iteración termina en algo que usted puede usar."
+  ],
+  [
+   "Su equipo crece",
+   "Documentamos y capacitamos para que no dependa de nosotros."
+  ]
+ ],
+ "contact": {
+  "h": "Hablemos de su proyecto",
+  "p": "Solicite una cotización o agende una llamada de diagnóstico de 45 minutos.",
+  "tab_quote": "Solicitar cotización",
+  "tab_call": "Agendar llamada",
+  "signin_h": "Inicie sesión para completar más rápido",
+  "signin_p": "Con su cuenta de Google llenamos su nombre y correo automáticamente.",
+  "signed": "Sesión iniciada como",
+  "signout": "Cerrar sesión",
+  "f_you": "Sus datos",
+  "f_name": "Nombre completo",
+  "f_company": "Empresa",
+  "f_email": "Correo",
+  "f_phone": "Teléfono / WhatsApp",
+  "f_role": "Cargo",
+  "f_country": "País",
+  "country_default": "Guatemala",
+  "f_services": "Servicios de interés",
+  "f_project": "Su proyecto",
+  "f_budget": "Presupuesto estimado (USD)",
+  "budgets": [
+   "Por definir",
+   "Menos de 5,000",
+   "5,000 – 15,000",
+   "15,000 – 50,000",
+   "Más de 50,000"
+  ],
+  "f_when": "¿Cuándo desea iniciar?",
+  "whens": [
+   "Lo antes posible",
+   "En 1 a 3 meses",
+   "En 3 a 6 meses",
+   "Solo estoy explorando"
+  ],
+  "f_detail": "Describa su necesidad",
+  "f_detail_ph": "Ej.: Tenemos ventas en SAP y Excel y queremos un tablero directivo en Power BI actualizado a diario.",
+  "send": "Enviar cotización",
+  "sending": "Enviando…",
+  "send_wa": "Enviar por WhatsApp",
+  "privacy": "Sus datos solo se usan para responder esta solicitud.",
+  "next_h": "¿Qué sigue?",
+  "next": [
+   "Revisamos su solicitud y le escribimos para agendar una llamada.",
+   "Sesión de diagnóstico de 45 minutos.",
+   "Le enviamos la propuesta con alcance, tiempos e inversión."
+  ],
+  "direct": "¿Prefiere escribirnos directo?",
+  "call_fallback": "La agenda en línea estará disponible pronto. Mientras tanto, escríbanos por WhatsApp o correo y coordinamos la llamada.",
+  "js": {
+   "missing": "Falta completar",
+   "name": "su nombre",
+   "company": "la empresa",
+   "email": "un correo válido",
+   "services": "al menos un servicio",
+   "detail": "una descripción (mínimo 20 caracteres)",
+   "ok": "¡Gracias, {name}! Recibimos su solicitud y le responderemos a {email}.",
+   "fail": "No pudimos enviar el formulario. Puede enviarlo <a href=\"{mail}\">por correo</a> o con el botón de WhatsApp; sus datos ya van incluidos.",
+   "subject": "Nueva cotización",
+   "title": "Solicitud de cotización",
+   "lbl": {
+    "name": "Nombre",
+    "company": "Empresa",
+    "role": "Cargo",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "country": "País",
+    "services": "Servicios",
+    "budget": "Presupuesto",
+    "when": "Inicio",
+    "verified": "Correo verificado con Google"
+   }
+  }
+ },
+ "foot": {
+  "h": "¿Listos para convertir sus datos en resultados?",
+  "p": "Cuéntenos su reto. En una llamada le decimos cómo lo resolveríamos.",
+  "loc": "Guatemala · servicio remoto en toda la región",
+  "rights": "Todos los derechos reservados."
+ }
+}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="band">
+  <div class="wrap">
+    <h1 class="page-h">{{ c.about_h }}</h1>
+    <p class="lead">{{ c.about_p }}</p>
+    <div class="grid2" style="margin-top:32px">
+      {% for p in c.people %}
+      <article class="card person">
+        <h3>{{ p.n }}</h3>
+        <div class="role grad">{{ p.r }}</div>
+        {% for x in p.p %}<p>{{ x }}</p>{% endfor %}
+        <div class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.values_h }}</h2></div>
+    <div class="grid3">{% for t, d in c["values"] %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.sectors_h }}</h2></div>
+    <div class="chips">{% for s in c.sectors %}<span>{{ s }}</span>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

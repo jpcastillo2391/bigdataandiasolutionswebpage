@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+<section class="band">
+  <div class="wrap intro">
+    <div>
+      <h1>{{ c.home.h1 }}</h1>
+      <p class="lead">{{ c.home.lead }}</p>
+      <div class="actions">
+        <a class="btn btn-p" href="contacto.html">{{ c.cta_quote }}</a>
+        <a class="btn btn-o" href="demo.html">{{ c.home.demo_btn }}</a>
+      </div>
+    </div>
+    <div class="stats">
+      {% for v, l in c.home.stats %}<div class="card stat"><b class="grad">{{ v }}</b><span>{{ l }}</span></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.home.pillars_h }}</h2><p>{{ c.home.pillars_p }}</p></div>
+    <div class="grid3">
+      {% for t, d in c.home.pillars %}<div class="card pillar"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.services_h }}</h2><a class="btn btn-o btn-sm" href="servicios.html">{{ c.home.more }} →</a></div>
+    <div class="grid3 svc">{% for s in c.services %}{{ m.service(s, c, 2) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.home.cases_h }}</h2><a class="btn btn-o btn-sm" href="casos.html">{{ c.home.cases_more }} →</a></div>
+    <div class="grid3">{% for k in c.cases[:3] %}{{ m.case(k, c) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:clamp(22px,3vw,36px)">
+    <div><h2 style="font-size:clamp(24px,3vw,34px)">{{ c.home.demo_h }}</h2><p class="lead" style="margin-top:8px">{{ c.home.demo_p }}</p></div>
+    <a class="btn btn-p" href="demo.html">{{ c.home.demo_btn }} →</a>
+  </div>
+</section>
+{% endblock %}

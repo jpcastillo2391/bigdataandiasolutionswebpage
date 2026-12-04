@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block head %}
+<style>
+.dash-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.dash-top h2{font-size:clamp(22px,2.6vw,28px)}
+.pill{font-size:13px;color:#ffd3da;border:1px solid var(--red);border-radius:99px;padding:3px 10px;margin-left:8px;vertical-align:middle;font-family:Inter,sans-serif;font-weight:500;letter-spacing:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px Inter,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{color:#fff;background:rgba(177,59,255,.2);border-color:var(--vio)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:rgba(7,11,36,.6);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi b{display:block;font:700 clamp(20px,2.2vw,26px)/1.2 Poppins,sans-serif;white-space:nowrap;margin-top:4px}
+.kpi em{font-style:normal;font-size:13px}
+.up{color:var(--ok)}.down{color:var(--red)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+.panel{background:rgba(7,11,36,.6);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel h3{font-size:15px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:0;margin-bottom:8px}
+.fig{position:relative;height:280px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:12px Inter,sans-serif;fill:var(--mute)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--grad)}
+.legend i.f{background:repeating-linear-gradient(90deg,#b9c2ff 0 5px,transparent 5px 9px)}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;background:var(--grad);transition:width .5s}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;height:460px}
+.log{overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+.msg.bot{background:rgba(47,123,255,.14);border:1px solid #2b4aa8;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--grad);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.typing{color:var(--mute)}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.qchips button{font:14px Inter,sans-serif;color:var(--ink);background:rgba(7,11,36,.6);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+.qchips button:hover{border-color:var(--vio)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:rgba(7,11,36,.7);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.note{font-size:13px;color:var(--mute);margin:4px 0 0}
+@media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap">
+    <h1 class="page-h">{{ c.demo_h }}</h1>
+    <p class="lead">{{ c.demo_p }}</p>
+
+    <div class="card" style="margin-top:32px">
+      <div class="dash-top">
+        <h2>{{ c.dash.h }} <span class="pill">{{ c.dash.note }}</span></h2>
+        <div class="seg" id="regions" role="group" aria-label="{{ c.dash.region }}"></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="dgrid">
+        <div class="panel">
+          <h3>{{ c.dash.trend }} ({{ c.dash.unit }})</h3>
+          <div class="fig" id="trend"></div>
+          <div class="legend"><span><i></i>{{ c.dash.actual }}</span><span><i class="f"></i>{{ c.dash.forecast }}</span></div>
+        </div>
+        <div class="panel">
+          <h3>{{ c.dash.by }} ({{ c.dash.unit }})</h3>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chat" style="margin-top:20px">
+      <div><h2 style="font-size:clamp(22px,2.6vw,28px)">{{ c.bot.h }}</h2><p class="note">{{ c.bot.note }}</p></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="qchips" id="chips"></div>
+      <form class="ask" id="ask"><input id="q" autocomplete="off" placeholder="{{ c.bot.ph }}" aria-label="{{ c.bot.ph }}"><button class="btn btn-p" type="submit">{{ c.bot.send }}</button></form>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="i18n">{{ {'dash': c.dash, 'bot': c.bot, 'lang': c.lang}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}demo.js"></script>{% endblock %}

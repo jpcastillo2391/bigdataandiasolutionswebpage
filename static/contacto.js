@@ -1,0 +1,158 @@
+// Contacto: pestañas, Google Sign-In, envío de cotización (FormSubmit), WhatsApp y Calendly.
+{
+const T = JSON.parse(document.getElementById('i18n').textContent);
+const J = T.js;
+const $ = id => document.getElementById(id);
+const form = $('quote'), status = $('status'), send = $('send');
+const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+const loadScript = src => new Promise((ok, fail) => document.head.append(Object.assign(document.createElement('script'), {src, async: true, onload: ok, onerror: fail})));
+
+// ---------- Pestañas (#llamada abre la agenda) ----------
+const tabs = {quote: [$('t-quote'), $('p-quote')], call: [$('t-call'), $('p-call')]};
+let calLoaded = false;
+function showTab(key) {
+  for (const [k, [t, p]] of Object.entries(tabs)) { t.setAttribute('aria-selected', k === key); p.hidden = k !== key; }
+  if (key === 'call') initCalendly();
+}
+$('t-quote').addEventListener('click', () => { history.replaceState(null, '', '#cotizacion'); showTab('quote'); });
+$('t-call').addEventListener('click', () => { history.replaceState(null, '', '#llamada'); showTab('call'); });
+addEventListener('hashchange', () => showTab(location.hash === '#llamada' ? 'call' : 'quote'));
+showTab(location.hash === '#llamada' ? 'call' : 'quote');
+
+// ---------- Servicio preseleccionado (?servicio=...) ----------
+const pre = new URLSearchParams(location.search).get('servicio');
+if (pre) form.querySelectorAll('[name=servicios]').forEach(ch => { ch.checked = ch.value === pre; });
+
+// ---------- Google Sign-In ----------
+function decodeJwt(token) {
+  const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64.padEnd(Math.ceil(b64.length / 4) * 4, '='));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0))));
+}
+function applyUser(u) {
+  const on = !!u;
+  $('signin-out').hidden = on; $('gbtn').hidden = on;
+  $('signed').hidden = !on; $('signout').hidden = !on;
+  $('correo').readOnly = on && !!u.email_verified;
+  if (!on) return;
+  $('s-pic').src = u.picture || ''; $('s-pic').hidden = !u.picture;
+  $('s-name').textContent = u.name || '';
+  $('s-mail').textContent = u.email || '';
+  if (u.name) $('nombre').value = u.name;
+  if (u.email) $('correo').value = u.email;
+}
+async function initGoogle() {
+  if (!SITE.googleClientId) return;
+  $('signin').hidden = false;
+  applyUser(Session.get());
+  try { await loadScript('https://accounts.google.com/gsi/client'); } catch { $('signin').hidden = true; return; }
+  google.accounts.id.initialize({
+    client_id: SITE.googleClientId,
+    callback: ({credential}) => {
+      const p = decodeJwt(credential);
+      const u = {name: p.name, given_name: p.given_name, email: p.email, picture: p.picture, email_verified: !!p.email_verified};
+      Session.set(u); applyUser(u); track('login', {method: 'Google'});
+    },
+  });
+  google.accounts.id.renderButton($('gbtn'), {theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', locale: T.lang});
+}
+$('signout').addEventListener('click', () => {
+  try { google.accounts.id.disableAutoSelect(); } catch {}
+  Session.set(null); applyUser(null); $('correo').value = '';
+});
+initGoogle();
+
+// ---------- Formulario ----------
+const show = (type, html) => { status.className = `status ${type}`; status.innerHTML = html; status.hidden = false; status.scrollIntoView({behavior: 'smooth', block: 'center'}); };
+function collect() {
+  const v = id => $(id).value.trim();
+  return {
+    nombre: v('nombre'), empresa: v('empresa'), email: v('correo'), telefono: v('telefono'),
+    cargo: v('cargo'), pais: v('pais'), presupuesto: v('presupuesto'), plazo: v('plazo'), detalle: v('detalle'),
+    servicios: [...form.querySelectorAll('[name=servicios]:checked')].map(ch => ch.value),
+    verificado: !!Session.get()?.email_verified && Session.get()?.email === v('correo'),
+  };
+}
+function validate(d, needEmail = true) {
+  const e = [];
+  if (!d.nombre) e.push(J.name);
+  if (!d.empresa) e.push(J.company);
+  if (needEmail && (!d.email || !$('correo').checkValidity())) e.push(J.email);
+  if (!d.servicios.length) e.push(J.services);
+  if (d.detalle.length < 20) e.push(J.detail);
+  return e;
+}
+function asText(d) {
+  const L = J.lbl;
+  const lines = [
+    J.title,
+    `${L.name}: ${d.nombre}`, `${L.company}: ${d.empresa}`, d.cargo && `${L.role}: ${d.cargo}`,
+    d.email && `${L.email}: ${d.email}${d.verificado ? ` (${L.verified})` : ''}`,
+    d.telefono && `${L.phone}: ${d.telefono}`, d.pais && `${L.country}: ${d.pais}`,
+    `${L.services}: ${d.servicios.join(', ')}`, `${L.budget}: ${d.presupuesto}`, `${L.when}: ${d.plazo}`,
+  ].filter(Boolean);
+  return `${lines.join('\n')}\n\n${d.detalle}`;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (form.elements._honey.value) return;
+  const d = collect(), errs = validate(d);
+  if (errs.length) return show('err', `${esc(J.missing)}: ${errs.map(esc).join(', ')}.`);
+  send.disabled = true; send.textContent = T.sending;
+  try {
+    const L = J.lbl;
+    const res = await fetch(SITE.formEndpoint, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: JSON.stringify({
+        [L.name]: d.nombre, [L.company]: d.empresa, [L.role]: d.cargo, [L.email]: d.email,
+        [L.verified]: d.verificado ? '✔' : '—', [L.phone]: d.telefono, [L.country]: d.pais,
+        [L.services]: d.servicios.join(', '), [L.budget]: d.presupuesto, [L.when]: d.plazo,
+        Detalle: d.detalle, Idioma: T.lang,
+        _subject: `${J.subject}: ${d.empresa}`, _replyto: d.email, _template: 'table', _captcha: 'false',
+      }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || String(body.success) === 'false') throw new Error(body.message || res.status);
+    track('generate_lead', {method: 'form'});
+    const keep = Session.get();
+    form.reset(); applyUser(keep);
+    show('ok', J.ok.replace('{name}', esc(d.nombre.split(' ')[0])).replace('{email}', esc(d.email)));
+  } catch {
+    const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(`${J.subject}: ${d.empresa}`)}&body=${encodeURIComponent(asText(d))}`;
+    show('err', J.fail.replace('{mail}', esc(mail)));
+  } finally {
+    send.disabled = false; send.textContent = T.send;
+  }
+});
+
+$('wa').addEventListener('click', () => {
+  const d = collect(), errs = validate(d, false);
+  if (errs.length) return show('err', `${esc(J.missing)}: ${errs.map(esc).join(', ')}.`);
+  track('generate_lead', {method: 'whatsapp'});
+  const a = Object.assign(document.createElement('a'), {href: SITE.waLink(asText(d)), target: '_blank', rel: 'noopener'});
+  document.body.append(a); a.click(); a.remove();
+});
+
+// ---------- Calendly ----------
+async function initCalendly() {
+  if (calLoaded) return;
+  calLoaded = true;
+  if (!SITE.calendlyUrl) { $('cal').hidden = true; $('cal-off').hidden = false; return; }
+  const u = Session.get(), url = new URL(SITE.calendlyUrl);
+  url.searchParams.set('hide_gdpr_banner', '1');
+  url.searchParams.set('background_color', '0d1440');
+  url.searchParams.set('text_color', 'eef1ff');
+  url.searchParams.set('primary_color', 'b13bff');
+  if (u?.name) url.searchParams.set('name', u.name);
+  if (u?.email) url.searchParams.set('email', u.email);
+  try {
+    await loadScript('https://assets.calendly.com/assets/external/widget.js');
+    Calendly.initInlineWidget({url: url.toString(), parentElement: $('cal')});
+  } catch { $('cal').hidden = true; $('cal-off').hidden = false; }
+}
+addEventListener('message', e => {
+  if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') track('generate_lead', {method: 'calendly'});
+});
+}

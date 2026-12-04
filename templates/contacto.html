@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% set f = c.contact %}
+{% block head %}
+<style>
+.ctab{display:flex;gap:6px;margin:26px 0 20px;border-bottom:1px solid var(--line)}
+.ctab button{font:600 16px Inter,sans-serif;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;padding:12px 16px;cursor:pointer;margin-bottom:-1px;min-height:44px}
+.ctab button[aria-selected=true]{color:var(--ink);border-color:var(--vio)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(20px,3vw,40px);align-items:start}
+form{display:grid;gap:20px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:20px;margin:0;background:var(--card);display:grid;gap:16px}
+legend{font:700 16px Poppins,sans-serif;padding:0 8px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.req{color:var(--red)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:rgba(7,11,36,.75);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%}
+input[readonly]{opacity:.8;cursor:not-allowed}
+textarea{min-height:130px;resize:vertical}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.checks label{display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px;min-height:36px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--vio);flex:none}
+.hp{position:absolute;left:-9999px}
+.status{border-radius:10px;padding:14px 16px;font-size:15px}
+.status.ok{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border:1px solid var(--ok)}
+.status.err{background:color-mix(in srgb,var(--red) 14%,var(--bg));border:1px solid var(--red)}
+.status a{color:#fff}
+.signin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:linear-gradient(90deg,rgba(255,46,77,.12),rgba(47,123,255,.12))}
+.signin h3{font-size:16px;font-family:Inter,sans-serif;letter-spacing:0;font-weight:600}
+.signin p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.signed{display:flex;align-items:center;gap:12px}
+.signed img{width:40px;height:40px;border-radius:50%}
+.signed b{display:block}
+.signed small{color:var(--mute);overflow-wrap:anywhere}
+aside{position:sticky;top:calc(var(--hmin) + var(--navh) + 20px)}
+aside h2{font-size:20px;margin-bottom:10px}
+aside ol{margin:0;padding-left:20px;color:var(--mute);font-size:15px}
+aside li{margin:8px 0}
+aside .direct{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:grid;gap:8px;font-size:15px}
+aside .direct a{overflow-wrap:anywhere}
+.cal{min-height:700px;border-radius:14px;overflow:hidden}
+.note{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:880px){.cgrid{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:560px){.row,.checks{grid-template-columns:minmax(0,1fr)}form .actions .btn{flex:1 1 100%}}
+</style>
+{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap">
+    <h1 class="page-h">{{ f.h }}</h1>
+    <p class="lead">{{ f.p }}</p>
+
+    <div class="ctab" role="tablist">
+      <button role="tab" id="t-quote" aria-controls="p-quote" aria-selected="true">{{ f.tab_quote }}</button>
+      <button role="tab" id="t-call" aria-controls="p-call" aria-selected="false">{{ f.tab_call }}</button>
+    </div>
+
+    <div class="cgrid">
+      <div>
+        <div id="p-quote" role="tabpanel" aria-labelledby="t-quote">
+          <form id="quote" novalidate>
+            <div class="signin" id="signin" hidden>
+              <div id="signin-out"><h3>{{ f.signin_h }}</h3><p>{{ f.signin_p }}</p></div>
+              <div id="gbtn"></div>
+              <div class="signed" id="signed" hidden>
+                <img id="s-pic" alt="" referrerpolicy="no-referrer">
+                <div><small>{{ f.signed }}</small><b id="s-name"></b><small id="s-mail"></small></div>
+              </div>
+              <button class="btn btn-o btn-sm" type="button" id="signout" hidden>{{ f.signout }}</button>
+            </div>
+
+            <fieldset>
+              <legend>{{ f.f_you }}</legend>
+              <div class="row">
+                <label><span>{{ f.f_name }} <span class="req">*</span></span><input id="nombre" autocomplete="name" required></label>
+                <label><span>{{ f.f_company }} <span class="req">*</span></span><input id="empresa" autocomplete="organization" required></label>
+              </div>
+              <div class="row">
+                <label><span>{{ f.f_email }} <span class="req">*</span></span><input id="correo" type="email" autocomplete="email" required></label>
+                <label>{{ f.f_phone }}<input id="telefono" type="tel" autocomplete="tel" placeholder="+502 5555-0000"></label>
+              </div>
+              <div class="row">
+                <label>{{ f.f_role }}<input id="cargo" autocomplete="organization-title"></label>
+                <label>{{ f.f_country }}<input id="pais" autocomplete="country-name" value="{{ f.country_default }}"></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>{{ f.f_services }} <span class="req">*</span></legend>
+              <div class="checks">
+                {% for s in c.services %}<label><input type="checkbox" name="servicios" value="{{ s.t }}">{{ s.t }}</label>{% endfor %}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>{{ f.f_project }}</legend>
+              <div class="row">
+                <label>{{ f.f_budget }}<select id="presupuesto">{% for o in f.budgets %}<option>{{ o }}</option>{% endfor %}</select></label>
+                <label>{{ f.f_when }}<select id="plazo">{% for o in f.whens %}<option>{{ o }}</option>{% endfor %}</select></label>
+              </div>
+              <label><span>{{ f.f_detail }} <span class="req">*</span></span><textarea id="detalle" required minlength="20" placeholder="{{ f.f_detail_ph }}"></textarea></label>
+              <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </fieldset>
+
+            <div id="status" class="status" role="status" hidden></div>
+            <div class="actions" style="margin:0">
+              <button class="btn btn-p" type="submit" id="send">{{ f.send }}</button>
+              <button class="btn btn-w" type="button" id="wa">{{ f.send_wa }}</button>
+            </div>
+            <p class="note">{{ f.privacy }}</p>
+          </form>
+        </div>
+
+        <div id="p-call" role="tabpanel" aria-labelledby="t-call" hidden>
+          <div id="cal" class="card cal"></div>
+          <div id="cal-off" class="card" hidden>
+            <p style="margin:0 0 16px">{{ f.call_fallback }}</p>
+            <div class="actions" style="margin:0"><a class="btn btn-w" data-wa>WhatsApp</a><a class="btn btn-o" data-mail href="#"></a></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h2>{{ f.next_h }}</h2>
+        <ol>{% for x in f.next %}<li>{{ x }}</li>{% endfor %}</ol>
+        <div class="direct">
+          <span class="note">{{ f.direct }}</span>
+          <a data-mail href="#"></a>
+          <a data-wa>WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="i18n">{{ {'js': f.js, 'send': f.send, 'sending': f.sending, 'lang': c.lang}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}contacto.js"></script>{% endblock %}
