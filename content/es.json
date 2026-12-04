@@ -524,7 +524,7 @@
    "email": "un correo válido",
    "services": "al menos un servicio",
    "detail": "una descripción (mínimo 20 caracteres)",
-   "ok": "¡Gracias, {name}! Recibimos su solicitud y le responderemos a {email}.",
+   "ok": "¡Gracias, {name}! Recibimos su solicitud. Le enviamos una confirmación a {email}.",
    "fail": "No pudimos enviar el formulario. Puede enviarlo <a href=\"{mail}\">por correo</a> o con el botón de WhatsApp; sus datos ya van incluidos.",
    "subject": "Nueva cotización",
    "title": "Solicitud de cotización",
@@ -539,7 +539,8 @@
     "budget": "Presupuesto",
     "when": "Inicio",
     "verified": "Correo verificado con Google"
-   }
+   },
+   "autoresponse": "Hola {name}, gracias por escribirnos. Recibimos su solicitud de cotización y pronto alguien de nuestro equipo se pondrá en contacto con usted. Saludos, Big Data & IA Solutions."
   }
  },
  "foot": {

@@ -110,7 +110,10 @@ form.addEventListener('submit', async e => {
         [L.verified]: d.verificado ? '✔' : '—', [L.phone]: d.telefono, [L.country]: d.pais,
         [L.services]: d.servicios.join(', '), [L.budget]: d.presupuesto, [L.when]: d.plazo,
         Detalle: d.detalle, Idioma: T.lang,
+        email: d.email, // FormSubmit necesita el campo "email" para la respuesta automática
         _subject: `${J.subject}: ${d.empresa}`, _replyto: d.email, _template: 'table', _captcha: 'false',
+        _autoresponse: J.autoresponse.replace('{name}', d.nombre.split(' ')[0]),
+        ...(SITE.ccEmails ? {_cc: SITE.ccEmails} : {}),
       }),
     });
     const body = await res.json().catch(() => ({}));
