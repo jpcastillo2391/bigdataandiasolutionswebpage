@@ -4,13 +4,14 @@
 // ============================================================
 window.SITE = Object.freeze({
   // Correo que recibe las cotizaciones (vía FormSubmit; el primer envío pide confirmarlo).
-  email: 'mscjosecastillo@gmail.com',
+  email: 'ceo@bigdataaisolutions.com',
 
   // Código de FormSubmit (viene en su correo de activación). Oculta el correo real en el código.
-  formToken: '17de161e9ce647c1574c58ed54d0ccfa',
+  // Vacío a propósito: el código anterior apuntaba al Gmail. Péguelo aquí cuando llegue la activación a ceo@.
+  formToken: '',
 
   // Correos que reciben copia de cada cotización, separados por coma (p. ej. el de Juan Fernando).
-  ccEmails: '',
+  ccEmails: 'pdhjuanmedrano@bigdataaisolutions.com',
 
   // WhatsApp en formato internacional, solo dígitos (código de país + número).
   whatsapp: '50232700123',
