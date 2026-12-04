@@ -6,6 +6,12 @@ window.SITE = Object.freeze({
   // Correo que recibe las cotizaciones (vía FormSubmit; el primer envío pide confirmarlo).
   email: 'mscjosecastillo@gmail.com',
 
+  // Código de FormSubmit (viene en su correo de activación). Oculta el correo real en el código.
+  formToken: '17de161e9ce647c1574c58ed54d0ccfa',
+
+  // Correos que reciben copia de cada cotización, separados por coma (p. ej. el de Juan Fernando).
+  ccEmails: '',
+
   // WhatsApp en formato internacional, solo dígitos (código de país + número).
   whatsapp: '50232700123',
 
@@ -21,6 +27,6 @@ window.SITE = Object.freeze({
   // LinkedIn de la empresa o del fundador.
   linkedin: 'https://linkedin.com/in/mscjosecastillo',
 
-  get formEndpoint() { return `https://formsubmit.co/ajax/${this.email}`; },
+  get formEndpoint() { return `https://formsubmit.co/ajax/${this.formToken || this.email}`; },
   waLink(text) { return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(text)}`; },
 });

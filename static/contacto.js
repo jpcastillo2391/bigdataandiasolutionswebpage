@@ -110,7 +110,10 @@ form.addEventListener('submit', async e => {
         [L.verified]: d.verificado ? '✔' : '—', [L.phone]: d.telefono, [L.country]: d.pais,
         [L.services]: d.servicios.join(', '), [L.budget]: d.presupuesto, [L.when]: d.plazo,
         Detalle: d.detalle, Idioma: T.lang,
+        email: d.email, // FormSubmit necesita el campo "email" para la respuesta automática
         _subject: `${J.subject}: ${d.empresa}`, _replyto: d.email, _template: 'table', _captcha: 'false',
+        _autoresponse: J.autoresponse.replace('{name}', d.nombre.split(' ')[0]),
+        ...(SITE.ccEmails ? {_cc: SITE.ccEmails} : {}),
       }),
     });
     const body = await res.json().catch(() => ({}));
@@ -119,9 +122,12 @@ form.addEventListener('submit', async e => {
     const keep = Session.get();
     form.reset(); applyUser(keep);
     show('ok', J.ok.replace('{name}', esc(d.nombre.split(' ')[0])).replace('{email}', esc(d.email)));
-  } catch {
+  } catch (err) {
+    // El detalle del servidor (p. ej. "This form needs Activation") ayuda a diagnosticar.
+    console.error('FormSubmit:', err);
     const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(`${J.subject}: ${d.empresa}`)}&body=${encodeURIComponent(asText(d))}`;
-    show('err', J.fail.replace('{mail}', esc(mail)));
+    const detail = err?.message ? `<br><small>${esc(err.message)}</small>` : '';
+    show('err', J.fail.replace('{mail}', esc(mail)) + detail);
   } finally {
     send.disabled = false; send.textContent = T.send;
   }
