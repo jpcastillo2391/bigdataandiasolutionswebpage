@@ -1,9 +1,265 @@
 # Big Data & IA Solutions: sitio web
 
-Sitio estático en español (raíz) e inglés (`/en/`). Se publica solo en GitHub Pages con cada push a `main`.
+Sitio corporativo de **Soluciones de Inteligencia y Datos Avanzados, S.A.**
 
-- Textos: `content/es.json` y `content/en.json`
-- Correo, WhatsApp, Google, Calendly y Analytics: `static/config.js`
-- Probar en local: `pip install jinja2 && python build.py`, luego abrir `dist/index.html`
+**En vivo:** https://jpcastillo2391.github.io/bigdataandiasolutionswebpage/ (inglés en [`/en/`](https://jpcastillo2391.github.io/bigdataandiasolutionswebpage/en/))
 
-Guía completa de configuración y cuentas: [LEEME.md](LEEME.md).
+Es un sitio **estático**: HTML, CSS y JavaScript sin servidor ni base de datos. Un script de Python genera las páginas a partir de plantillas y textos, y GitHub Actions lo publica solo en GitHub Pages con cada cambio en `main`.
+
+---
+
+## Índice
+
+1. [Qué incluye](#qué-incluye)
+2. [Cómo funciona](#cómo-funciona)
+3. [Estructura del repositorio](#estructura-del-repositorio)
+4. [Tareas comunes](#tareas-comunes)
+5. [Configuración (`static/config.js`)](#configuración-staticconfigjs)
+6. [Formulario de cotización](#formulario-de-cotización)
+7. [Servicios externos: cómo activarlos](#servicios-externos-cómo-activarlos)
+8. [Publicación y dominio propio](#publicación-y-dominio-propio)
+9. [Trabajar en local](#trabajar-en-local)
+10. [Costos](#costos)
+11. [Solución de problemas](#solución-de-problemas)
+12. [Pendientes](#pendientes)
+
+---
+
+## Qué incluye
+
+| Pestaña | Archivo | Contenido |
+|---|---|---|
+| Inicio | `index.html` | Mensaje principal, cifras, las tres capas (datos, analítica, IA), vista previa de servicios y casos |
+| Servicios | `servicios.html` | Seis líneas de servicio, proceso de trabajo animado y tecnologías |
+| Casos de éxito | `casos.html` | Seis casos anónimos con reto, solución y resultado |
+| Demo en vivo | `demo.html` | Tablero de ventas interactivo (datos ficticios) y asistente de IA de demostración |
+| Nosotros | `nosotros.html` | Equipo fundador, forma de trabajo y sectores |
+| Contacto | `contacto.html` | Cotización (con Google Sign-In opcional), agenda con Calendly y WhatsApp |
+
+En todas las páginas:
+
+- **Banner fijo** que se compacta y se desvanece al bajar.
+- **Fondo animado:** red de nodos neón en `<canvas>`. Se pausa si la pestaña no está visible y respeta *reducir movimiento* del sistema.
+- **Banner de cierre** con ondas animadas y botones de cotizar, agendar y WhatsApp.
+- **Botón flotante de WhatsApp.**
+- **Selector de idioma** español / inglés.
+
+> El asistente de la demo **no usa IA real**: responde por palabras clave con textos fijos (`bot.kb` en `content/*.json`), así que no genera costo. Para conectarlo a un LLM real hace falta un intermediario (por ejemplo un Cloudflare Worker) que guarde la API key.
+
+---
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  A[content/es.json<br>content/en.json] --> C[build.py]
+  B[templates/*.html] --> C
+  S[static/<br>css · js · imagen · config.js] --> C
+  C --> D[dist/<br>español en la raíz<br>inglés en /en/]
+  D -->|GitHub Actions| P[GitHub Pages]
+```
+
+```mermaid
+sequenceDiagram
+  participant V as Visitante
+  participant W as Sitio (contacto.html)
+  participant F as FormSubmit
+  participant J as Su correo (+ copias)
+  V->>W: Llena la cotización (o "Continuar con Google")
+  W->>F: POST JSON a formsubmit.co/ajax/<token>
+  F->>J: Correo con la cotización (Responder = correo del cliente)
+  F->>V: Confirmación automática "recibimos su solicitud"
+```
+
+- `dist/` **no se guarda en el repo**: lo genera el workflow `.github/workflows/pages.yml` en cada push a `main`.
+- Los textos viven en JSON y las plantillas solo definen la estructura, así que el mismo HTML sirve para los dos idiomas.
+
+---
+
+## Estructura del repositorio
+
+```
+.
+├── .github/workflows/pages.yml   # Construye y publica en GitHub Pages
+├── build.py                      # Genera dist/ (Jinja2)
+├── content/
+│   ├── es.json                   # Todos los textos en español
+│   └── en.json                   # Todos los textos en inglés
+├── templates/
+│   ├── base.html                 # Estructura común: banner, pestañas, cierre, pie
+│   ├── macros.html               # Tarjeta de servicio, tarjeta de caso e íconos
+│   ├── index.html  servicios.html  casos.html
+│   └── demo.html   nosotros.html   contacto.html
+└── static/                       # Se copia tal cual a dist/
+    ├── config.js                 # ← CONFIGURACIÓN (correo, WhatsApp, Google…)
+    ├── site.css                  # Estilos de todo el sitio
+    ├── site.js                   # Banner, fondo animado, WhatsApp, Analytics, sesión
+    ├── contacto.js               # Formulario, Google Sign-In, Calendly
+    ├── demo.js                   # Tablero de ejemplo y asistente
+    └── hero.jpg                  # Imagen de marca
+```
+
+---
+
+## Tareas comunes
+
+Cualquier cambio que se suba a `main` se publica solo en 1 o 2 minutos. Puede editar directo en GitHub con el ícono del lápiz.
+
+| Quiero… | Edite |
+|---|---|
+| Cambiar un texto (títulos, servicios, casos, equipo, sectores) | `content/es.json` **y** `content/en.json` |
+| Agregar un servicio | Agregue un objeto a `services` en ambos JSON: `icon` (`arch`, `etl`, `dash`, `ai`, `llm`, `edu`), color `c`, título `t` y lista `l` |
+| Agregar un caso de éxito | Agregue un objeto a `cases` con `sector`, `t`, `m` (cifra), `ml` (texto de la cifra), `p` (reto), `s` (solución), `r` (resultado) y `tags` |
+| Cambiar el perfil de un fundador | `people` en ambos JSON |
+| Cambiar respuestas del asistente | `bot.kb`: lista de `[[palabras clave], "respuesta"]` |
+| Cambiar la confirmación que recibe el cliente | `contact.js.autoresponse` (`{name}` se reemplaza por su nombre) |
+| Cambiar correo, WhatsApp o activar Google, Calendly o Analytics | `static/config.js` |
+| Cambiar colores o tipografía | Variables `:root` al inicio de `static/site.css` |
+| Cambiar la imagen del banner | Reemplace `static/hero.jpg` (proporción 16:9) |
+| Agregar una pestaña nueva | Cree `templates/nueva.html` (extiende `base.html`), agréguela a `PAGES` en `build.py` y a `nav` y `titles` en ambos JSON |
+
+> **Ojo con el JSON:** una coma de más o comillas sin cerrar rompen el build. Si el workflow falla en "Run python build.py", revise el último JSON que editó (puede validarlo en jsonlint.com).
+
+---
+
+## Configuración (`static/config.js`)
+
+Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa función se oculta sola** y el resto del sitio sigue funcionando.
+
+| Clave | Para qué sirve | Valor actual |
+|---|---|---|
+| `email` | Correo que recibe las cotizaciones y aparece en el pie | `mscjosecastillo@gmail.com` |
+| `formToken` | Código de FormSubmit (llega en el correo de activación). Evita publicar el correo real en el código | configurado |
+| `ccEmails` | Correos que reciben copia de cada cotización, separados por coma | vacío |
+| `whatsapp` | Número en formato internacional, solo dígitos | `50232700123` |
+| `googleClientId` | Activa "Continuar con Google" en Contacto | vacío |
+| `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
+| `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | vacío |
+| `linkedin` | Enlace del pie | perfil de José Pablo |
+
+---
+
+## Formulario de cotización
+
+**Qué pasa al pulsar "Enviar cotización":**
+
+1. Se validan nombre, empresa, correo, al menos un servicio y una descripción de 20 caracteres o más.
+2. Se envía a FormSubmit (`https://formsubmit.co/ajax/<formToken>`).
+3. FormSubmit le manda a usted (y a `ccEmails`) un correo en tabla con todos los datos. Al pulsar **Responder** le contesta directo al cliente (`_replyto`).
+4. El cliente recibe una **confirmación automática** de que su solicitud fue recibida (`_autoresponse`).
+5. Si el cliente inició sesión con Google, el correo llega marcado como **"Correo verificado con Google"**.
+6. Si algo falla, el sitio ofrece enviarlo por correo o WhatsApp con los datos ya llenos, y muestra el motivo que devolvió FormSubmit.
+
+**"Enviar por WhatsApp"** abre WhatsApp con la solicitud ya escrita y no pasa por FormSubmit.
+
+**Protección contra spam:** campo oculto *honeypot* (`_honey`). Si llegan muchos envíos basura, cambie `_captcha: 'false'` a `'true'` en `static/contacto.js`.
+
+### Que los correos no caigan en spam (Gmail)
+
+1. En la búsqueda escriba `from:formsubmit.co`.
+2. Pulse ⋮ → **Filtrar mensajes como estos** → **Crear filtro**.
+3. Marque **Nunca enviarlo a Spam** y **Aplicar la etiqueta "Cotizaciones"**.
+
+---
+
+## Servicios externos: cómo activarlos
+
+### FormSubmit (envío de cotizaciones): ✅ activo
+No necesita cuenta. Si cambia el correo en `config.js`, el primer envío le mandará otro correo de activación con un **nuevo código**: actívelo y ponga ese código en `formToken`.
+
+### Google Sign-In
+1. Entre a [console.cloud.google.com](https://console.cloud.google.com) y cree un proyecto.
+2. Vaya a **APIs y servicios → Pantalla de consentimiento de OAuth**: tipo *Externo*, nombre de la app y su correo.
+3. Vaya a **Credenciales → Crear credenciales → ID de cliente de OAuth**, tipo **Aplicación web**.
+4. En **Orígenes de JavaScript autorizados** agregue `https://jpcastillo2391.github.io` y, cuando lo tenga, su dominio propio.
+5. Copie el ID (`….apps.googleusercontent.com`) en `googleClientId`.
+
+### Calendly
+1. Cree una cuenta gratis en [calendly.com](https://calendly.com) y conecte su Google Calendar.
+2. Cree un evento, por ejemplo "Diagnóstico 45 min".
+3. Copie el enlace del evento (`https://calendly.com/usuario/diagnostico`) en `calendlyUrl`.
+
+### Google Analytics 4
+1. Entre a [analytics.google.com](https://analytics.google.com) → **Crear propiedad** → flujo **Web** con la URL del sitio.
+2. Copie el **ID de medición** (`G-…`) en `gaId`.
+
+Eventos que envía el sitio:
+
+| Evento | Cuándo |
+|---|---|
+| `generate_lead` | Cotización enviada (`method`: `form`, `whatsapp` o `calendly`) |
+| `whatsapp_click` | Clic en cualquier botón de WhatsApp |
+| `login` | Inicio de sesión con Google |
+| `demo_filter` / `demo_bot_question` | Uso de la demo |
+
+En GA4 marque `generate_lead` como **evento clave** para medir conversiones.
+
+---
+
+## Publicación y dominio propio
+
+### Cómo se publica
+El workflow **Publicar sitio** (`.github/workflows/pages.yml`) corre en cada push a `main`: instala Jinja2, ejecuta `build.py` y sube `dist/` a GitHub Pages. Puede verlo en la pestaña **Actions**, y correrlo a mano con **Run workflow**.
+
+Requisitos que ya están configurados:
+- El repositorio es **público**, porque Pages gratis lo exige.
+- En **Settings → Pages → Source** está elegido **GitHub Actions**.
+
+### Conectar un dominio propio (p. ej. `bigdataia.com`)
+1. Compre el dominio (Cloudflare, Namecheap o GoDaddy).
+2. En el DNS del dominio cree:
+   - Cuatro registros **A** para `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`.
+   - Un registro **CNAME** para `www` → `jpcastillo2391.github.io`.
+3. En **Settings → Pages → Custom domain** escriba el dominio y guarde. Cuando valide, active **Enforce HTTPS**.
+4. Agregue el dominio a los *Orígenes autorizados* de Google Sign-In.
+5. Para el correo de la empresa (`contacto@sudominio.com`) use Zoho Mail (tiene plan gratis) o Google Workspace. Luego cambie `email` en `config.js` y active FormSubmit de nuevo.
+
+---
+
+## Trabajar en local
+
+```bash
+pip install jinja2
+python build.py                          # genera dist/
+python -m http.server -d dist 8000       # abrir http://localhost:8000
+```
+
+Ábralo con `http.server` y no con doble clic sobre el archivo: FormSubmit y Google Sign-In no funcionan desde `file://`.
+
+---
+
+## Costos
+
+| Servicio | Costo |
+|---|---|
+| GitHub Pages y GitHub Actions (repo público) | Gratis |
+| FormSubmit | Gratis |
+| Google Sign-In y Google Analytics | Gratis |
+| Calendly (1 tipo de evento) | Gratis |
+| Dominio propio | Aproximadamente USD 10 a 15 al año (opcional) |
+| Correo con dominio | Zoho: plan gratis; Google Workspace: de pago (opcional) |
+
+---
+
+## Solución de problemas
+
+| Síntoma | Causa y solución |
+|---|---|
+| Actions falla en `configure-pages` con *Get Pages site failed* | Pages no está activado: Settings → Pages → Source = **GitHub Actions** |
+| Actions falla en `Run python build.py` | Error de sintaxis en un JSON de `content/` o en una plantilla. El log indica archivo y línea |
+| "No pudimos enviar el formulario" + *This form needs Activation* | Falta activar FormSubmit: busque el correo de activación (revise Spam) |
+| Las cotizaciones caen en Spam | Cree el filtro de Gmail de la sección [Formulario de cotización](#formulario-de-cotización) |
+| No aparece "Continuar con Google" | `googleClientId` vacío, o el dominio no está en *Orígenes autorizados* |
+| La pestaña *Agendar llamada* muestra el texto alterno | `calendlyUrl` vacío |
+| Cambié algo y no se ve | Espere a que termine el workflow en Actions y recargue con Ctrl+F5 |
+
+---
+
+## Pendientes
+
+- [ ] Completar el perfil de **Juan Fernando Medrano** (`people` en ambos JSON) con su experiencia real.
+- [ ] Agregar su correo en `ccEmails`.
+- [ ] Crear las cuentas de Google Sign-In, Calendly y Analytics y llenar `config.js`.
+- [ ] Comprar el dominio y crear el correo de la empresa.
+
+> Los **casos de éxito** son proyectos que miembros del equipo hicieron en empleos anteriores. Se presentan sin nombres de clientes por confidencialidad; manténgalos así.
