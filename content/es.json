@@ -413,6 +413,7 @@
  "people": [
   {
    "n": "MSc. José Pablo Castillo Rodas",
+   "img": "team/jose-castillo.webp",
    "r": "Cofundador · Cloud Data Architect",
    "p": [
     "Más de 10 años diseñando plataformas de datos empresariales, migrando Data Warehouses y ETL legados a la nube y liderando equipos de 10 a 35 personas.",
@@ -431,6 +432,7 @@
   },
   {
    "n": "Ing. Juan Fernando Medrano",
+   "img": "team/juan-medrano.webp",
    "r": "Cofundador · Ingeniero en IA y Robótica",
    "p": [
     "Especialista en inteligencia artificial y robótica, enfocado en llevar modelos de IA, visión y automatización a problemas reales de negocio.",
