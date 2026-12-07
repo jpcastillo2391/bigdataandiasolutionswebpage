@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% set A = c.ai %}{% set LB = A.lab %}{% set ML = c.services|selectattr('icon', 'equalto', 'ai')|first %}
+{% block main %}
+<section class="band">
+  <div class="wrap">
+    <h1 class="page-h">{{ A.h1 }}</h1>
+    <p class="lead">{{ A.lead }}</p>
+    <div class="tags ai-chips">{% for t in A.chips %}<span>{{ t }}</span>{% endfor %}</div>
+    <div class="actions">
+      <a class="btn btn-p" href="#lab">{{ A.cta_lab }}</a>
+      <a class="btn btn-o" href="contacto.html?servicio={{ ML.t|urlencode }}">{{ c.cta_quote }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lab">
+  <div class="wrap card">
+    <div class="dash-top">
+      <h2>{{ LB.h }} <span class="pill">{{ LB.note }}</span></h2>
+    </div>
+    <p class="note lab-p">{{ LB.p }}</p>
+    <div class="lab-ctl">
+      <div><span class="ctl-l" id="lab-sku-l">{{ LB.sku_lbl }}</span><div class="seg" id="lab-sku" role="group" aria-labelledby="lab-sku-l"></div></div>
+      <div><span class="ctl-l" id="lab-model-l">{{ LB.model_lbl }}</span><div class="seg" id="lab-model" role="group" aria-labelledby="lab-model-l"></div></div>
+    </div>
+    <div class="kpis" id="lab-kpis"></div>
+    <div class="dgrid">
+      <div class="panel">
+        <h3>{{ LB.chart }} ({{ LB.unit }})</h3>
+        <div class="fig fig-lg" id="lab-fig"><div class="tip" id="lab-tip" hidden></div></div>
+        <div class="legend">
+          <span><i></i>{{ LB.actual }}</span><span><i class="f"></i>{{ LB.forecast }}</span>
+          <span><i class="b80"></i>{{ LB.band80 }}</span><span><i class="b95"></i>{{ LB.band95 }}</span>
+          <span><i class="pr"></i>{{ LB.promo }}</span>
+        </div>
+        <label class="check"><input type="checkbox" id="lab-paths"> {{ LB.paths }}</label>
+        <p class="note" id="lab-info"></p>
+      </div>
+      <div class="panel">
+        <h3>{{ LB.mape_h }}</h3>
+        <p class="note">{{ LB.mape_p }}</p>
+        <div class="bars" id="lab-mape"></div>
+      </div>
+    </div>
+    <details class="tbl">
+      <summary>{{ LB.table }}</summary>
+      <div class="tbl-wrap"><table>
+        <thead><tr>{% for h in LB.th %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody id="lab-table"></tbody>
+      </table></div>
+    </details>
+    <p class="note">{{ LB.prod }}</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ A.models_h }}</h2><p>{{ A.models_p }}</p></div>
+    <div class="grid4 svc">
+      {% for f in A.families %}
+      <article class="card fam" style="--c:{{ f.c }}">
+        <h3>{{ f.t }}</h3>
+        <p>{{ f.p }}</p>
+        <ul>{% for x in f.l %}<li>{{ x }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ A.uses_h }}</h2><p>{{ A.uses_p }}</p></div>
+    <div class="grid3">{% for t, d in A.uses %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ A.cloud_h }}</h2><p>{{ A.cloud_p }}</p></div>
+    <div class="grid3 svc">
+      {% for k in A.clouds %}
+      <article class="card fam" style="--c:{{ k.c }}">
+        <h3 class="cloud-t">{{ k.t }}</h3>
+        <p>{{ k.p }}</p>
+        <ul>{% for x in k.l %}<li>{{ x }}</li>{% endfor %}</ul>
+        <p class="ideal">{{ k.ideal }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ A.flow_h }}</h2><p>{{ A.flow_p }}</p></div>
+    <ol class="flow">{% for t, d in A.flow %}<li class="card"><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ A.genai_h }}</h2><p>{{ A.genai_p }}</p></div>
+    <div class="grid3">{% for t, d in A.genai %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ A.faq_h }}</h2></div>
+    <div class="faq">{% for q, a in A.faq %}<details class="card"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap card cta-card">
+    <div><h2>{{ A.cta_h }}</h2><p class="lead">{{ A.cta_p }}</p></div>
+    <a class="btn btn-p" href="contacto.html?servicio={{ ML.t|urlencode }}">{{ c.cta_quote }} →</a>
+  </div>
+</section>
+<script type="application/json" id="i18n-ia">{{ {'lab': LB, 'lang': c.lang}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}ia.js?v={{ v["ia.js"] }}"></script>{% endblock %}

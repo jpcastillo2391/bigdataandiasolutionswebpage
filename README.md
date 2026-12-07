@@ -30,7 +30,8 @@ Es un sitio **estático**: HTML, CSS y JavaScript sin servidor ni base de datos.
 | Pestaña | Archivo | Contenido |
 |---|---|---|
 | Inicio | `index.html` | Mensaje principal, cifras, las tres capas (datos, analítica, IA), vista previa de servicios y casos |
-| Servicios | `servicios.html` | Seis líneas de servicio, proceso de trabajo animado y tecnologías |
+| Servicios | `servicios.html` | Seis líneas de servicio, modelos predictivos por SKU, proceso de trabajo animado y tecnologías |
+| IA y pronósticos | `ia.html` | Laboratorio interactivo de pronóstico por SKU (SARIMA, Holt-Winters, ML y ensamble con Monte Carlo), familias de modelos, casos de uso, Databricks/AWS/Azure, IA generativa y preguntas frecuentes |
 | Casos de éxito | `casos.html` | Seis casos anónimos con reto, solución y resultado |
 | Demo en vivo | `demo.html` | Tablero de ventas interactivo (datos ficticios) y asistente de IA de demostración |
 | Nosotros | `nosotros.html` | Equipo fundador, forma de trabajo y sectores |
@@ -43,6 +44,8 @@ En todas las páginas:
 - **Banner de cierre** con ondas animadas y botones de cotizar, agendar y WhatsApp.
 - **Botón flotante de WhatsApp.**
 - **Selector de idioma** español / inglés.
+
+> El laboratorio de pronóstico (`ia.js`) entrena de verdad SARIMA(0,1,1)(0,1,1)₁₂, Holt-Winters y una regresión Ridge en el navegador sobre datos ficticios y deterministas, y calcula los rangos con 500 simulaciones Monte Carlo.
 
 > El asistente de la demo **no usa IA real**: responde por palabras clave con textos fijos (`bot.kb` en `content/*.json`), así que no genera costo. Para conectarlo a un LLM real hace falta un intermediario (por ejemplo un Cloudflare Worker) que guarde la API key.
 
@@ -96,6 +99,7 @@ sequenceDiagram
     ├── site.js                   # Banner, fondo animado, WhatsApp, Analytics, sesión
     ├── contacto.js               # Formulario, Google Sign-In, Calendly
     ├── demo.js                   # Tablero de ejemplo y asistente
+    ├── ia.js                     # Laboratorio de pronóstico por SKU (modelos en el navegador)
     └── hero.jpg                  # Imagen de marca
 ```
 
@@ -111,6 +115,7 @@ Cualquier cambio que se suba a `main` se publica solo en 1 o 2 minutos. Puede ed
 | Agregar un servicio | Agregue un objeto a `services` en ambos JSON: `icon` (`arch`, `etl`, `dash`, `ai`, `llm`, `edu`), color `c`, título `t` y lista `l` |
 | Agregar un caso de éxito | Agregue un objeto a `cases` con `sector`, `t`, `m` (cifra), `ml` (texto de la cifra), `p` (reto), `s` (solución), `r` (resultado) y `tags` |
 | Cambiar el perfil de un fundador | `people` en ambos JSON |
+| Cambiar textos de IA y pronósticos (modelos, nubes, preguntas frecuentes) | `ai` en ambos JSON |
 | Cambiar respuestas del asistente | `bot.kb`: lista de `[[palabras clave], "respuesta"]` |
 | Cambiar la confirmación que recibe el cliente | `contact.js.autoresponse` (`{name}` se reemplaza por su nombre) |
 | Cambiar correo, WhatsApp o activar Google, Calendly o Analytics | `static/config.js` |

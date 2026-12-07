@@ -15,7 +15,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
-PAGES = ("index", "servicios", "casos", "demo", "nosotros", "contacto")
+PAGES = ("index", "servicios", "ia", "casos", "demo", "nosotros", "contacto")
 LANGS = {"es": "", "en": "en/"}  # idioma -> subcarpeta
 
 
