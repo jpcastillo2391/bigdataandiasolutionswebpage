@@ -120,7 +120,7 @@ function ask(q) {
   setTimeout(() => { t.classList.remove('typing'); t.textContent = answer(q); log.scrollTop = log.scrollHeight; }, 650);
 }
 add('bot', B.hello);
-$('chips').innerHTML = B.chips.map((c, i) => `<button type="button" data-i="${i}">${c}</button>`).join('');
-$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(B.chips[+b.dataset.i]); });
+// Sugerencias en una sola fila desplazable: no le quitan alto a la conversación.
+$('chips').append(...B.chips.map(text => Object.assign(document.createElement('button'), {type: 'button', textContent: text, onclick: () => ask(text)})));
 $('ask').addEventListener('submit', e => { e.preventDefault(); ask($('q').value); $('q').value = ''; });
 }
