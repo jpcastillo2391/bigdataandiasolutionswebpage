@@ -3,7 +3,10 @@
 //  Deje un valor vacío ('') para desactivar esa función.
 // ============================================================
 window.SITE = Object.freeze({
-  // Correo que recibe las cotizaciones (vía FormSubmit; el primer envío pide confirmarlo).
+  // URL del Worker de Cloudflare que envía las cotizaciones (carpeta worker/). Si está vacío se usa FormSubmit.
+  workerUrl: '',
+
+  // Correo de contacto visible en el sitio (y destino de FormSubmit si no hay workerUrl).
   email: 'ceo@bigdataaisolutions.com',
 
   // Código de FormSubmit (viene en su correo de activación). Oculta el correo real en el código.
@@ -28,6 +31,6 @@ window.SITE = Object.freeze({
   // LinkedIn de la empresa o del fundador.
   linkedin: 'https://linkedin.com/in/mscjosecastillo',
 
-  get formEndpoint() { return `https://formsubmit.co/ajax/${this.formToken || this.email}`; },
+  get formEndpoint() { return this.workerUrl || `https://formsubmit.co/ajax/${this.formToken || this.email}`; },
   waLink(text) { return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(text)}`; },
 });

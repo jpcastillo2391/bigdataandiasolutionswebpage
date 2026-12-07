@@ -1,4 +1,4 @@
-// Contacto: pestañas, Google Sign-In, envío de cotización (FormSubmit), WhatsApp y Calendly.
+// Contacto: pestañas, Google Sign-In, envío de cotización (Worker propio o FormSubmit), WhatsApp y Calendly.
 {
 const T = JSON.parse(document.getElementById('i18n').textContent);
 const J = T.js;
@@ -63,6 +63,22 @@ $('signout').addEventListener('click', () => {
 initGoogle();
 
 // ---------- Formulario ----------
+// Worker propio: campos crudos; el Worker arma el correo y conoce los destinatarios.
+const workerPayload = d => ({...d, idioma: T.lang, _honey: form.elements._honey.value});
+// FormSubmit (respaldo): etiquetas legibles + opciones del servicio.
+function formSubmitPayload(d) {
+  const L = J.lbl;
+  return {
+    [L.name]: d.nombre, [L.company]: d.empresa, [L.role]: d.cargo, [L.email]: d.email,
+    [L.verified]: d.verificado ? '✔' : '—', [L.phone]: d.telefono, [L.country]: d.pais,
+    [L.services]: d.servicios.join(', '), [L.budget]: d.presupuesto, [L.when]: d.plazo,
+    Detalle: d.detalle, Idioma: T.lang,
+    email: d.email, // FormSubmit necesita el campo "email" para la respuesta automática
+    _subject: `${J.subject}: ${d.empresa}`, _replyto: d.email, _template: 'table', _captcha: 'false',
+    _autoresponse: J.autoresponse.replace('{name}', d.nombre.split(' ')[0]),
+    ...(SITE.ccEmails ? {_cc: SITE.ccEmails} : {}),
+  };
+}
 const show = (type, html) => { status.className = `status ${type}`; status.innerHTML = html; status.hidden = false; status.scrollIntoView({behavior: 'smooth', block: 'center'}); };
 function collect() {
   const v = id => $(id).value.trim();
@@ -101,20 +117,10 @@ form.addEventListener('submit', async e => {
   if (errs.length) return show('err', `${esc(J.missing)}: ${errs.map(esc).join(', ')}.`);
   send.disabled = true; send.textContent = T.sending;
   try {
-    const L = J.lbl;
     const res = await fetch(SITE.formEndpoint, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({
-        [L.name]: d.nombre, [L.company]: d.empresa, [L.role]: d.cargo, [L.email]: d.email,
-        [L.verified]: d.verificado ? '✔' : '—', [L.phone]: d.telefono, [L.country]: d.pais,
-        [L.services]: d.servicios.join(', '), [L.budget]: d.presupuesto, [L.when]: d.plazo,
-        Detalle: d.detalle, Idioma: T.lang,
-        email: d.email, // FormSubmit necesita el campo "email" para la respuesta automática
-        _subject: `${J.subject}: ${d.empresa}`, _replyto: d.email, _template: 'table', _captcha: 'false',
-        _autoresponse: J.autoresponse.replace('{name}', d.nombre.split(' ')[0]),
-        ...(SITE.ccEmails ? {_cc: SITE.ccEmails} : {}),
-      }),
+      body: JSON.stringify(SITE.workerUrl ? workerPayload(d) : formSubmitPayload(d)),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok || String(body.success) === 'false') throw new Error(body.message || res.status);
@@ -124,7 +130,7 @@ form.addEventListener('submit', async e => {
     show('ok', J.ok.replace('{name}', esc(d.nombre.split(' ')[0])).replace('{email}', esc(d.email)));
   } catch (err) {
     // El detalle del servidor (p. ej. "This form needs Activation") ayuda a diagnosticar.
-    console.error('FormSubmit:', err);
+    console.error('Envío de cotización:', err);
     const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(`${J.subject}: ${d.empresa}`)}&body=${encodeURIComponent(asText(d))}`;
     const detail = err?.message ? `<br><small>${esc(err.message)}</small>` : '';
     show('err', J.fail.replace('{mail}', esc(mail)) + detail);

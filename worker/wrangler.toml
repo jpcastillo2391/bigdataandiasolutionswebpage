@@ -1,0 +1,14 @@
+# Worker que recibe las cotizaciones del sitio y las manda por correo con Cloudflare Email Routing.
+# Desplegar: cd worker && npx wrangler deploy && npx wrangler secret put TO
+name = "bigdata-cotizaciones"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Requiere Email Routing activo en el dominio. TO debe ser una "Destination address" verificada.
+[[send_email]]
+name = "MAIL"
+
+[vars]
+FROM = "cotizaciones@bigdataaisolutions.com"
+ALLOWED_ORIGINS = "https://jpcastillo2391.github.io,https://bigdataaisolutions.com,https://www.bigdataaisolutions.com"
+# TO (secreto): destinatarios separados por coma. Nunca queda en el código público.
