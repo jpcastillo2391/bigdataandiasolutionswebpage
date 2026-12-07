@@ -5,7 +5,7 @@
 window.SITE = Object.freeze({
   // Access Key de Web3Forms (https://web3forms.com, llega al correo que la pidió). Es pública por diseño.
   // Si está vacía se usa FormSubmit como respaldo.
-  web3formsKey: '311dc578-de7a-4840-b5c5-443c1fb1dd82',
+  web3formsKey: '182628b9-2709-46f3-8bac-101bfba599b8',
 
   // Correo de contacto visible en el sitio (y destino de FormSubmit si no hay web3formsKey).
   email: 'ceo@bigdataaisolutions.com',
@@ -25,6 +25,9 @@ window.SITE = Object.freeze({
 
   // Calendly: enlace del evento, p. ej. 'https://calendly.com/su-usuario/diagnostico'.
   calendlyUrl: '',
+
+  // Enlace para agendar llamada (TidyCal u otro). Se ofrece tras enviar la cotización y en la pestaña de llamada.
+  bookingUrl: 'https://tidycal.com/mscjosecastillo/30-minute-meeting',
 
   // Google Analytics 4: ID de medición, p. ej. 'G-XXXXXXXXXX'.
   gaId: '',

@@ -133,7 +133,7 @@ form.addEventListener('submit', async e => {
     track('generate_lead', {method: 'form'});
     const keep = Session.get();
     form.reset(); applyUser(keep);
-    show('ok', J.ok.replace('{name}', esc(d.nombre.split(' ')[0])).replace('{email}', esc(d.email)));
+    show('ok', J.ok.replace('{name}', esc(d.nombre.split(' ')[0])) + bookingButton());
   } catch (err) {
     // El detalle del servidor (p. ej. "This form needs Activation") ayuda a diagnosticar.
     console.error('Envío de cotización:', err);
@@ -151,6 +151,18 @@ $('wa').addEventListener('click', () => {
   track('generate_lead', {method: 'whatsapp'});
   const a = Object.assign(document.createElement('a'), {href: SITE.waLink(asText(d)), target: '_blank', rel: 'noopener'});
   document.body.append(a); a.click(); a.remove();
+});
+
+// ---------- Agenda ----------
+const bookingButton = () => SITE.bookingUrl
+  ? `<div class="actions" style="margin:12px 0 0"><a class="btn btn-p" href="${esc(SITE.bookingUrl)}" target="_blank" rel="noopener" data-track-book>${esc(J.book)}</a></div>`
+  : '';
+document.querySelectorAll('[data-book]').forEach(a => {
+  if (!SITE.bookingUrl) return;
+  Object.assign(a, {href: SITE.bookingUrl, textContent: J.book, hidden: false});
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-book],[data-track-book]')) track('generate_lead', {method: 'booking'});
 });
 
 // ---------- Calendly ----------

@@ -514,7 +514,7 @@
    "We send a proposal with scope, timeline and investment."
   ],
   "direct": "Prefer to write to us directly?",
-  "call_fallback": "Online booking is coming soon. Meanwhile, message us on WhatsApp or email and we'll set up the call.",
+  "call_fallback": "Prefer to talk? Book a 30-minute call or message us on WhatsApp or email.",
   "js": {
    "missing": "Please complete",
    "name": "your name",
@@ -522,7 +522,8 @@
    "email": "a valid email",
    "services": "at least one service",
    "detail": "a description (20 characters minimum)",
-   "ok": "Thank you, {name}! We received your request and sent a confirmation to {email}.",
+   "ok": "Thank you, {name}! We received your request and will get back to you soon.",
+   "book": "Book a 30-min call",
    "fail": "We couldn't send the form. You can send it <a href=\"{mail}\">by email</a> or with the WhatsApp button; your details are already included.",
    "subject": "New quote request",
    "title": "Quote request",
