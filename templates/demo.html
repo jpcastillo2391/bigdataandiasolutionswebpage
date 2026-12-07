@@ -77,4 +77,4 @@
 </section>
 <script type="application/json" id="i18n">{{ {'dash': c.dash, 'bot': c.bot, 'lang': c.lang}|tojson }}</script>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}demo.js"></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}demo.js?v={{ v["demo.js"] }}"></script>{% endblock %}

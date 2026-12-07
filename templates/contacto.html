@@ -132,4 +132,4 @@ aside .direct a{overflow-wrap:anywhere}
 </section>
 <script type="application/json" id="i18n">{{ {'js': f.js, 'send': f.send, 'sending': f.sending, 'lang': c.lang}|tojson }}</script>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}contacto.js"></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}contacto.js?v={{ v["contacto.js"] }}"></script>{% endblock %}

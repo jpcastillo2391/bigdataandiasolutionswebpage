@@ -5,6 +5,7 @@ Uso:  pip install jinja2 && python build.py
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import math
 import shutil
@@ -31,13 +32,19 @@ def waves_svg() -> str:
     return "".join(out)
 
 
+def asset_versions() -> dict[str, str]:
+    """Hash corto por archivo CSS/JS: el navegador descarga la versión nueva tras cada cambio."""
+    return {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+            for f in (ROOT / "static").iterdir() if f.suffix in {".css", ".js"}}
+
+
 def build() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "static", DIST)
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True)
-    shared = {"waves": waves_svg(), "year": dt.date.today().year}
+    shared = {"waves": waves_svg(), "year": dt.date.today().year, "v": asset_versions()}
     for lang, sub in LANGS.items():
         content = json.loads((ROOT / "content" / f"{lang}.json").read_text(encoding="utf-8"))
         out_dir = DIST / sub

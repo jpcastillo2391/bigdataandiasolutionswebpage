@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="{{ 'en' if c.lang == 'es' else 'es' }}" href="{{ alt }}{{ page }}.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ root }}site.css">
+<link rel="stylesheet" href="{{ root }}site.css?v={{ v["site.css"] }}">
 {% block head %}{% endblock %}
 </head>
 <body data-hero="{{ 'full' if page == 'index' else 'short' }}" data-wa="{{ c.wa_hello }}">
@@ -80,8 +80,8 @@
 </footer>
 
 <a class="wa-float" data-wa aria-label="WhatsApp">{{ WA_SVG|safe }}</a>
-<script src="{{ root }}config.js"></script>
-<script src="{{ root }}site.js"></script>
+<script src="{{ root }}config.js?v={{ v["config.js"] }}"></script>
+<script src="{{ root }}site.js?v={{ v["site.js"] }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
