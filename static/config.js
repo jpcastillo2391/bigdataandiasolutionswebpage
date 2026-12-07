@@ -3,7 +3,11 @@
 //  Deje un valor vacío ('') para desactivar esa función.
 // ============================================================
 window.SITE = Object.freeze({
-  // Correo que recibe las cotizaciones (vía FormSubmit; el primer envío pide confirmarlo).
+  // Access Key de Web3Forms (https://web3forms.com, llega al correo que la pidió). Es pública por diseño.
+  // Si está vacía se usa FormSubmit como respaldo.
+  web3formsKey: '',
+
+  // Correo de contacto visible en el sitio (y destino de FormSubmit si no hay web3formsKey).
   email: 'ceo@bigdataaisolutions.com',
 
   // Código de FormSubmit (viene en su correo de activación). Oculta el correo real en el código.
@@ -28,6 +32,8 @@ window.SITE = Object.freeze({
   // LinkedIn de la empresa o del fundador.
   linkedin: 'https://linkedin.com/in/mscjosecastillo',
 
-  get formEndpoint() { return `https://formsubmit.co/ajax/${this.formToken || this.email}`; },
+  get formEndpoint() {
+    return this.web3formsKey ? 'https://api.web3forms.com/submit' : `https://formsubmit.co/ajax/${this.formToken || this.email}`;
+  },
   waLink(text) { return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(text)}`; },
 });
