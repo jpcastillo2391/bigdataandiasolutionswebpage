@@ -5,7 +5,7 @@
 window.SITE = Object.freeze({
   // Access Key de Web3Forms (https://web3forms.com, llega al correo que la pidió). Es pública por diseño.
   // Si está vacía se usa FormSubmit como respaldo.
-  web3formsKey: '',
+  web3formsKey: '311dc578-de7a-4840-b5c5-443c1fb1dd82',
 
   // Correo de contacto visible en el sitio (y destino de FormSubmit si no hay web3formsKey).
   email: 'ceo@bigdataaisolutions.com',
