@@ -56,9 +56,25 @@
     </div>
   </div>
 </section>
+{%- macro flag(code, name, w=40) -%}{#- flagcdn solo sirve anchos 20/40/80/160… #}
+<img src="https://flagcdn.com/w{{ w }}/{{ code }}.png" srcset="https://flagcdn.com/w{{ w * 2 }}/{{ code }}.png 2x" width="{{ w }}" height="{{ (w * 3 / 4)|int }}" alt="{{ name }}" loading="lazy" decoding="async">
+{%- endmacro %}
+<section class="flags" aria-label="{{ c.foot.flags_h }}">
+  <p class="flags-h">{{ c.foot.flags_h }}</p>
+  <div class="flags-track">
+    {#- Lista duplicada: la animación recorre -50% y vuelve sin salto. #}
+    {%- for pass in [0, 1] %}
+    <ul class="flags-row"{% if pass %} aria-hidden="true"{% endif %}>
+      {%- for code, name in c.foot.flags %}<li>{{ flag(code, name) }}<span>{{ name }}</span></li>{% endfor %}
+    </ul>
+    {%- endfor %}
+  </div>
+</section>
+
 <footer class="foot">
   <div class="wrap">
     <span>© {{ year }} {{ c.legal }} · {{ c.foot.loc }}</span>
+    <span class="made">{{ flag('gt', 'Guatemala') }}{{ c.foot.made }}</span>
     <span class="links"><a data-mail href="#"></a><a data-linkedin href="#" target="_blank" rel="noopener">LinkedIn</a></span>
   </div>
 </footer>

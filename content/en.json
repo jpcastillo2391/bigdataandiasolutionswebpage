@@ -548,6 +548,86 @@
   "h": "Ready to turn your data into results?",
   "p": "Tell us your challenge. On a call we'll show you how we'd solve it.",
   "loc": "Guatemala · remote service across the region",
-  "rights": "All rights reserved."
+  "rights": "All rights reserved.",
+  "flags_h": "Solutions for companies across Latin America and beyond",
+  "made": "Proudly made in Guatemala for Latin America",
+  "flags": [
+   [
+    "gt",
+    "Guatemala"
+   ],
+   [
+    "mx",
+    "Mexico"
+   ],
+   [
+    "sv",
+    "El Salvador"
+   ],
+   [
+    "hn",
+    "Honduras"
+   ],
+   [
+    "ni",
+    "Nicaragua"
+   ],
+   [
+    "cr",
+    "Costa Rica"
+   ],
+   [
+    "pa",
+    "Panama"
+   ],
+   [
+    "co",
+    "Colombia"
+   ],
+   [
+    "ve",
+    "Venezuela"
+   ],
+   [
+    "ec",
+    "Ecuador"
+   ],
+   [
+    "pe",
+    "Peru"
+   ],
+   [
+    "bo",
+    "Bolivia"
+   ],
+   [
+    "cl",
+    "Chile"
+   ],
+   [
+    "ar",
+    "Argentina"
+   ],
+   [
+    "uy",
+    "Uruguay"
+   ],
+   [
+    "py",
+    "Paraguay"
+   ],
+   [
+    "do",
+    "Dominican Republic"
+   ],
+   [
+    "br",
+    "Brazil"
+   ],
+   [
+    "kr",
+    "South Korea"
+   ]
+  ]
  }
 }
