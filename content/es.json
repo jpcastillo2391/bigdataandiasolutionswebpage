@@ -550,6 +550,86 @@
   "h": "¿Listos para convertir sus datos en resultados?",
   "p": "Cuéntenos su reto. En una llamada le decimos cómo lo resolveríamos.",
   "loc": "Guatemala · servicio remoto en toda la región",
-  "rights": "Todos los derechos reservados."
+  "rights": "Todos los derechos reservados.",
+  "flags_h": "Soluciones para empresas de Latinoamérica y más allá",
+  "made": "Producto guatemalteco · Hecho en Guatemala para Latinoamérica",
+  "flags": [
+   [
+    "gt",
+    "Guatemala"
+   ],
+   [
+    "mx",
+    "México"
+   ],
+   [
+    "sv",
+    "El Salvador"
+   ],
+   [
+    "hn",
+    "Honduras"
+   ],
+   [
+    "ni",
+    "Nicaragua"
+   ],
+   [
+    "cr",
+    "Costa Rica"
+   ],
+   [
+    "pa",
+    "Panamá"
+   ],
+   [
+    "co",
+    "Colombia"
+   ],
+   [
+    "ve",
+    "Venezuela"
+   ],
+   [
+    "ec",
+    "Ecuador"
+   ],
+   [
+    "pe",
+    "Perú"
+   ],
+   [
+    "bo",
+    "Bolivia"
+   ],
+   [
+    "cl",
+    "Chile"
+   ],
+   [
+    "ar",
+    "Argentina"
+   ],
+   [
+    "uy",
+    "Uruguay"
+   ],
+   [
+    "py",
+    "Paraguay"
+   ],
+   [
+    "do",
+    "República Dominicana"
+   ],
+   [
+    "br",
+    "Brasil"
+   ],
+   [
+    "kr",
+    "Corea del Sur"
+   ]
+  ]
  }
 }

@@ -123,6 +123,19 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 .foot a{color:var(--ink);overflow-wrap:anywhere}
 .foot .links{display:flex;gap:18px;flex-wrap:wrap}
+.foot .made{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+.foot .made img{width:32px;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+
+/* Banda de banderas (carrusel infinito) */
+.flags{padding:22px 0 18px;border-top:1px solid var(--line);background:rgba(7,11,36,.8);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.flags-h{margin:0 0 14px;text-align:center;color:var(--mute);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.flags-track{display:flex;width:max-content;animation:flags 48s linear infinite}
+.flags:hover .flags-track{animation-play-state:paused}
+.flags-row{display:flex;gap:34px;margin:0;padding:0 17px;list-style:none}
+.flags-row li{display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink);font-size:15px}
+.flags-row img{width:40px;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+@keyframes flags{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.flags{mask-image:none}.flags-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.flags-row[aria-hidden]{display:none}.flags-row{flex-wrap:wrap;justify-content:center;row-gap:12px}}
 
 .wa-float{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:25;color:#fff}
 .wa-float svg{width:30px;height:30px;fill:currentColor}
