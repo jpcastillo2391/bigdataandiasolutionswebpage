@@ -27,6 +27,16 @@
 
 <section class="band">
   <div class="wrap">
+    <div class="head"><h2>{{ c.home.fc.h }}</h2><a class="btn btn-o btn-sm" href="ia.html">{{ c.home.fc.btn }} →</a></div>
+    <p class="lead" style="margin-top:-14px">{{ c.home.fc.p }}</p>
+    <div class="grid3 fc-items">
+      {% for t, d in c.home.fc["items"] %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
     <div class="head"><h2>{{ c.services_h }}</h2><a class="btn btn-o btn-sm" href="servicios.html">{{ c.home.more }} →</a></div>
     <div class="grid3 svc">{% for s in c.services %}{{ m.service(s, c, 2) }}{% endfor %}</div>
   </div>

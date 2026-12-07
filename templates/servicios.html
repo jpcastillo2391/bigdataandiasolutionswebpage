@@ -8,6 +8,16 @@
   </div>
 </section>
 <section class="band">
+  <div class="wrap card cta-card">
+    <div>
+      <h2>{{ c.svc_fc.h }}</h2>
+      <p class="lead">{{ c.svc_fc.p }}</p>
+      <div class="tags">{% for t in c.svc_fc.tags %}<span>{{ t }}</span>{% endfor %}</div>
+    </div>
+    <a class="btn btn-p" href="ia.html">{{ c.svc_fc.btn }} →</a>
+  </div>
+</section>
+<section class="band">
   <div class="wrap">
     <div class="head"><h2>{{ c.process_h }}</h2><p>{{ c.process_p }}</p></div>
     <div class="route" id="route" aria-hidden="true"></div>

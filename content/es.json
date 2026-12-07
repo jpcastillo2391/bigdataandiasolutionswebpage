@@ -6,6 +6,7 @@
  "nav": {
   "index": "Inicio",
   "servicios": "Servicios",
+  "ia": "IA y pronósticos",
   "casos": "Casos de éxito",
   "demo": "Demo en vivo",
   "nosotros": "Nosotros",
@@ -18,15 +19,16 @@
  "titles": {
   "index": "Datos e IA para su negocio",
   "servicios": "Servicios",
+  "ia": "Inteligencia artificial y modelos predictivos",
   "casos": "Casos de éxito",
   "demo": "Demo en vivo",
   "nosotros": "Nosotros",
   "contacto": "Contacto y cotización"
  },
- "desc": "Arquitectura de datos, ETL, nube, tableros directivos, machine learning y LLMs para empresas en Centroamérica y el mundo.",
+ "desc": "Pronóstico de ventas por SKU con SARIMA, modelos estocásticos y machine learning, IA generativa y plataformas de datos en Databricks, AWS y Azure para empresas en Centroamérica y el mundo.",
  "home": {
-  "h1": "Convertimos sus datos en decisiones e inteligencia artificial que trabaja para su negocio",
-  "lead": "Diseñamos, construimos y operamos plataformas de datos en la nube, tableros directivos y soluciones de IA, desde la arquitectura hasta la capacitación de su equipo.",
+  "h1": "Convertimos sus datos en decisiones, pronósticos e inteligencia artificial que trabaja para su negocio",
+  "lead": "Diseñamos, construimos y operamos plataformas de datos en la nube, tableros directivos, modelos predictivos que anticipan la venta de cada SKU y soluciones de IA generativa, desde la arquitectura hasta la capacitación de su equipo.",
   "stats": [
    [
     "10+ años",
@@ -58,7 +60,7 @@
    ],
    [
     "Inteligencia",
-    "Modelos de machine learning y asistentes con LLMs sobre sus propios datos."
+    "Modelos predictivos (SARIMA, estocásticos y machine learning) que pronostican la venta de cada SKU, y asistentes con LLMs sobre sus propios datos."
    ]
   ],
   "more": "Ver todos los servicios",
@@ -66,10 +68,29 @@
   "cases_more": "Ver casos de éxito",
   "demo_h": "Pruébelo antes de contratar",
   "demo_p": "Explore un tablero directivo de ejemplo y converse con un asistente de IA de demostración.",
-  "demo_btn": "Abrir demo en vivo"
+  "demo_btn": "Abrir demo en vivo",
+  "fc": {
+   "h": "Sepa cuánto va a vender de cada SKU",
+   "p": "Pronosticamos la demanda de cada producto, tienda y canal con modelos estadísticos, estocásticos y de machine learning, y le decimos qué tan seguros estamos de cada cifra.",
+   "items": [
+    [
+     "Series de tiempo",
+     "SARIMA, SARIMAX, Holt-Winters, Prophet y Theta capturan tendencia, estacionalidad, feriados y temporadas como Navidad o Semana Santa."
+    ],
+    [
+     "Modelos estocásticos",
+     "Simulación Monte Carlo, cadenas de Markov y procesos de Poisson para medir el riesgo: no solo la cifra más probable, también el rango de 80% y 95%."
+    ],
+    [
+     "Machine learning",
+     "XGBoost, LightGBM y redes neuronales que aprenden el efecto de precios, promociones, clima y competencia sobre miles de SKUs a la vez."
+    ]
+   ],
+   "btn": "Ver el laboratorio de pronóstico"
+  }
  },
  "services_h": "Lo que hacemos",
- "services_p": "Seis líneas de servicio que cubren el ciclo completo del dato, de la fuente al modelo de IA.",
+ "services_p": "Seis líneas de servicio que cubren el ciclo completo del dato, de la fuente al modelo predictivo y la IA generativa.",
  "services": [
   {
    "icon": "arch",
@@ -107,11 +128,13 @@
   {
    "icon": "ai",
    "c": "#8a4bff",
-   "t": "Machine Learning e IA",
+   "t": "Modelos predictivos y machine learning",
    "l": [
-    "Modelos de pronóstico, clasificación y segmentación",
+    "Pronóstico de ventas y demanda por SKU, tienda y canal (SARIMA, Prophet, Holt-Winters, XGBoost, LSTM)",
+    "Modelos estocásticos: Monte Carlo, cadenas de Markov, Poisson y escenarios de riesgo",
+    "Clasificación, churn, riesgo de crédito, fraude y segmentación de clientes",
     "Visión por computadora y robótica aplicada",
-    "MLOps: despliegue, monitoreo y versionado de modelos",
+    "MLOps: entrenamiento masivo, despliegue, monitoreo y versionado de modelos",
     "Automatización inteligente de procesos"
    ]
   },
@@ -121,6 +144,7 @@
    "t": "LLMs e IA generativa",
    "l": [
     "Asistentes y agentes sobre los documentos y datos de su empresa (RAG)",
+    "Agentes que consultan sus pronósticos y KPIs en lenguaje natural",
     "Integración de LLMs en la nube u on-premise",
     "Privacidad y control de datos sensibles",
     "Integración con sus sistemas y flujos de trabajo"
@@ -185,7 +209,18 @@
   "Docker",
   "Kubernetes",
   "GitHub Actions",
-  "Azure DevOps"
+  "Azure DevOps",
+  "statsmodels",
+  "Prophet",
+  "XGBoost",
+  "LightGBM",
+  "TensorFlow",
+  "Amazon SageMaker",
+  "Amazon Bedrock",
+  "Azure Machine Learning",
+  "Azure OpenAI",
+  "Microsoft Foundry",
+  "Mosaic AI"
  ],
  "cases_h": "Casos de éxito",
  "cases_p": "Proyectos realizados por los miembros de nuestro equipo. Omitimos los nombres de los clientes por confidencialidad.",
@@ -281,7 +316,7 @@
   }
  ],
  "demo_h": "Demo en vivo",
- "demo_p": "Dos ejemplos de lo que construimos. Todos los datos son ficticios.",
+ "demo_p": "Dos ejemplos de lo que construimos: un tablero directivo con pronóstico y un asistente de IA. Todos los datos son ficticios.",
  "dash": {
   "h": "Tablero directivo de ventas",
   "note": "Datos de ejemplo",
@@ -334,6 +369,7 @@
   "send": "Enviar",
   "chips": [
    "¿Qué servicios ofrecen?",
+   "¿Pueden pronosticar ventas por SKU?",
    "¿Cuánto cuesta un tablero?",
    "¿Cuánto tarda un proyecto?",
    "¿Pueden hacer un chatbot con nuestros documentos?"
@@ -347,6 +383,20 @@
      "ofrecen"
     ],
     "Trabajamos en seis líneas: arquitectura de datos, ETL e integraciones, tableros directivos, machine learning, LLMs e IA generativa, y nube con capacitación. Todas aparecen en la pestaña Servicios."
+   ],
+   [
+    [
+     "pronost",
+     "predic",
+     "sku",
+     "sarima",
+     "arima",
+     "demanda",
+     "forecast",
+     "estocast",
+     "monte carlo"
+    ],
+    "Sí. Pronosticamos la venta de cada SKU con SARIMA, Holt-Winters, Prophet, modelos estocásticos (Monte Carlo, Markov) y machine learning (XGBoost, LightGBM, LSTM). Elegimos el mejor modelo por SKU y entregamos intervalos de confianza. Vea la pestaña IA y pronósticos."
    ],
    [
     [
@@ -386,7 +436,7 @@
      "fabric",
      "databricks"
     ],
-    "Trabajamos con Azure, AWS, Microsoft Fabric, Databricks y Snowflake, con integración y despliegue continuos."
+    "Trabajamos con Databricks (MLflow, Mosaic AI, Agent Bricks), AWS (SageMaker, Bedrock), Azure (Azure Machine Learning, Microsoft Foundry, Azure OpenAI), Microsoft Fabric y Snowflake, con integración y despliegue continuos."
    ],
    [
     [
@@ -409,7 +459,7 @@
   ]
  },
  "about_h": "Nuestro equipo",
- "about_p": "Datos e inteligencia artificial bajo un mismo techo.",
+ "about_p": "Datos, modelos predictivos e inteligencia artificial bajo un mismo techo.",
  "people": [
   {
    "n": "MSc. José Pablo Castillo Rodas",
@@ -631,5 +681,397 @@
     "Corea del Sur"
    ]
   ]
+ },
+ "svc_fc": {
+  "h": "Modelos predictivos para cada SKU",
+  "p": "Entrenamos un modelo por SKU (o por SKU y tienda), elegimos automáticamente el que mejor predice y entregamos el pronóstico con intervalos de confianza directo a su ERP, su planeación de compras o Power BI.",
+  "tags": [
+   "ARIMA / SARIMA",
+   "SARIMAX",
+   "Holt-Winters / ETS",
+   "Prophet",
+   "Theta",
+   "TBATS",
+   "Croston / TSB",
+   "Monte Carlo",
+   "Cadenas de Markov",
+   "Procesos de Poisson",
+   "GARCH",
+   "Filtro de Kalman",
+   "Modelos bayesianos",
+   "XGBoost",
+   "LightGBM",
+   "Random Forest",
+   "LSTM",
+   "N-BEATS",
+   "Temporal Fusion Transformer",
+   "DeepAR",
+   "Chronos / TimesFM",
+   "Reconciliación jerárquica"
+  ],
+  "btn": "Explorar IA y pronósticos"
+ },
+ "demo_fc": {
+  "h": "¿Quiere ver el pronóstico por SKU en detalle?",
+  "p": "Compare SARIMA, Holt-Winters, machine learning y un ensamble, con bandas de confianza calculadas por simulación Monte Carlo.",
+  "btn": "Abrir laboratorio de pronóstico"
+ },
+ "ai": {
+  "h1": "Inteligencia artificial y modelos predictivos",
+  "lead": "Anticipamos cómo se van a comportar sus ventas, su inventario y sus clientes. Combinamos estadística clásica, modelos estocásticos, machine learning e IA generativa, y lo operamos en la nube que usted ya tiene: Databricks, AWS o Azure.",
+  "chips": [
+   "Pronóstico por SKU",
+   "SARIMA y series de tiempo",
+   "Modelos estocásticos",
+   "Machine learning",
+   "Deep learning",
+   "IA generativa y agentes",
+   "MLOps",
+   "Databricks · AWS · Azure"
+  ],
+  "cta_lab": "Probar el laboratorio",
+  "lab": {
+   "h": "Laboratorio de pronóstico por SKU",
+   "note": "Datos ficticios",
+   "p": "Elija un producto y un modelo. Cada modelo se entrena aquí mismo en su navegador con 36 meses de ventas, se evalúa con los últimos 6 meses que no vio y proyecta 12 meses con 500 simulaciones Monte Carlo.",
+   "sku_lbl": "Producto",
+   "skus": [
+    "Bebida 600 ml",
+    "Snack familiar",
+    "Detergente 1 kg",
+    "Protector solar"
+   ],
+   "model_lbl": "Modelo",
+   "models": [
+    "SARIMA",
+    "Holt-Winters",
+    "Machine learning",
+    "Ensamble"
+   ],
+   "k": [
+    "Venta próximos 3 meses (P50)",
+    "Stock de seguridad (95% de servicio)",
+    "Error en prueba (MAPE)",
+    "Modelo campeón"
+   ],
+   "chart": "Ventas mensuales y pronóstico a 12 meses",
+   "unit": "unidades",
+   "actual": "Real",
+   "forecast": "Pronóstico (P50)",
+   "band80": "Rango 80%",
+   "band95": "Rango 95%",
+   "promo": "Promoción",
+   "paths": "Mostrar trayectorias simuladas (Monte Carlo)",
+   "mape_h": "¿Qué modelo predice mejor este SKU?",
+   "mape_p": "Error porcentual medio (MAPE) en los 6 meses de prueba. Menor es mejor. En producción hacemos esta competencia para cada SKU y nos quedamos con el campeón.",
+   "champion": "campeón",
+   "table": "Ver pronóstico en tabla",
+   "th": [
+    "Mes",
+    "P50",
+    "Rango 80%",
+    "Rango 95%"
+   ],
+   "months": [
+    "Ene",
+    "Feb",
+    "Mar",
+    "Abr",
+    "May",
+    "Jun",
+    "Jul",
+    "Ago",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dic"
+   ],
+   "tip_fc": "Pronóstico",
+   "promo_effect": "Efecto estimado de cada promoción: {p} en la venta",
+   "ens_info": "Promedio de SARIMA, Holt-Winters y machine learning: suele reducir el error y es más estable",
+   "hw_info": "Suavizamiento exponencial triple (nivel, tendencia y estacionalidad)",
+   "prod": "En el navegador usamos versiones ligeras de cada modelo. En un proyecto real usamos statsmodels, Prophet, LightGBM, PyTorch y modelos fundacionales, con variables como precio, promociones, feriados, clima, inventario y macroeconomía."
+  },
+  "models_h": "Modelos que usamos",
+  "models_p": "No hay un modelo único que gane siempre. Probamos varias familias y elegimos, con datos, la que mejor funciona para cada producto y horizonte.",
+  "families": [
+   {
+    "t": "Series de tiempo clásicas",
+    "p": "La base del pronóstico de ventas: explican tendencia, estacionalidad y ciclos con pocos datos y son fáciles de auditar.",
+    "l": [
+     "ARIMA y SARIMA (estacionalidad mensual o semanal)",
+     "SARIMAX con variables externas: precio, promociones, feriados",
+     "Holt-Winters / ETS y modelo Theta",
+     "Prophet y TBATS para múltiples estacionalidades",
+     "Modelos de espacio de estados y filtro de Kalman"
+    ],
+    "c": "#ff2e4d"
+   },
+   {
+    "t": "Modelos estocásticos y de riesgo",
+    "p": "Para decidir con incertidumbre: en lugar de una sola cifra, generan miles de escenarios posibles y su probabilidad.",
+    "l": [
+     "Simulación Monte Carlo de demanda, precios y flujo de caja",
+     "Cadenas de Markov para migración de clientes y estados de cartera",
+     "Procesos de Poisson y binomial negativa para conteos y llegadas",
+     "Movimiento browniano geométrico para precios y materias primas",
+     "GARCH para volatilidad, VaR y escenarios de estrés"
+    ],
+    "c": "#e0338f"
+   },
+   {
+    "t": "Demanda intermitente",
+    "p": "Para SKUs de baja rotación, repuestos o productos nuevos, donde muchos meses tienen venta cero.",
+    "l": [
+     "Croston, SBA y TSB",
+     "ADIDA y agregación temporal",
+     "Modelos de conteo bayesianos",
+     "Pronóstico por analogía para lanzamientos (SKUs sin historia)"
+    ],
+    "c": "#b13bff"
+   },
+   {
+    "t": "Machine learning",
+    "p": "Aprenden relaciones no lineales entre la venta y decenas de variables, y escalan a miles de SKUs con un solo modelo global.",
+    "l": [
+     "XGBoost, LightGBM y CatBoost",
+     "Random Forest y regresión regularizada (Ridge, Lasso, Elastic Net)",
+     "Variables de calendario, rezagos, precio, promociones, clima y competencia",
+     "Clasificación: churn, riesgo de crédito, fraude, propensión de compra",
+     "Segmentación (k-means, DBSCAN) y detección de anomalías (Isolation Forest)"
+    ],
+    "c": "#8a4bff"
+   },
+   {
+    "t": "Deep learning y modelos fundacionales",
+    "p": "Redes neuronales para portafolios grandes y patrones complejos, y modelos preentrenados que pronostican aun con poca historia.",
+    "l": [
+     "LSTM, GRU y TCN",
+     "N-BEATS y N-HiTS",
+     "Temporal Fusion Transformer (interpretable)",
+     "DeepAR (pronóstico probabilístico)",
+     "Modelos fundacionales de series de tiempo: Chronos, TimesFM, Moirai"
+    ],
+    "c": "#5a63ff"
+   },
+   {
+    "t": "Bayesianos y causales",
+    "p": "Para medir el efecto real de una decisión y no solo una correlación.",
+    "l": [
+     "Modelos bayesianos jerárquicos (por categoría, región y SKU)",
+     "Impacto causal de promociones y campañas",
+     "Marketing mix modeling (MMM)",
+     "Elasticidad precio-demanda y canibalización",
+     "Pruebas A/B y diseño de experimentos"
+    ],
+    "c": "#2f7bff"
+   },
+   {
+    "t": "Pronóstico jerárquico",
+    "p": "Para que el pronóstico de SKU, categoría, tienda, región y total cuadre, como lo necesita finanzas.",
+    "l": [
+     "Bottom-up, top-down y middle-out",
+     "Reconciliación óptima (MinT)",
+     "Pronóstico por canal, cliente y punto de venta",
+     "Consenso entre comercial, finanzas y operaciones (S&OP)"
+    ],
+    "c": "#ff2e4d"
+   },
+   {
+    "t": "Optimización y decisión",
+    "p": "El pronóstico es el insumo; la decisión es el resultado. Convertimos la predicción en acciones.",
+    "l": [
+     "Stock de seguridad y punto de reorden por nivel de servicio",
+     "Sugerido de compras y reabastecimiento",
+     "Optimización de precios y promociones",
+     "Programación lineal y entera (rutas, producción, asignación)"
+    ],
+    "c": "#b13bff"
+   }
+  ],
+  "uses_h": "Qué podemos predecir para su empresa",
+  "uses_p": "Algunos de los problemas que resolvemos con modelos predictivos e IA.",
+  "uses": [
+   [
+    "Ventas y demanda por SKU",
+    "Por producto, tienda, canal y cliente, semanal o mensual, con intervalos de confianza."
+   ],
+   [
+    "Inventario y compras",
+    "Stock de seguridad, punto de reorden y sugerido de compra para reducir quiebres y sobreinventario."
+   ],
+   [
+    "Precios y promociones",
+    "Elasticidades, efecto real de cada promoción y canibalización entre productos."
+   ],
+   [
+    "Clientes",
+    "Probabilidad de abandono (churn), valor de vida (CLV), segmentación y próxima mejor oferta."
+   ],
+   [
+    "Riesgo y fraude",
+    "Scoring de crédito, detección de transacciones atípicas y alertas tempranas de cartera."
+   ],
+   [
+    "Finanzas",
+    "Flujo de caja, ingresos y gastos proyectados con escenarios Monte Carlo."
+   ],
+   [
+    "Operaciones",
+    "Mantenimiento predictivo, tiempos de entrega, capacidad de planta y personal por turno."
+   ],
+   [
+    "Visión por computadora",
+    "Conteo de productos en anaquel, control de calidad e inspección con cámaras."
+   ],
+   [
+    "Documentos y texto",
+    "Extracción de datos de facturas y contratos, clasificación de correos y análisis de sentimiento."
+   ]
+  ],
+  "cloud_h": "Lo que hacemos en Databricks, AWS y Azure",
+  "cloud_p": "Construimos sobre la nube que su empresa ya usa. Somos acreditados como Databricks Platform Architect en Azure y AWS.",
+  "clouds": [
+   {
+    "t": "Databricks",
+    "c": "#ff2e4d",
+    "p": "La plataforma lakehouse donde datos, pronósticos e IA viven juntos y gobernados.",
+    "l": [
+     "Lakehouse con Delta Lake y arquitectura Medallion (bronce, plata, oro)",
+     "Gobierno, linaje y permisos con Unity Catalog",
+     "Entrenamiento de miles de modelos por SKU en paralelo con Spark (applyInPandas / pandas UDF)",
+     "Seguimiento de experimentos y registro de modelos con MLflow",
+     "Feature Store para reutilizar variables entre modelos",
+     "AutoML de pronóstico como punto de partida",
+     "Model Serving para predicciones en tiempo real o por lotes",
+     "Mosaic AI: Vector Search, RAG y Agent Bricks para agentes sobre sus datos",
+     "Lakehouse Monitoring para detectar degradación de modelos y datos",
+     "Jobs y Lakeflow para orquestar el reentrenamiento",
+     "AI/BI y Genie: preguntas en lenguaje natural sobre sus tablas"
+    ],
+    "ideal": "Ideal si quiere una sola plataforma para ingeniería de datos, ciencia de datos e IA, en Azure, AWS o GCP."
+   },
+   {
+    "t": "AWS",
+    "c": "#e0338f",
+    "p": "Servicios administrados para entrenar, desplegar y escalar modelos y aplicaciones de IA generativa.",
+    "l": [
+     "Data lake en S3 con AWS Glue, Athena y Lake Formation",
+     "Data warehouse y ML en SQL con Amazon Redshift",
+     "Amazon SageMaker: notebooks, entrenamiento, pipelines, registro y endpoints",
+     "SageMaker Unified Studio para datos, analítica e IA en un solo lugar",
+     "SageMaker Canvas para que analistas creen pronósticos sin código",
+     "Amazon Bedrock: Claude, Llama y otros LLMs con Knowledge Bases (RAG) y Guardrails",
+     "Bedrock Agents y AgentCore para agentes en producción",
+     "Orquestación con Step Functions, Lambda y Amazon MWAA (Airflow)",
+     "Monitoreo con SageMaker Model Monitor y CloudWatch",
+     "Textract y Comprehend para documentos y texto"
+    ],
+    "ideal": "Ideal si su operación ya corre en AWS o necesita escalar endpoints de IA a muchos usuarios."
+   },
+   {
+    "t": "Azure",
+    "c": "#2f7bff",
+    "p": "El ecosistema Microsoft de punta a punta: datos, modelos, IA generativa y Power BI.",
+    "l": [
+     "Ingesta con Azure Data Factory y Lakehouse en Microsoft Fabric o ADLS",
+     "Azure Machine Learning: AutoML de pronóstico, entrenamiento y pipelines",
+     "Many Models y modelos jerárquicos para miles de SKUs",
+     "Endpoints administrados en línea y por lotes",
+     "Microsoft Foundry (antes Azure AI Foundry): catálogo de modelos, agentes y evaluación",
+     "Azure OpenAI y Azure AI Search para asistentes con RAG",
+     "Fabric Data Science y Real-Time Intelligence",
+     "Document Intelligence para facturas y formularios",
+     "CI/CD con Azure DevOps o GitHub Actions",
+     "Pronósticos publicados directo en Power BI y Copilot"
+    ],
+    "ideal": "Ideal si su empresa trabaja con Microsoft 365, Dynamics o Power BI."
+   }
+  ],
+  "flow_h": "Del dato al pronóstico en producción",
+  "flow_p": "Así operamos un sistema de pronóstico por SKU, sin importar la nube.",
+  "flow": [
+   [
+    "Ingesta",
+    "Ventas, inventario, precios, promociones y calendario desde su ERP, POS o archivos."
+   ],
+   [
+    "Calidad y variables",
+    "Limpieza, quiebres de stock, feriados, rezagos y variables externas."
+   ],
+   [
+    "Entrenamiento masivo",
+    "Varios modelos por SKU, en paralelo, con validación en el tiempo (backtesting)."
+   ],
+   [
+    "Selección del campeón",
+    "Por SKU elegimos el modelo con menor error (MAPE, WAPE, sesgo)."
+   ],
+   [
+    "Publicación",
+    "Pronóstico e intervalos en su data warehouse, ERP, Power BI o API."
+   ],
+   [
+    "Monitoreo",
+    "Comparamos pronóstico contra venta real y reentrenamos de forma automática."
+   ]
+  ],
+  "genai_h": "IA generativa y agentes",
+  "genai_p": "Además de predecir, ponemos a la IA a trabajar con sus datos y documentos, cuidando la privacidad.",
+  "genai": [
+   [
+    "Asistentes con sus documentos (RAG)",
+    "Responden con base en manuales, políticas y contratos, citando la fuente."
+   ],
+   [
+    "Agentes de datos",
+    "\"¿Cuánto venderemos del SKU 1043 en marzo?\": el agente consulta el pronóstico y responde con la cifra y su rango."
+   ],
+   [
+    "Preguntas en lenguaje natural sobre sus tablas",
+    "Texto a SQL sobre su lakehouse, con los permisos de cada usuario."
+   ],
+   [
+    "Automatización de documentos",
+    "Lectura de facturas, órdenes y formularios, con validación y carga a su ERP."
+   ],
+   [
+    "Resúmenes y reportes automáticos",
+    "Explicaciones en palabras de por qué subió o bajó la venta y qué SKUs requieren atención."
+   ],
+   [
+    "Seguridad y control",
+    "Modelos en su nube o en sus servidores, guardrails, auditoría y evaluación de respuestas."
+   ]
+  ],
+  "faq_h": "Preguntas frecuentes",
+  "faq": [
+   [
+    "¿Cuánta historia necesito para pronosticar?",
+    "Lo ideal son al menos 2 años de ventas mensuales o 1 año semanal para captar la estacionalidad. Para SKUs nuevos usamos pronóstico por analogía y modelos fundacionales."
+   ],
+   [
+    "¿Qué tan preciso será el pronóstico?",
+    "Depende de cada SKU. Medimos el error con datos que el modelo no vio (MAPE, WAPE y sesgo) y siempre lo comparamos con su método actual, para que vea la mejora en cifras."
+   ],
+   [
+    "¿Por qué entregan rangos y no una sola cifra?",
+    "Porque la venta tiene incertidumbre. Con el rango de 80% o 95% puede definir stock de seguridad y escenarios, en lugar de adivinar."
+   ],
+   [
+    "¿Se integra con mi ERP y Power BI?",
+    "Sí. Publicamos los pronósticos en su data warehouse, en archivos, en Power BI o por API para SAP, Dynamics u otro ERP."
+   ],
+   [
+    "¿Tengo que cambiar de nube?",
+    "No. Trabajamos en Databricks, AWS, Azure o Fabric, sobre lo que ya tiene."
+   ],
+   [
+    "¿Mis datos quedan privados?",
+    "Sí. Los datos y modelos viven en su cuenta de nube; no los usamos para entrenar nada fuera de su empresa."
+   ]
+  ],
+  "cta_h": "¿Quiere ver su propio pronóstico?",
+  "cta_p": "Envíenos una muestra de ventas por SKU y le mostramos un primer pronóstico con su error medido."
  }
 }

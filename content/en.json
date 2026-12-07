@@ -6,6 +6,7 @@
  "nav": {
   "index": "Home",
   "servicios": "Services",
+  "ia": "AI & forecasting",
   "casos": "Case studies",
   "demo": "Live demo",
   "nosotros": "About us",
@@ -18,15 +19,16 @@
  "titles": {
   "index": "Data and AI for your business",
   "servicios": "Services",
+  "ia": "Artificial intelligence and predictive models",
   "casos": "Case studies",
   "demo": "Live demo",
   "nosotros": "About us",
   "contacto": "Contact and quote"
  },
- "desc": "Data architecture, ETL, cloud, executive dashboards, machine learning and LLMs for companies in Central America and worldwide.",
+ "desc": "SKU-level sales forecasting with SARIMA, stochastic models and machine learning, generative AI and data platforms on Databricks, AWS and Azure for companies in Central America and worldwide.",
  "home": {
-  "h1": "We turn your data into decisions and AI that works for your business",
-  "lead": "We design, build and run cloud data platforms, executive dashboards and AI solutions, from architecture to training your team.",
+  "h1": "We turn your data into decisions, forecasts and AI that works for your business",
+  "lead": "We design, build and run cloud data platforms, executive dashboards, predictive models that anticipate sales for every SKU and generative AI solutions, from architecture to training your team.",
   "stats": [
    [
     "10+ years",
@@ -58,7 +60,7 @@
    ],
    [
     "Intelligence",
-    "Machine learning models and LLM assistants built on your own data."
+    "Predictive models (SARIMA, stochastic and machine learning) that forecast sales for every SKU, and LLM assistants built on your own data."
    ]
   ],
   "more": "See all services",
@@ -66,10 +68,29 @@
   "cases_more": "See case studies",
   "demo_h": "Try it before you hire us",
   "demo_p": "Explore a sample executive dashboard and chat with a demo AI assistant.",
-  "demo_btn": "Open live demo"
+  "demo_btn": "Open live demo",
+  "fc": {
+   "h": "Know how much of each SKU you will sell",
+   "p": "We forecast demand for every product, store and channel with statistical, stochastic and machine learning models, and tell you how confident we are in every number.",
+   "items": [
+    [
+     "Time series",
+     "SARIMA, SARIMAX, Holt-Winters, Prophet and Theta capture trend, seasonality, holidays and peaks like Christmas or Easter."
+    ],
+    [
+     "Stochastic models",
+     "Monte Carlo simulation, Markov chains and Poisson processes to measure risk: not just the most likely number, but the 80% and 95% range."
+    ],
+    [
+     "Machine learning",
+     "XGBoost, LightGBM and neural networks that learn the effect of price, promotions, weather and competition across thousands of SKUs at once."
+    ]
+   ],
+   "btn": "See the forecasting lab"
+  }
  },
  "services_h": "What we do",
- "services_p": "Six service lines covering the full data lifecycle, from source to AI model.",
+ "services_p": "Six service lines covering the full data lifecycle, from source to predictive model and generative AI.",
  "services": [
   {
    "icon": "arch",
@@ -107,11 +128,13 @@
   {
    "icon": "ai",
    "c": "#8a4bff",
-   "t": "Machine learning and AI",
+   "t": "Predictive models and machine learning",
    "l": [
-    "Forecasting, classification and segmentation models",
+    "Sales and demand forecasting by SKU, store and channel (SARIMA, Prophet, Holt-Winters, XGBoost, LSTM)",
+    "Stochastic models: Monte Carlo, Markov chains, Poisson and risk scenarios",
+    "Classification, churn, credit risk, fraud and customer segmentation",
     "Computer vision and applied robotics",
-    "MLOps: model deployment, monitoring and versioning",
+    "MLOps: large-scale training, deployment, monitoring and model versioning",
     "Intelligent process automation"
    ]
   },
@@ -121,6 +144,7 @@
    "t": "LLMs and generative AI",
    "l": [
     "Assistants and agents over your company's documents and data (RAG)",
+    "Agents that query your forecasts and KPIs in natural language",
     "LLM integration in the cloud or on-premise",
     "Privacy and control of sensitive data",
     "Integration with your systems and workflows"
@@ -185,7 +209,18 @@
   "Docker",
   "Kubernetes",
   "GitHub Actions",
-  "Azure DevOps"
+  "Azure DevOps",
+  "statsmodels",
+  "Prophet",
+  "XGBoost",
+  "LightGBM",
+  "TensorFlow",
+  "Amazon SageMaker",
+  "Amazon Bedrock",
+  "Azure Machine Learning",
+  "Azure OpenAI",
+  "Microsoft Foundry",
+  "Mosaic AI"
  ],
  "cases_h": "Case studies",
  "cases_p": "Projects delivered by members of our team. Client names are omitted for confidentiality.",
@@ -281,7 +316,7 @@
   }
  ],
  "demo_h": "Live demo",
- "demo_p": "Two examples of what we build. All data is fictitious.",
+ "demo_p": "Two examples of what we build: an executive dashboard with a forecast and an AI assistant. All data is fictitious.",
  "dash": {
   "h": "Executive sales dashboard",
   "note": "Sample data",
@@ -334,6 +369,7 @@
   "send": "Send",
   "chips": [
    "What services do you offer?",
+   "Can you forecast sales by SKU?",
    "How much does a dashboard cost?",
    "How long does a project take?",
    "Can you build a chatbot on our documents?"
@@ -347,6 +383,19 @@
      "do you do"
     ],
     "We work in six lines: data architecture, ETL and integrations, executive dashboards, machine learning, LLMs and generative AI, and cloud with training. They're all on the Services tab."
+   ],
+   [
+    [
+     "forecast",
+     "predict",
+     "sku",
+     "sarima",
+     "arima",
+     "demand",
+     "stochastic",
+     "monte carlo"
+    ],
+    "Yes. We forecast sales for every SKU with SARIMA, Holt-Winters, Prophet, stochastic models (Monte Carlo, Markov) and machine learning (XGBoost, LightGBM, LSTM). We pick the best model per SKU and deliver confidence intervals. See the AI & forecasting tab."
    ],
    [
     [
@@ -385,7 +434,7 @@
      "fabric",
      "databricks"
     ],
-    "We work with Azure, AWS, Microsoft Fabric, Databricks and Snowflake, with continuous integration and deployment."
+    "We work with Databricks (MLflow, Mosaic AI, Agent Bricks), AWS (SageMaker, Bedrock), Azure (Azure Machine Learning, Microsoft Foundry, Azure OpenAI), Microsoft Fabric and Snowflake, with continuous integration and deployment."
    ],
    [
     [
@@ -407,7 +456,7 @@
   ]
  },
  "about_h": "Our team",
- "about_p": "Data and artificial intelligence under one roof.",
+ "about_p": "Data, predictive models and artificial intelligence under one roof.",
  "people": [
   {
    "n": "José Pablo Castillo Rodas, MSc",
@@ -629,5 +678,397 @@
     "South Korea"
    ]
   ]
+ },
+ "svc_fc": {
+  "h": "Predictive models for every SKU",
+  "p": "We train one model per SKU (or per SKU and store), automatically pick the one that predicts best and deliver the forecast with confidence intervals straight to your ERP, purchase planning or Power BI.",
+  "tags": [
+   "ARIMA / SARIMA",
+   "SARIMAX",
+   "Holt-Winters / ETS",
+   "Prophet",
+   "Theta",
+   "TBATS",
+   "Croston / TSB",
+   "Monte Carlo",
+   "Markov chains",
+   "Poisson processes",
+   "GARCH",
+   "Kalman filter",
+   "Bayesian models",
+   "XGBoost",
+   "LightGBM",
+   "Random Forest",
+   "LSTM",
+   "N-BEATS",
+   "Temporal Fusion Transformer",
+   "DeepAR",
+   "Chronos / TimesFM",
+   "Hierarchical reconciliation"
+  ],
+  "btn": "Explore AI and forecasting"
+ },
+ "demo_fc": {
+  "h": "Want to see SKU-level forecasting in detail?",
+  "p": "Compare SARIMA, Holt-Winters, machine learning and an ensemble, with confidence bands computed by Monte Carlo simulation.",
+  "btn": "Open the forecasting lab"
+ },
+ "ai": {
+  "h1": "Artificial intelligence and predictive models",
+  "lead": "We anticipate how your sales, inventory and customers will behave. We combine classical statistics, stochastic models, machine learning and generative AI, and run it on the cloud you already have: Databricks, AWS or Azure.",
+  "chips": [
+   "SKU-level forecasting",
+   "SARIMA and time series",
+   "Stochastic models",
+   "Machine learning",
+   "Deep learning",
+   "Generative AI and agents",
+   "MLOps",
+   "Databricks · AWS · Azure"
+  ],
+  "cta_lab": "Try the lab",
+  "lab": {
+   "h": "SKU forecasting lab",
+   "note": "Fictitious data",
+   "p": "Pick a product and a model. Each model is trained right here in your browser on 36 months of sales, tested on the last 6 months it never saw, and projects 12 months with 500 Monte Carlo simulations.",
+   "sku_lbl": "Product",
+   "skus": [
+    "Soft drink 600 ml",
+    "Family snack",
+    "Detergent 1 kg",
+    "Sunscreen"
+   ],
+   "model_lbl": "Model",
+   "models": [
+    "SARIMA",
+    "Holt-Winters",
+    "Machine learning",
+    "Ensemble"
+   ],
+   "k": [
+    "Next 3 months sales (P50)",
+    "Safety stock (95% service)",
+    "Test error (MAPE)",
+    "Champion model"
+   ],
+   "chart": "Monthly sales and 12-month forecast",
+   "unit": "units",
+   "actual": "Actual",
+   "forecast": "Forecast (P50)",
+   "band80": "80% range",
+   "band95": "95% range",
+   "promo": "Promotion",
+   "paths": "Show simulated paths (Monte Carlo)",
+   "mape_h": "Which model predicts this SKU best?",
+   "mape_p": "Mean absolute percentage error (MAPE) on the 6 test months. Lower is better. In production we run this contest for every SKU and keep the champion.",
+   "champion": "champion",
+   "table": "View forecast as a table",
+   "th": [
+    "Month",
+    "P50",
+    "80% range",
+    "95% range"
+   ],
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+   ],
+   "tip_fc": "Forecast",
+   "promo_effect": "Estimated effect of each promotion: {p} on sales",
+   "ens_info": "Average of SARIMA, Holt-Winters and machine learning: usually lowers the error and is more stable",
+   "hw_info": "Triple exponential smoothing (level, trend and seasonality)",
+   "prod": "In the browser we use lightweight versions of each model. In a real project we use statsmodels, Prophet, LightGBM, PyTorch and foundation models, with drivers such as price, promotions, holidays, weather, inventory and macroeconomics."
+  },
+  "models_h": "Models we use",
+  "models_p": "No single model always wins. We test several families and pick, with data, the one that works best for each product and horizon.",
+  "families": [
+   {
+    "t": "Classical time series",
+    "p": "The backbone of sales forecasting: they explain trend, seasonality and cycles with little data and are easy to audit.",
+    "l": [
+     "ARIMA and SARIMA (monthly or weekly seasonality)",
+     "SARIMAX with external drivers: price, promotions, holidays",
+     "Holt-Winters / ETS and the Theta model",
+     "Prophet and TBATS for multiple seasonalities",
+     "State space models and the Kalman filter"
+    ],
+    "c": "#ff2e4d"
+   },
+   {
+    "t": "Stochastic and risk models",
+    "p": "To decide under uncertainty: instead of a single number, they generate thousands of possible scenarios and their probability.",
+    "l": [
+     "Monte Carlo simulation of demand, prices and cash flow",
+     "Markov chains for customer migration and portfolio states",
+     "Poisson and negative binomial processes for counts and arrivals",
+     "Geometric Brownian motion for prices and commodities",
+     "GARCH for volatility, VaR and stress scenarios"
+    ],
+    "c": "#e0338f"
+   },
+   {
+    "t": "Intermittent demand",
+    "p": "For slow movers, spare parts or new products, where many months have zero sales.",
+    "l": [
+     "Croston, SBA and TSB",
+     "ADIDA and temporal aggregation",
+     "Bayesian count models",
+     "Forecasting by analogy for launches (SKUs with no history)"
+    ],
+    "c": "#b13bff"
+   },
+   {
+    "t": "Machine learning",
+    "p": "They learn non-linear relationships between sales and dozens of drivers, and scale to thousands of SKUs with a single global model.",
+    "l": [
+     "XGBoost, LightGBM and CatBoost",
+     "Random Forest and regularized regression (Ridge, Lasso, Elastic Net)",
+     "Calendar, lag, price, promotion, weather and competition features",
+     "Classification: churn, credit risk, fraud, purchase propensity",
+     "Segmentation (k-means, DBSCAN) and anomaly detection (Isolation Forest)"
+    ],
+    "c": "#8a4bff"
+   },
+   {
+    "t": "Deep learning and foundation models",
+    "p": "Neural networks for large portfolios and complex patterns, and pre-trained models that forecast even with little history.",
+    "l": [
+     "LSTM, GRU and TCN",
+     "N-BEATS and N-HiTS",
+     "Temporal Fusion Transformer (interpretable)",
+     "DeepAR (probabilistic forecasting)",
+     "Time series foundation models: Chronos, TimesFM, Moirai"
+    ],
+    "c": "#5a63ff"
+   },
+   {
+    "t": "Bayesian and causal",
+    "p": "To measure the real effect of a decision, not just a correlation.",
+    "l": [
+     "Hierarchical Bayesian models (by category, region and SKU)",
+     "Causal impact of promotions and campaigns",
+     "Marketing mix modeling (MMM)",
+     "Price elasticity and cannibalization",
+     "A/B testing and experiment design"
+    ],
+    "c": "#2f7bff"
+   },
+   {
+    "t": "Hierarchical forecasting",
+    "p": "So that SKU, category, store, region and total forecasts add up, the way finance needs them.",
+    "l": [
+     "Bottom-up, top-down and middle-out",
+     "Optimal reconciliation (MinT)",
+     "Forecasts by channel, customer and point of sale",
+     "Consensus between sales, finance and operations (S&OP)"
+    ],
+    "c": "#ff2e4d"
+   },
+   {
+    "t": "Optimization and decisions",
+    "p": "The forecast is the input; the decision is the outcome. We turn predictions into actions.",
+    "l": [
+     "Safety stock and reorder point by service level",
+     "Suggested purchase orders and replenishment",
+     "Price and promotion optimization",
+     "Linear and integer programming (routes, production, allocation)"
+    ],
+    "c": "#b13bff"
+   }
+  ],
+  "uses_h": "What we can predict for your company",
+  "uses_p": "Some of the problems we solve with predictive models and AI.",
+  "uses": [
+   [
+    "Sales and demand by SKU",
+    "By product, store, channel and customer, weekly or monthly, with confidence intervals."
+   ],
+   [
+    "Inventory and purchasing",
+    "Safety stock, reorder points and suggested orders to cut stockouts and overstock."
+   ],
+   [
+    "Pricing and promotions",
+    "Elasticities, the real effect of each promotion and cannibalization between products."
+   ],
+   [
+    "Customers",
+    "Churn probability, customer lifetime value (CLV), segmentation and next best offer."
+   ],
+   [
+    "Risk and fraud",
+    "Credit scoring, unusual transaction detection and early portfolio alerts."
+   ],
+   [
+    "Finance",
+    "Cash flow, revenue and expense projections with Monte Carlo scenarios."
+   ],
+   [
+    "Operations",
+    "Predictive maintenance, delivery times, plant capacity and staffing per shift."
+   ],
+   [
+    "Computer vision",
+    "On-shelf product counts, quality control and camera inspection."
+   ],
+   [
+    "Documents and text",
+    "Data extraction from invoices and contracts, email classification and sentiment analysis."
+   ]
+  ],
+  "cloud_h": "What we do on Databricks, AWS and Azure",
+  "cloud_p": "We build on the cloud your company already uses. We are accredited Databricks Platform Architects on Azure and AWS.",
+  "clouds": [
+   {
+    "t": "Databricks",
+    "c": "#ff2e4d",
+    "p": "The lakehouse platform where data, forecasts and AI live together, governed.",
+    "l": [
+     "Lakehouse with Delta Lake and Medallion architecture (bronze, silver, gold)",
+     "Governance, lineage and permissions with Unity Catalog",
+     "Training thousands of per-SKU models in parallel with Spark (applyInPandas / pandas UDF)",
+     "Experiment tracking and model registry with MLflow",
+     "Feature Store to reuse features across models",
+     "Forecasting AutoML as a starting point",
+     "Model Serving for real-time or batch predictions",
+     "Mosaic AI: Vector Search, RAG and Agent Bricks for agents on your data",
+     "Lakehouse Monitoring to detect model and data drift",
+     "Jobs and Lakeflow to orchestrate retraining",
+     "AI/BI and Genie: natural language questions over your tables"
+    ],
+    "ideal": "Ideal if you want a single platform for data engineering, data science and AI, on Azure, AWS or GCP."
+   },
+   {
+    "t": "AWS",
+    "c": "#e0338f",
+    "p": "Managed services to train, deploy and scale models and generative AI applications.",
+    "l": [
+     "S3 data lake with AWS Glue, Athena and Lake Formation",
+     "Data warehouse and in-SQL ML with Amazon Redshift",
+     "Amazon SageMaker: notebooks, training, pipelines, registry and endpoints",
+     "SageMaker Unified Studio for data, analytics and AI in one place",
+     "SageMaker Canvas so analysts can build no-code forecasts",
+     "Amazon Bedrock: Claude, Llama and other LLMs with Knowledge Bases (RAG) and Guardrails",
+     "Bedrock Agents and AgentCore for production agents",
+     "Orchestration with Step Functions, Lambda and Amazon MWAA (Airflow)",
+     "Monitoring with SageMaker Model Monitor and CloudWatch",
+     "Textract and Comprehend for documents and text"
+    ],
+    "ideal": "Ideal if your operation already runs on AWS or you need to scale AI endpoints to many users."
+   },
+   {
+    "t": "Azure",
+    "c": "#2f7bff",
+    "p": "The end-to-end Microsoft ecosystem: data, models, generative AI and Power BI.",
+    "l": [
+     "Ingestion with Azure Data Factory and a lakehouse in Microsoft Fabric or ADLS",
+     "Azure Machine Learning: forecasting AutoML, training and pipelines",
+     "Many Models and hierarchical models for thousands of SKUs",
+     "Managed online and batch endpoints",
+     "Microsoft Foundry (formerly Azure AI Foundry): model catalog, agents and evaluation",
+     "Azure OpenAI and Azure AI Search for RAG assistants",
+     "Fabric Data Science and Real-Time Intelligence",
+     "Document Intelligence for invoices and forms",
+     "CI/CD with Azure DevOps or GitHub Actions",
+     "Forecasts published straight to Power BI and Copilot"
+    ],
+    "ideal": "Ideal if your company works with Microsoft 365, Dynamics or Power BI."
+   }
+  ],
+  "flow_h": "From data to forecasts in production",
+  "flow_p": "This is how we run a SKU forecasting system, on any cloud.",
+  "flow": [
+   [
+    "Ingestion",
+    "Sales, inventory, prices, promotions and calendar from your ERP, POS or files."
+   ],
+   [
+    "Quality and features",
+    "Cleaning, stockouts, holidays, lags and external drivers."
+   ],
+   [
+    "Large-scale training",
+    "Several models per SKU, in parallel, with time-based validation (backtesting)."
+   ],
+   [
+    "Champion selection",
+    "For each SKU we pick the model with the lowest error (MAPE, WAPE, bias)."
+   ],
+   [
+    "Publishing",
+    "Forecasts and intervals in your data warehouse, ERP, Power BI or API."
+   ],
+   [
+    "Monitoring",
+    "We compare forecast against actual sales and retrain automatically."
+   ]
+  ],
+  "genai_h": "Generative AI and agents",
+  "genai_p": "Beyond prediction, we put AI to work with your data and documents, keeping them private.",
+  "genai": [
+   [
+    "Assistants over your documents (RAG)",
+    "They answer from your manuals, policies and contracts, citing the source."
+   ],
+   [
+    "Data agents",
+    "\"How much of SKU 1043 will we sell in March?\": the agent queries the forecast and answers with the number and its range."
+   ],
+   [
+    "Natural language questions over your tables",
+    "Text to SQL on your lakehouse, honoring each user's permissions."
+   ],
+   [
+    "Document automation",
+    "Reading invoices, orders and forms, with validation and loading into your ERP."
+   ],
+   [
+    "Automatic summaries and reports",
+    "Plain-language explanations of why sales went up or down and which SKUs need attention."
+   ],
+   [
+    "Security and control",
+    "Models in your cloud or on your servers, guardrails, auditing and answer evaluation."
+   ]
+  ],
+  "faq_h": "Frequently asked questions",
+  "faq": [
+   [
+    "How much history do I need to forecast?",
+    "Ideally at least 2 years of monthly or 1 year of weekly sales to capture seasonality. For new SKUs we use forecasting by analogy and foundation models."
+   ],
+   [
+    "How accurate will the forecast be?",
+    "It depends on each SKU. We measure error on data the model never saw (MAPE, WAPE and bias) and always compare it to your current method, so you see the improvement in numbers."
+   ],
+   [
+    "Why do you deliver ranges instead of a single number?",
+    "Because sales are uncertain. With the 80% or 95% range you can set safety stock and scenarios instead of guessing."
+   ],
+   [
+    "Does it integrate with my ERP and Power BI?",
+    "Yes. We publish forecasts to your data warehouse, to files, to Power BI or via API for SAP, Dynamics or any other ERP."
+   ],
+   [
+    "Do I have to switch clouds?",
+    "No. We work on Databricks, AWS, Azure or Fabric, on top of what you already have."
+   ],
+   [
+    "Does my data stay private?",
+    "Yes. Data and models live in your cloud account; we don't use them to train anything outside your company."
+   ]
+  ],
+  "cta_h": "Want to see your own forecast?",
+  "cta_p": "Send us a sample of sales by SKU and we will show you a first forecast with its measured error."
  }
 }
