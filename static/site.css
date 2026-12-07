@@ -102,6 +102,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .disclaimer{font-size:13px;color:var(--mute);margin-top:20px}
 
 /* Nosotros */
+.person .photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;border-radius:12px;margin:0 0 18px;background:#0d1440}
 .person h3{font-size:22px}
 .person .role{font-weight:600;margin:4px 0 12px}
 .person p{margin:0 0 10px;color:#d7dcf6;font-size:15px}

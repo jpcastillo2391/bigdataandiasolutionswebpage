@@ -7,6 +7,7 @@
     <div class="grid2" style="margin-top:32px">
       {% for p in c.people %}
       <article class="card person">
+        {% if p.img %}<img class="photo" src="{{ root }}{{ p.img }}" alt="{{ p.n }}" width="656" height="718" loading="lazy" decoding="async">{% endif %}
         <h3>{{ p.n }}</h3>
         <div class="role grad">{{ p.r }}</div>
         {% for x in p.p %}<p>{{ x }}</p>{% endfor %}

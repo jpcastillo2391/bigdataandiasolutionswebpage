@@ -411,6 +411,7 @@
  "people": [
   {
    "n": "José Pablo Castillo Rodas, MSc",
+   "img": "team/jose-castillo.webp",
    "r": "Co-founder · Cloud Data Architect",
    "p": [
     "10+ years designing enterprise data platforms, migrating Data Warehouses and legacy ETL to the cloud, and leading teams of 10 to 35 people.",
@@ -429,6 +430,7 @@
   },
   {
    "n": "Juan Fernando Medrano, Eng.",
+   "img": "team/juan-medrano.webp",
    "r": "Co-founder · AI and Robotics Engineer",
    "p": [
     "Specialist in artificial intelligence and robotics, focused on bringing AI models, vision and automation to real business problems.",
