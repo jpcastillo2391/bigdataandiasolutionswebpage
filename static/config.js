@@ -8,7 +8,7 @@ window.SITE = Object.freeze({
   web3formsKey: '182628b9-2709-46f3-8bac-101bfba599b8',
 
   // Correo de contacto visible en el sitio (y destino de FormSubmit si no hay web3formsKey).
-  email: 'ceo@bigdataaisolutions.com',
+  email: 'mscjosecastillo@bigdataaisolutions.com',
 
   // Código de FormSubmit (viene en su correo de activación). Oculta el correo real en el código.
   // Vacío a propósito: el código anterior apuntaba al Gmail. Péguelo aquí cuando llegue la activación a ceo@.
