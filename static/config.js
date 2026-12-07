@@ -3,7 +3,11 @@
 //  Deje un valor vacío ('') para desactivar esa función.
 // ============================================================
 window.SITE = Object.freeze({
-  // Correo que recibe las cotizaciones (vía FormSubmit; el primer envío pide confirmarlo).
+  // Access Key de Web3Forms (https://web3forms.com, llega al correo que la pidió). Es pública por diseño.
+  // Si está vacía se usa FormSubmit como respaldo.
+  web3formsKey: '182628b9-2709-46f3-8bac-101bfba599b8',
+
+  // Correo de contacto visible en el sitio (y destino de FormSubmit si no hay web3formsKey).
   email: 'ceo@bigdataaisolutions.com',
 
   // Código de FormSubmit (viene en su correo de activación). Oculta el correo real en el código.
@@ -22,12 +26,17 @@ window.SITE = Object.freeze({
   // Calendly: enlace del evento, p. ej. 'https://calendly.com/su-usuario/diagnostico'.
   calendlyUrl: '',
 
+  // Enlace para agendar llamada (TidyCal u otro). Se ofrece tras enviar la cotización y en la pestaña de llamada.
+  bookingUrl: 'https://tidycal.com/mscjosecastillo/30-minute-meeting',
+
   // Google Analytics 4: ID de medición, p. ej. 'G-XXXXXXXXXX'.
   gaId: '',
 
   // LinkedIn de la empresa o del fundador.
   linkedin: 'https://linkedin.com/in/mscjosecastillo',
 
-  get formEndpoint() { return `https://formsubmit.co/ajax/${this.formToken || this.email}`; },
+  get formEndpoint() {
+    return this.web3formsKey ? 'https://api.web3forms.com/submit' : `https://formsubmit.co/ajax/${this.formToken || this.email}`;
+  },
   waLink(text) { return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(text)}`; },
 });

@@ -516,7 +516,7 @@
    "Le enviamos la propuesta con alcance, tiempos e inversión."
   ],
   "direct": "¿Prefiere escribirnos directo?",
-  "call_fallback": "La agenda en línea estará disponible pronto. Mientras tanto, escríbanos por WhatsApp o correo y coordinamos la llamada.",
+  "call_fallback": "¿Prefiere conversarlo? Agende una llamada de 30 minutos o escríbanos por WhatsApp o correo.",
   "js": {
    "missing": "Falta completar",
    "name": "su nombre",
@@ -524,7 +524,8 @@
    "email": "un correo válido",
    "services": "al menos un servicio",
    "detail": "una descripción (mínimo 20 caracteres)",
-   "ok": "¡Gracias, {name}! Recibimos su solicitud. Le enviamos una confirmación a {email}.",
+   "ok": "¡Gracias, {name}! Recibimos su solicitud y le responderemos pronto.",
+   "book": "Agendar una llamada de 30 min",
    "fail": "No pudimos enviar el formulario. Puede enviarlo <a href=\"{mail}\">por correo</a> o con el botón de WhatsApp; sus datos ya van incluidos.",
    "subject": "Nueva cotización",
    "title": "Solicitud de cotización",

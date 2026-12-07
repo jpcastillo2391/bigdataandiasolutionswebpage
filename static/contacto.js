@@ -1,4 +1,4 @@
-// Contacto: pestañas, Google Sign-In, envío de cotización (FormSubmit), WhatsApp y Calendly.
+// Contacto: pestañas, Google Sign-In, envío de cotización (Web3Forms o FormSubmit), WhatsApp y Calendly.
 {
 const T = JSON.parse(document.getElementById('i18n').textContent);
 const J = T.js;
@@ -63,6 +63,28 @@ $('signout').addEventListener('click', () => {
 initGoogle();
 
 // ---------- Formulario ----------
+// Campos legibles comunes a ambos servicios.
+function labeled(d) {
+  const L = J.lbl;
+  return {
+    [L.name]: d.nombre, [L.company]: d.empresa, [L.role]: d.cargo, [L.email]: d.email,
+    [L.verified]: d.verificado ? '✔' : '—', [L.phone]: d.telefono, [L.country]: d.pais,
+    [L.services]: d.servicios.join(', '), [L.budget]: d.presupuesto, [L.when]: d.plazo,
+    Detalle: d.detalle, Idioma: T.lang,
+  };
+}
+const subjectOf = d => `${J.subject}: ${d.empresa}`;
+const web3formsPayload = d => ({
+  access_key: SITE.web3formsKey, subject: subjectOf(d), from_name: d.nombre, replyto: d.email,
+  botcheck: form.elements._honey.value, ...labeled(d),
+});
+const formSubmitPayload = d => ({
+  ...labeled(d),
+  email: d.email, // FormSubmit necesita el campo "email" para la respuesta automática
+  _subject: subjectOf(d), _replyto: d.email, _template: 'table', _captcha: 'false',
+  _autoresponse: J.autoresponse.replace('{name}', d.nombre.split(' ')[0]),
+  ...(SITE.ccEmails ? {_cc: SITE.ccEmails} : {}),
+});
 const show = (type, html) => { status.className = `status ${type}`; status.innerHTML = html; status.hidden = false; status.scrollIntoView({behavior: 'smooth', block: 'center'}); };
 function collect() {
   const v = id => $(id).value.trim();
@@ -101,30 +123,20 @@ form.addEventListener('submit', async e => {
   if (errs.length) return show('err', `${esc(J.missing)}: ${errs.map(esc).join(', ')}.`);
   send.disabled = true; send.textContent = T.sending;
   try {
-    const L = J.lbl;
     const res = await fetch(SITE.formEndpoint, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-      body: JSON.stringify({
-        [L.name]: d.nombre, [L.company]: d.empresa, [L.role]: d.cargo, [L.email]: d.email,
-        [L.verified]: d.verificado ? '✔' : '—', [L.phone]: d.telefono, [L.country]: d.pais,
-        [L.services]: d.servicios.join(', '), [L.budget]: d.presupuesto, [L.when]: d.plazo,
-        Detalle: d.detalle, Idioma: T.lang,
-        email: d.email, // FormSubmit necesita el campo "email" para la respuesta automática
-        _subject: `${J.subject}: ${d.empresa}`, _replyto: d.email, _template: 'table', _captcha: 'false',
-        _autoresponse: J.autoresponse.replace('{name}', d.nombre.split(' ')[0]),
-        ...(SITE.ccEmails ? {_cc: SITE.ccEmails} : {}),
-      }),
+      body: JSON.stringify(SITE.web3formsKey ? web3formsPayload(d) : formSubmitPayload(d)),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok || String(body.success) === 'false') throw new Error(body.message || res.status);
     track('generate_lead', {method: 'form'});
     const keep = Session.get();
     form.reset(); applyUser(keep);
-    show('ok', J.ok.replace('{name}', esc(d.nombre.split(' ')[0])).replace('{email}', esc(d.email)));
+    show('ok', J.ok.replace('{name}', esc(d.nombre.split(' ')[0])) + bookingButton());
   } catch (err) {
     // El detalle del servidor (p. ej. "This form needs Activation") ayuda a diagnosticar.
-    console.error('FormSubmit:', err);
+    console.error('Envío de cotización:', err);
     const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(`${J.subject}: ${d.empresa}`)}&body=${encodeURIComponent(asText(d))}`;
     const detail = err?.message ? `<br><small>${esc(err.message)}</small>` : '';
     show('err', J.fail.replace('{mail}', esc(mail)) + detail);
@@ -139,6 +151,18 @@ $('wa').addEventListener('click', () => {
   track('generate_lead', {method: 'whatsapp'});
   const a = Object.assign(document.createElement('a'), {href: SITE.waLink(asText(d)), target: '_blank', rel: 'noopener'});
   document.body.append(a); a.click(); a.remove();
+});
+
+// ---------- Agenda ----------
+const bookingButton = () => SITE.bookingUrl
+  ? `<div class="actions" style="margin:12px 0 0"><a class="btn btn-p" href="${esc(SITE.bookingUrl)}" target="_blank" rel="noopener" data-track-book>${esc(J.book)}</a></div>`
+  : '';
+document.querySelectorAll('[data-book]').forEach(a => {
+  if (!SITE.bookingUrl) return;
+  Object.assign(a, {href: SITE.bookingUrl, textContent: J.book, hidden: false});
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-book],[data-track-book]')) track('generate_lead', {method: 'booking'});
 });
 
 // ---------- Calendly ----------
