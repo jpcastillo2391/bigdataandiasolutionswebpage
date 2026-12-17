@@ -481,18 +481,60 @@
    ]
   },
   {
-   "n": "Ing. Juan Fernando Medrano",
+   "n": "PhD. Juan Fernando Medrano",
    "img": "team/juan-medrano.webp",
-   "r": "Cofundador · Ingeniero en IA y Robótica",
+   "r": "Cofundador · PhD en Robótica e Inteligencia Artificial",
    "p": [
-    "Especialista en inteligencia artificial y robótica, enfocado en llevar modelos de IA, visión y automatización a problemas reales de negocio.",
-    "Lidera las líneas de modelos de IA, LLMs y automatización inteligente."
+    "Doctor (PhD) en Robótica e Inteligencia Artificial por Sungkyunkwan University (SKKU), Corea del Sur. Investiga modelos de visión y lenguaje (VLMs) para robótica logística, visión por computadora sobre aceleradores neuronales y control MPC y aprendizaje por refuerzo para manipulación.",
+    "Fue Perception Engineer II en Agility Robotics (EE. UU.). Lidera las líneas de modelos de IA, LLMs y automatización inteligente."
    ],
    "tags": [
     "Machine Learning",
+    "Visión por computadora",
+    "VLMs",
     "LLMs",
     "Robótica",
-    "Automatización"
+    "MPC",
+    "Aprendizaje por refuerzo",
+    "Sistemas embebidos"
+   ],
+   "exp": [
+    {
+     "t": "Perception Engineer II",
+     "o": "Agility Robotics · Oregon, EE. UU. (remoto)",
+     "y": "2022 – 2025",
+     "d": "Sistemas de percepción para robots autónomos."
+    },
+    {
+     "t": "Power and Comms Engineer",
+     "o": "Universidad del Valle de Guatemala",
+     "y": "2016 – 2017",
+     "d": "Subsistemas de energía y comunicaciones del primer objeto de Guatemala en el espacio: un picosatélite CubeSat."
+    },
+    {
+     "t": "Electronics Applications Developer",
+     "o": "Kingo · Guatemala",
+     "y": "2014 – 2016",
+     "d": "Sistemas de almacenamiento de energía solar fuera de red."
+    }
+   ],
+   "edu": [
+    {
+     "t": "PhD, Ingeniería Mecánica (Robótica e IA)",
+     "o": "Sungkyunkwan University (SKKU) · Corea del Sur",
+     "d": "VLMs para robótica logística, ML en sistemas embebidos, MPC y aprendizaje por refuerzo."
+    },
+    {
+     "t": "MEng, Ingeniería Mecatrónica",
+     "o": "Sungkyunkwan University (SKKU)",
+     "y": "2018 – 2020",
+     "d": "Robotics and Intelligent Systems Lab: drones autónomos, detección y seguimiento de objetos."
+    },
+    {
+     "t": "Ingeniería Mecatrónica",
+     "o": "Universidad del Valle de Guatemala",
+     "y": "2010 – 2014"
+    }
    ]
   }
  ],
@@ -1073,5 +1115,40 @@
   ],
   "cta_h": "¿Quiere ver su propio pronóstico?",
   "cta_p": "Envíenos una muestra de ventas por SKU y le mostramos un primer pronóstico con su error medido."
- }
+ },
+ "menu": {
+  "open": "Abrir menú",
+  "close": "Cerrar menú",
+  "label": "Menú"
+ },
+ "nav_sub": {
+  "servicios": [
+   [
+    "proceso",
+    "Cómo trabajamos"
+   ]
+  ],
+  "ia": [
+   [
+    "lab",
+    "Laboratorio de pronóstico"
+   ]
+  ],
+  "demo": [
+   [
+    "asistente",
+    "Asistente de IA"
+   ]
+  ],
+  "contacto": [
+   [
+    "llamada",
+    "Agendar llamada"
+   ]
+  ]
+ },
+ "cv_lbl": [
+  "Experiencia",
+  "Formación"
+ ]
 }

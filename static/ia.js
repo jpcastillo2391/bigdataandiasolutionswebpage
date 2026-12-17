@@ -9,6 +9,8 @@ const nf = new Intl.NumberFormat(loc, {maximumFractionDigits: 0});
 const pf = new Intl.NumberFormat(loc, {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1});
 const pfs = new Intl.NumberFormat(loc, {style: 'percent', maximumFractionDigits: 0, signDisplay: 'exceptZero'});
 const f2 = new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+// Eje compacto para pantallas angostas: 12000 -> 12k ("12 mil" no cabe en el margen).
+const cf = {format: v => v >= 1000 ? `${+(v / 1000).toFixed(1)}k` : String(v)};
 
 const HIST = 36, H = 12, TEST = 6, PATHS = 500, START_YEAR = 2024, SHOWN_PATHS = 40;
 const Q = [.025, .1, .5, .9, .975];
@@ -242,15 +244,16 @@ function draw() {
   const W = fig.clientWidth, Hh = fig.clientHeight;
   if (!W) return;
   const A = analyze(sku), M = A.models[model], N = HIST + H;
-  const m = {l: 52, r: 14, t: 14, b: 28};
+  const narrow = W < 520, fy = narrow ? cf : nf;
+  const m = {l: narrow ? 36 : 52, r: narrow ? 8 : 14, t: 14, b: 28};
   const top = Math.max(...A.y, ...M.q.map(q => q[4])) * 1.08;
   const step = 10 ** Math.floor(Math.log10(top / 4)), tickStep = Math.ceil(top / 4 / step) * step;
   const max = tickStep * 4;
   const x = t => m.l + (W - m.l - m.r) * t / (N - 1), y = v => m.t + (Hh - m.t - m.b) * (1 - v / max);
   const last = HIST - 1, anchor = `${x(last)},${y(A.y[last])}`;
   const grid = [0, 1, 2, 3, 4].map(i => i * tickStep).map(v =>
-    `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#26337a"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${nf.format(v)}</text>`).join('');
-  const every = W < 520 ? 12 : W < 900 ? 6 : 3;
+    `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#26337a"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${fy.format(v)}</text>`).join('');
+  const every = narrow ? 12 : W < 900 ? 6 : 3;
   const xl = Array.from({length: N}, (_, t) => t % every ? '' : `<text x="${x(t)}" y="${Hh - 8}" text-anchor="middle">${label(t)}</text>`).join('');
   const band = (lo, hi) => `M${anchor} ${M.q.map((q, k) => `L${x(HIST + k)},${y(q[hi])}`).join(' ')} ${M.q.map((q, k) => `L${x(HIST + k)},${y(q[lo])}`).reverse().join(' ')} Z`;
   const hist = A.y.map((v, t) => `${x(t)},${y(v)}`).join(' ');
@@ -299,8 +302,11 @@ function leave() {
   tip.hidden = true;
   fig.querySelector('#lab-hover')?.setAttribute('visibility', 'hidden');
 }
+// Ratón: sigue al puntero. Táctil: un toque fija el detalle hasta tocar fuera de la gráfica.
 fig.addEventListener('pointermove', hover);
-fig.addEventListener('pointerleave', leave);
+fig.addEventListener('pointerdown', hover);
+fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') leave(); });
+document.addEventListener('pointerdown', e => { if (!fig.contains(e.target)) leave(); });
 new ResizeObserver(draw).observe(fig);
 render();
 }

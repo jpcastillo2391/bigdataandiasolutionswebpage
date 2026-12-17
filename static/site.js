@@ -17,11 +17,16 @@ if (SITE.gaId) {
 }
 
 // ---------- Banner fijo que se compacta y se desvanece ----------
-const banner = document.querySelector('.banner');
-const HMIN = 58;
-let h0 = 0;
-function measure() {
+// En móvil la barra de direcciones cambia innerHeight al desplazarse: solo se recalcula si cambia el ancho,
+// así el contenido no "salta" ni el fondo se regenera mientras el usuario baja.
+const top = document.querySelector('.top');
+const banner = top.querySelector('.banner');
+let h0 = 0, hmin = 58, lastW = 0;
+function measure(force = false) {
   const w = innerWidth, h = innerHeight;
+  if (!force && w === lastW) return;
+  lastW = w;
+  hmin = parseFloat(getComputedStyle(root).getPropertyValue('--hmin')) || 0;
   h0 = body.dataset.hero === 'full'
     ? Math.round(Math.min(w * 941 / 1672, h * .62))
     : Math.round(Math.max(130, Math.min(w * .26, h * .3)));
@@ -30,15 +35,41 @@ function measure() {
 }
 function onScroll() {
   const y = Math.max(0, scrollY);
-  const p = clamp(y / Math.max(1, h0 - HMIN));
-  banner.style.setProperty('--hb', `${Math.max(HMIN, h0 - y)}px`);
-  banner.style.setProperty('--p', p.toFixed(3));
-  banner.style.setProperty('--io', clamp(1 - p * 1.15).toFixed(3));
-  banner.style.setProperty('--mo', clamp((p - .5) / .45).toFixed(3));
+  const p = clamp(y / Math.max(1, h0 - hmin));
+  const hb = Math.max(hmin, h0 - y);
+  top.style.setProperty('--hb', `${hb}px`);
+  top.style.setProperty('--hb-now', `${hb}px`);
+  top.style.setProperty('--p', p.toFixed(3));
+  top.style.setProperty('--io', clamp(1 - p * 1.15).toFixed(3));
+  top.style.setProperty('--mo', clamp((p - .5) / .45).toFixed(3));
 }
 addEventListener('scroll', onScroll, {passive: true});
-addEventListener('resize', measure);
-measure();
+addEventListener('resize', () => measure());
+measure(true);
+
+// ---------- Menú móvil (hamburguesa) ----------
+{
+  const tabs = top.querySelector('.tabs'), btn = tabs.querySelector('.burger'), scrim = top.querySelector('.scrim');
+  const mq = matchMedia('(max-width: 960px)');
+  const setOpen = open => {
+    tabs.toggleAttribute('data-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? btn.dataset.close : btn.dataset.open);
+    scrim.hidden = !open;
+    body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => {
+    const open = !tabs.hasAttribute('data-open');
+    setOpen(open);
+    if (open) track('menu_open');
+  });
+  scrim.addEventListener('click', () => setOpen(false));
+  tabs.querySelector('.list').addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && tabs.hasAttribute('data-open')) { setOpen(false); btn.focus(); }
+  });
+  mq.addEventListener('change', () => { setOpen(false); measure(true); });
+}
 
 // ---------- Fondo animado: red de nodos neón ----------
 const cv = document.getElementById('bg');
@@ -50,8 +81,12 @@ const colorAt = t => {
 };
 let W = 0, H = 0, dpr = 1, nodes = [], running = true, last = 0;
 function resizeBg() {
+  // Altura = máxima vista: al ocultarse la barra del navegador móvil no se regenera la red.
+  const w = innerWidth, h = Math.max(innerHeight, W === w ? H : 0);
+  if (w === W && h === H) return;
   dpr = Math.min(2, devicePixelRatio || 1);
-  W = innerWidth; H = innerHeight;
+  W = w; H = h;
+  cv.style.height = `${H}px`;
   cv.width = W * dpr; cv.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const n = Math.round(clamp(W * H / 16000, 36, 110));
