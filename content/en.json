@@ -478,18 +478,60 @@
    ]
   },
   {
-   "n": "Juan Fernando Medrano, Eng.",
+   "n": "Juan Fernando Medrano, PhD",
    "img": "team/juan-medrano.webp",
-   "r": "Co-founder · AI and Robotics Engineer",
+   "r": "Co-founder · PhD in Robotics and Artificial Intelligence",
    "p": [
-    "Specialist in artificial intelligence and robotics, focused on bringing AI models, vision and automation to real business problems.",
-    "Leads the AI models, LLMs and intelligent automation lines."
+    "PhD in Robotics and Artificial Intelligence from Sungkyunkwan University (SKKU), South Korea. Researches vision-language models (VLMs) for logistics robotics, computer vision on neural network accelerators, and MPC and reinforcement learning for manipulation.",
+    "Former Perception Engineer II at Agility Robotics (USA). Leads the AI models, LLMs and intelligent automation lines."
    ],
    "tags": [
     "Machine Learning",
+    "Computer vision",
+    "VLMs",
     "LLMs",
     "Robotics",
-    "Automation"
+    "MPC",
+    "Reinforcement learning",
+    "Embedded systems"
+   ],
+   "exp": [
+    {
+     "t": "Perception Engineer II",
+     "o": "Agility Robotics · Oregon, USA (remote)",
+     "y": "2022 – 2025",
+     "d": "Perception systems for autonomous robots."
+    },
+    {
+     "t": "Power and Comms Engineer",
+     "o": "Universidad del Valle de Guatemala",
+     "y": "2016 – 2017",
+     "d": "Power and communications subsystems for Guatemala's first object in space: a CubeSat pico-satellite."
+    },
+    {
+     "t": "Electronics Applications Developer",
+     "o": "Kingo · Guatemala",
+     "y": "2014 – 2016",
+     "d": "Off-grid solar energy storage systems."
+    }
+   ],
+   "edu": [
+    {
+     "t": "PhD, Mechanical Engineering (Robotics and AI)",
+     "o": "Sungkyunkwan University (SKKU) · South Korea",
+     "d": "VLMs for logistics robotics, ML for embedded systems, MPC and reinforcement learning."
+    },
+    {
+     "t": "MEng, Mechatronics Engineering",
+     "o": "Sungkyunkwan University (SKKU)",
+     "y": "2018 – 2020",
+     "d": "Robotics and Intelligent Systems Lab: autonomous drones, object detection and tracking."
+    },
+    {
+     "t": "Mechatronics Engineering",
+     "o": "Universidad del Valle de Guatemala",
+     "y": "2010 – 2014"
+    }
    ]
   }
  ],
@@ -1070,5 +1112,40 @@
   ],
   "cta_h": "Want to see your own forecast?",
   "cta_p": "Send us a sample of sales by SKU and we will show you a first forecast with its measured error."
- }
+ },
+ "menu": {
+  "open": "Open menu",
+  "close": "Close menu",
+  "label": "Menu"
+ },
+ "nav_sub": {
+  "servicios": [
+   [
+    "proceso",
+    "How we work"
+   ]
+  ],
+  "ia": [
+   [
+    "lab",
+    "Forecasting lab"
+   ]
+  ],
+  "demo": [
+   [
+    "asistente",
+    "AI assistant"
+   ]
+  ],
+  "contacto": [
+   [
+    "llamada",
+    "Book a call"
+   ]
+  ]
+ },
+ "cv_lbl": [
+  "Experience",
+  "Education"
+ ]
 }

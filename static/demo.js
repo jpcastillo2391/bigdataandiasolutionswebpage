@@ -4,6 +4,8 @@ const T = JSON.parse(document.getElementById('i18n').textContent);
 const D = T.dash, B = T.bot;
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat(T.lang === 'es' ? 'es-GT' : 'en-US', {maximumFractionDigits: 0});
+// Eje compacto para pantallas angostas: 12000 -> 12k ("12 mil" no cabe en el margen).
+const cf = {format: v => v >= 1000 ? `${+(v / 1000).toFixed(1)}k` : String(v)};
 const pf = new Intl.NumberFormat(T.lang === 'es' ? 'es-GT' : 'en-US', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero'});
 
 // ---------- Datos ficticios deterministas: 24 meses por región ----------
@@ -58,13 +60,14 @@ function renderKpis() {
 const trend = $('trend');
 function drawTrend() {
   const W = trend.clientWidth, H = trend.clientHeight; if (!W) return;
-  const m = {l: 44, r: 14, t: 14, b: 26};
+  const narrow = W < 520;
+  const m = {l: narrow ? 36 : 44, r: narrow ? 8 : 14, t: 14, b: 26};
   const all = [...data.sales, ...data.fc], N = all.length;
   const max = Math.ceil(Math.max(...all) * 1.1 / 100) * 100;
   const x = i => m.l + (W - m.l - m.r) * i / (N - 1), y = v => m.t + (H - m.t - m.b) * (1 - v / max);
   const ticks = [0, .25, .5, .75, 1].map(f => Math.round(max * f));
-  const grid = ticks.map(t => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="#26337a" stroke-width="1"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${nf.format(t)}</text>`).join('');
-  const step = W < 520 ? 2 : 1;
+  const grid = ticks.map(t => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="#26337a" stroke-width="1"/><text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${(narrow ? cf : nf).format(t)}</text>`).join('');
+  const step = narrow ? 2 : 1;
   const monthIdx = i => (i % 12);
   const labels = all.map((_, i) => i % step ? '' : `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${D.months[monthIdx(i)]}</text>`).join('');
   const pts = data.sales.map((v, i) => `${x(i)},${y(v)}`);

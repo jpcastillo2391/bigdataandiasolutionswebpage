@@ -12,6 +12,16 @@
         <div class="role grad">{{ p.r }}</div>
         {% for x in p.p %}<p>{{ x }}</p>{% endfor %}
         <div class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
+        {% if p.get('exp') or p.get('edu') %}
+        <div class="cv">
+          {% for key, lbl in [('exp', c.cv_lbl[0]), ('edu', c.cv_lbl[1])] if p.get(key) %}
+          <div>
+            <h4>{{ lbl }}</h4>
+            <ol class="tl">{% for e in p[key] %}<li><b>{{ e.t }}</b><span class="o">{{ e.o }}</span>{% if e.get('y') %}<span class="y">{{ e.y }}</span>{% endif %}{% if e.get('d') %}<p>{{ e.d }}</p>{% endif %}</li>{% endfor %}</ol>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
       </article>
       {% endfor %}
     </div>

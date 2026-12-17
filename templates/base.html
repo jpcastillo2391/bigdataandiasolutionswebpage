@@ -25,10 +25,19 @@
     <a class="mark" href="index.html" aria-label="{{ c.nav.index }}"><span>BIG DATA &amp; IA SOLUTIONS</span></a>
   </div>
   <div class="tabs">
-    <nav class="list" aria-label="Menu">
+    {#- Móvil: botón hamburguesa + marca; el menú se despliega como panel (site.js). #}
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ c.menu.open }}" data-open="{{ c.menu.open }}" data-close="{{ c.menu.close }}"><span></span><span></span><span></span></button>
+    <a class="tabs-brand" href="index.html"><span>BIG DATA &amp; IA</span></a>
+    <nav class="list" id="menu" aria-label="{{ c.menu.label }}">
       {%- for k, v in c.nav.items() %}
-      <a href="{{ k }}.html"{% if k == page %} aria-current="page"{% endif %}>{{ v }}</a>
+      <div class="item">
+        <a href="{{ k }}.html"{% if k == page %} aria-current="page"{% endif %}>{{ v }}</a>
+        {%- if k in c.nav_sub %}
+        <div class="sub">{% for id, t in c.nav_sub[k] %}<a href="{{ k }}.html#{{ id }}">{{ t }}</a>{% endfor %}</div>
+        {%- endif %}
+      </div>
       {%- endfor %}
+      <a class="btn btn-p menu-cta" href="contacto.html">{{ c.cta_quote }}</a>
     </nav>
     <div class="right">
       <span class="who" id="who" hidden></span>
@@ -36,6 +45,7 @@
       <a class="btn btn-p btn-sm" href="contacto.html">{{ c.cta_quote }}</a>
     </div>
   </div>
+  <div class="scrim" hidden></div>
 </header>
 
 <main>
