@@ -134,7 +134,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .person h3{font-size:22px}
 .person .role{font-weight:600;margin:4px 0 12px}
 .person p{margin:0 0 10px;color:#d7dcf6;font-size:15px}
-.cv{display:grid;gap:18px;margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+.cv{margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
 .cv h4{margin:0 0 10px;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .tl li{position:relative;padding-left:20px}
@@ -144,6 +144,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .tl .o{display:block;font-size:14px;color:var(--ink);opacity:.85}
 .tl .y{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .tl p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.proj{display:flex;flex-direction:column;gap:10px}
+.proj-m{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mute)}
+.proj-m .ctry{flex:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:rgba(7,11,36,.5)}
+.proj h3{font-size:18px}
+.proj p{margin:0;color:#d7dcf6;font-size:15px;flex:1}
+.proj .tags{margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:500}
 .value h3{font-size:18px;margin-bottom:6px}

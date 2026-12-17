@@ -478,15 +478,32 @@
     "Denodo",
     "PySpark",
     "MLflow"
+   ],
+   "edu": [
+    {
+     "t": "MSc. Business Intelligence & Data Analytics",
+     "o": "Universidad del Valle de Guatemala",
+     "y": "2021"
+    },
+    {
+     "t": "MBA, Servicios Financieros y Gerencia",
+     "o": "ESI School of Management · Franklin University (EE. UU.)",
+     "y": "2019"
+    },
+    {
+     "t": "Ingeniería Mecatrónica",
+     "o": "Universidad del Valle de Guatemala",
+     "y": "2015"
+    }
    ]
   },
   {
    "n": "PhD. Juan Fernando Medrano",
    "img": "team/juan-medrano.webp",
-   "r": "Cofundador · PhD en Robótica e Inteligencia Artificial",
+   "r": "Cofundador · Physical AI y visión por computadora",
    "p": [
-    "Doctor (PhD) en Robótica e Inteligencia Artificial por Sungkyunkwan University (SKKU), Corea del Sur. Investiga modelos de visión y lenguaje (VLMs) para robótica logística, visión por computadora sobre aceleradores neuronales y control MPC y aprendizaje por refuerzo para manipulación.",
-    "Fue Perception Engineer II en Agility Robotics (EE. UU.). Lidera las líneas de modelos de IA, LLMs y automatización inteligente."
+    "Doctor (PhD) en Robótica e Inteligencia Artificial por Sungkyunkwan University, Corea del Sur. Investiga modelos de visión y lenguaje (VLMs) para robótica logística, visión por computadora sobre aceleradores neuronales y control MPC y aprendizaje por refuerzo para manipulación.",
+    "Lidera las líneas de modelos de IA, LLMs y automatización inteligente."
    ],
    "tags": [
     "Machine Learning",
@@ -498,37 +515,15 @@
     "Aprendizaje por refuerzo",
     "Sistemas embebidos"
    ],
-   "exp": [
-    {
-     "t": "Perception Engineer II",
-     "o": "Agility Robotics · Oregon, EE. UU. (remoto)",
-     "y": "2022 – 2025",
-     "d": "Sistemas de percepción para robots autónomos."
-    },
-    {
-     "t": "Power and Comms Engineer",
-     "o": "Universidad del Valle de Guatemala",
-     "y": "2016 – 2017",
-     "d": "Subsistemas de energía y comunicaciones del primer objeto de Guatemala en el espacio: un picosatélite CubeSat."
-    },
-    {
-     "t": "Electronics Applications Developer",
-     "o": "Kingo · Guatemala",
-     "y": "2014 – 2016",
-     "d": "Sistemas de almacenamiento de energía solar fuera de red."
-    }
-   ],
    "edu": [
     {
      "t": "PhD, Ingeniería Mecánica (Robótica e IA)",
-     "o": "Sungkyunkwan University (SKKU) · Corea del Sur",
-     "d": "VLMs para robótica logística, ML en sistemas embebidos, MPC y aprendizaje por refuerzo."
+     "o": "Sungkyunkwan University (성균관대학교) · Corea del Sur"
     },
     {
      "t": "MEng, Ingeniería Mecatrónica",
-     "o": "Sungkyunkwan University (SKKU)",
-     "y": "2018 – 2020",
-     "d": "Robotics and Intelligent Systems Lab: drones autónomos, detección y seguimiento de objetos."
+     "o": "Sungkyunkwan University (성균관대학교) · Corea del Sur",
+     "y": "2018 – 2020"
     },
     {
      "t": "Ingeniería Mecatrónica",
@@ -1145,10 +1140,113 @@
     "llamada",
     "Agendar llamada"
    ]
+  ],
+  "nosotros": [
+   [
+    "proyectos",
+    "Proyectos destacados"
+   ]
   ]
  },
- "cv_lbl": [
-  "Experiencia",
-  "Formación"
+ "edu_lbl": "Formación académica",
+ "projects_h": "Proyectos destacados",
+ "projects_p": "Una muestra del trabajo del equipo para organizaciones en Guatemala y el extranjero. Por confidencialidad no publicamos nombres de clientes.",
+ "projects": [
+  {
+   "s": "Banca multilateral",
+   "c": "EE. UU.",
+   "t": "Tableros ejecutivos para el directorio",
+   "d": "Data mart y tableros que siguen la cartera de operaciones: montos aprobados, desembolsos esperados y avance por país y programa.",
+   "tags": [
+    "Power BI",
+    "Modelo estrella",
+    "KPIs"
+   ]
+  },
+  {
+   "s": "Finanzas corporativas",
+   "c": "EE. UU.",
+   "t": "Reportes contables en lakehouse",
+   "d": "Migración de reportes contables heredados a Databricks (Bronze/Silver/Gold) con conciliación origen-destino y una capa de datos gobernada.",
+   "tags": [
+    "Databricks",
+    "PySpark",
+    "Denodo"
+   ]
+  },
+  {
+   "s": "Banca",
+   "c": "Costa Rica",
+   "t": "Analítica de programa de lealtad",
+   "d": "Pipelines de ingesta y data mart de clientes, puntos y canjes, bajo requisitos de gobierno y confidencialidad bancaria.",
+   "tags": [
+    "Azure Data Factory",
+    "Databricks",
+    "Microsoft Fabric"
+   ]
+  },
+  {
+   "s": "Industria",
+   "c": "España",
+   "t": "Ingesta de proveedores sin licencias",
+   "d": "Framework de ingesta parametrizado que reemplazó una herramienta de replicación con licencia y estandarizó APIs JSON de terceros.",
+   "tags": [
+    "Azure Data Factory",
+    "ADLS Gen2",
+    "Log Analytics"
+   ]
+  },
+  {
+   "s": "Salud y seguros",
+   "c": "EE. UU.",
+   "t": "Migración de Data Warehouse",
+   "d": "Migración de cerca de 30 bases de datos con disponibilidad 24/7, ingesta de unos 2 millones de registros por semana y OCR de documentos.",
+   "tags": [
+    "SQL Server",
+    "Azure Synapse",
+    "OCR"
+   ]
+  },
+  {
+   "s": "Consumo masivo",
+   "c": "Regional",
+   "t": "Elasticidades y promociones (RGM)",
+   "d": "Modelos de elasticidad e impacto de promociones sobre datos de Nielsen, Kantar y SAP que respaldaron decisiones de inversión comercial.",
+   "tags": [
+    "Databricks",
+    "Regresión",
+    "Clustering"
+   ]
+  },
+  {
+   "s": "Robótica",
+   "c": "EE. UU.",
+   "t": "Percepción para robots autónomos",
+   "d": "Sistemas de visión por computadora para que robots autónomos perciban y actúen en su entorno.",
+   "tags": [
+    "Visión por computadora",
+    "Deep learning"
+   ]
+  },
+  {
+   "s": "Aeroespacial",
+   "c": "Guatemala",
+   "t": "Primer satélite de Guatemala",
+   "d": "Subsistemas de energía y comunicaciones de un picosatélite CubeSat, el primer objeto guatemalteco en el espacio.",
+   "tags": [
+    "Electrónica",
+    "Sistemas embebidos"
+   ]
+  },
+  {
+   "s": "Energía",
+   "c": "Guatemala",
+   "t": "Almacenamiento solar fuera de red",
+   "d": "Desarrollo de sistemas de almacenamiento de energía solar para comunidades sin acceso a la red eléctrica.",
+   "tags": [
+    "Electrónica",
+    "Energía renovable"
+   ]
+  }
  ]
 }

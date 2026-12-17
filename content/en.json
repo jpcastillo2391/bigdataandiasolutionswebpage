@@ -475,15 +475,32 @@
     "Denodo",
     "PySpark",
     "MLflow"
+   ],
+   "edu": [
+    {
+     "t": "MSc in Business Intelligence & Data Analytics",
+     "o": "Universidad del Valle de Guatemala",
+     "y": "2021"
+    },
+    {
+     "t": "MBA, Financial Services & Management",
+     "o": "ESI School of Management · Franklin University (USA)",
+     "y": "2019"
+    },
+    {
+     "t": "BSc in Mechatronics Engineering",
+     "o": "Universidad del Valle de Guatemala",
+     "y": "2015"
+    }
    ]
   },
   {
    "n": "Juan Fernando Medrano, PhD",
    "img": "team/juan-medrano.webp",
-   "r": "Co-founder · PhD in Robotics and Artificial Intelligence",
+   "r": "Co-founder · Physical AI and computer vision",
    "p": [
-    "PhD in Robotics and Artificial Intelligence from Sungkyunkwan University (SKKU), South Korea. Researches vision-language models (VLMs) for logistics robotics, computer vision on neural network accelerators, and MPC and reinforcement learning for manipulation.",
-    "Former Perception Engineer II at Agility Robotics (USA). Leads the AI models, LLMs and intelligent automation lines."
+    "PhD in Robotics and Artificial Intelligence from Sungkyunkwan University, South Korea. Researches vision-language models (VLMs) for logistics robotics, computer vision on neural network accelerators, and MPC and reinforcement learning for manipulation.",
+    "Leads the AI models, LLMs and intelligent automation lines."
    ],
    "tags": [
     "Machine Learning",
@@ -495,37 +512,15 @@
     "Reinforcement learning",
     "Embedded systems"
    ],
-   "exp": [
-    {
-     "t": "Perception Engineer II",
-     "o": "Agility Robotics · Oregon, USA (remote)",
-     "y": "2022 – 2025",
-     "d": "Perception systems for autonomous robots."
-    },
-    {
-     "t": "Power and Comms Engineer",
-     "o": "Universidad del Valle de Guatemala",
-     "y": "2016 – 2017",
-     "d": "Power and communications subsystems for Guatemala's first object in space: a CubeSat pico-satellite."
-    },
-    {
-     "t": "Electronics Applications Developer",
-     "o": "Kingo · Guatemala",
-     "y": "2014 – 2016",
-     "d": "Off-grid solar energy storage systems."
-    }
-   ],
    "edu": [
     {
      "t": "PhD, Mechanical Engineering (Robotics and AI)",
-     "o": "Sungkyunkwan University (SKKU) · South Korea",
-     "d": "VLMs for logistics robotics, ML for embedded systems, MPC and reinforcement learning."
+     "o": "Sungkyunkwan University (성균관대학교) · South Korea"
     },
     {
      "t": "MEng, Mechatronics Engineering",
-     "o": "Sungkyunkwan University (SKKU)",
-     "y": "2018 – 2020",
-     "d": "Robotics and Intelligent Systems Lab: autonomous drones, object detection and tracking."
+     "o": "Sungkyunkwan University (성균관대학교) · South Korea",
+     "y": "2018 – 2020"
     },
     {
      "t": "Mechatronics Engineering",
@@ -1142,10 +1137,113 @@
     "llamada",
     "Book a call"
    ]
+  ],
+  "nosotros": [
+   [
+    "proyectos",
+    "Featured projects"
+   ]
   ]
  },
- "cv_lbl": [
-  "Experience",
-  "Education"
+ "edu_lbl": "Education",
+ "projects_h": "Featured projects",
+ "projects_p": "A sample of the team's work for organizations in Guatemala and abroad. For confidentiality we do not publish client names.",
+ "projects": [
+  {
+   "s": "Multilateral banking",
+   "c": "USA",
+   "t": "Executive dashboards for the board",
+   "d": "Data mart and dashboards tracking the operations portfolio: approved amounts, expected disbursements and progress by country and program.",
+   "tags": [
+    "Power BI",
+    "Star schema",
+    "KPIs"
+   ]
+  },
+  {
+   "s": "Corporate finance",
+   "c": "USA",
+   "t": "Accounting reports on a lakehouse",
+   "d": "Migration of legacy accounting reports to Databricks (Bronze/Silver/Gold) with source-to-target reconciliation and a governed data layer.",
+   "tags": [
+    "Databricks",
+    "PySpark",
+    "Denodo"
+   ]
+  },
+  {
+   "s": "Banking",
+   "c": "Costa Rica",
+   "t": "Loyalty program analytics",
+   "d": "Ingestion pipelines and a customer, points and redemptions data mart under banking governance and confidentiality requirements.",
+   "tags": [
+    "Azure Data Factory",
+    "Databricks",
+    "Microsoft Fabric"
+   ]
+  },
+  {
+   "s": "Industry",
+   "c": "Spain",
+   "t": "License-free vendor ingestion",
+   "d": "A parameterized ingestion framework that replaced a licensed replication tool and standardized third-party JSON APIs.",
+   "tags": [
+    "Azure Data Factory",
+    "ADLS Gen2",
+    "Log Analytics"
+   ]
+  },
+  {
+   "s": "Healthcare & insurance",
+   "c": "USA",
+   "t": "Data Warehouse migration",
+   "d": "Migration of about 30 databases with 24/7 availability, ingesting roughly 2 million records a week plus document OCR.",
+   "tags": [
+    "SQL Server",
+    "Azure Synapse",
+    "OCR"
+   ]
+  },
+  {
+   "s": "Consumer goods",
+   "c": "Regional",
+   "t": "Price elasticity and promotions (RGM)",
+   "d": "Elasticity and promotion impact models on Nielsen, Kantar and SAP data that supported commercial investment decisions.",
+   "tags": [
+    "Databricks",
+    "Regression",
+    "Clustering"
+   ]
+  },
+  {
+   "s": "Robotics",
+   "c": "USA",
+   "t": "Perception for autonomous robots",
+   "d": "Computer vision systems that let autonomous robots perceive and act in their environment.",
+   "tags": [
+    "Computer vision",
+    "Deep learning"
+   ]
+  },
+  {
+   "s": "Aerospace",
+   "c": "Guatemala",
+   "t": "Guatemala's first satellite",
+   "d": "Power and communications subsystems for a CubeSat pico-satellite, Guatemala's first object in space.",
+   "tags": [
+    "Electronics",
+    "Embedded systems"
+   ]
+  },
+  {
+   "s": "Energy",
+   "c": "Guatemala",
+   "t": "Off-grid solar storage",
+   "d": "Solar energy storage systems for communities without access to the power grid.",
+   "tags": [
+    "Electronics",
+    "Renewable energy"
+   ]
+  }
  ]
 }
