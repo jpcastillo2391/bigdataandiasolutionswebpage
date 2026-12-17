@@ -5,12 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>/* Enlaces viejos con .html: la página carga igual y la barra muestra la URL limpia. */
+if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);</script>
 <title>{{ c.titles[page] }} · {{ c.brand }}</title>
 <meta name="description" content="{{ c.desc }}">
 <meta property="og:title" content="{{ c.brand }}">
 <meta property="og:description" content="{{ c.desc }}">
 <meta property="og:image" content="{{ root }}hero.jpg">
-<link rel="alternate" hreflang="{{ 'en' if c.lang == 'es' else 'es' }}" href="{{ alt }}{{ page }}.html">
+<link rel="alternate" hreflang="{{ 'en' if c.lang == 'es' else 'es' }}" href="{{ page|url(alt) }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ root }}site.css?v={{ v["site.css"] }}">
@@ -22,27 +24,27 @@
 <header class="top">
   <div class="banner">
     <img src="{{ root }}hero.jpg" alt="{{ c.brand }} · {{ c.legal }}">
-    <a class="mark" href="index.html" aria-label="{{ c.nav.index }}"><span>BIG DATA &amp; IA SOLUTIONS</span></a>
+    <a class="mark" href="./" aria-label="{{ c.nav.index }}"><span>BIG DATA &amp; IA SOLUTIONS</span></a>
   </div>
   <div class="tabs">
     {#- Móvil: botón hamburguesa + marca; el menú se despliega como panel (site.js). #}
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ c.menu.open }}" data-open="{{ c.menu.open }}" data-close="{{ c.menu.close }}"><span></span><span></span><span></span></button>
-    <a class="tabs-brand" href="index.html"><span>BIG DATA &amp; IA</span></a>
+    <a class="tabs-brand" href="./"><span>BIG DATA &amp; IA</span></a>
     <nav class="list" id="menu" aria-label="{{ c.menu.label }}">
       {%- for k, v in c.nav.items() %}
       <div class="item">
-        <a href="{{ k }}.html"{% if k == page %} aria-current="page"{% endif %}>{{ v }}</a>
+        <a href="{{ k|url }}"{% if k == page %} aria-current="page"{% endif %}>{{ v }}</a>
         {%- if k in c.nav_sub %}
-        <div class="sub">{% for id, t in c.nav_sub[k] %}<a href="{{ k }}.html#{{ id }}">{{ t }}</a>{% endfor %}</div>
+        <div class="sub">{% for id, t in c.nav_sub[k] %}<a href="{{ k|url }}#{{ id }}">{{ t }}</a>{% endfor %}</div>
         {%- endif %}
       </div>
       {%- endfor %}
-      <a class="btn btn-p menu-cta" href="contacto.html">{{ c.cta_quote }}</a>
+      <a class="btn btn-p menu-cta" href="contacto">{{ c.cta_quote }}</a>
     </nav>
     <div class="right">
       <span class="who" id="who" hidden></span>
-      <a class="lang" href="{{ alt }}{{ page }}.html" hreflang="{{ 'en' if c.lang == 'es' else 'es' }}">{{ c.switch }}</a>
-      <a class="btn btn-p btn-sm" href="contacto.html">{{ c.cta_quote }}</a>
+      <a class="lang" href="{{ page|url(alt) }}" hreflang="{{ 'en' if c.lang == 'es' else 'es' }}">{{ c.switch }}</a>
+      <a class="btn btn-p btn-sm" href="contacto">{{ c.cta_quote }}</a>
     </div>
   </div>
   <div class="scrim" hidden></div>
@@ -60,8 +62,8 @@
       <p>{{ c.foot.p }}</p>
     </div>
     <div class="actions">
-      <a class="btn btn-p" href="contacto.html">{{ c.cta_quote }}</a>
-      <a class="btn btn-o" href="contacto.html#llamada">{{ c.cta_call }}</a>
+      <a class="btn btn-p" href="contacto">{{ c.cta_quote }}</a>
+      <a class="btn btn-o" href="contacto#llamada">{{ c.cta_call }}</a>
       <a class="btn btn-w" data-wa>{{ WA_SVG|safe }}{{ c.cta_wa }}</a>
     </div>
   </div>
