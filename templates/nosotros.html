@@ -12,16 +12,27 @@
         <div class="role grad">{{ p.r }}</div>
         {% for x in p.p %}<p>{{ x }}</p>{% endfor %}
         <div class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
-        {% if p.get('exp') or p.get('edu') %}
+        {% if p.get('edu') %}
         <div class="cv">
-          {% for key, lbl in [('exp', c.cv_lbl[0]), ('edu', c.cv_lbl[1])] if p.get(key) %}
-          <div>
-            <h4>{{ lbl }}</h4>
-            <ol class="tl">{% for e in p[key] %}<li><b>{{ e.t }}</b><span class="o">{{ e.o }}</span>{% if e.get('y') %}<span class="y">{{ e.y }}</span>{% endif %}{% if e.get('d') %}<p>{{ e.d }}</p>{% endif %}</li>{% endfor %}</ol>
-          </div>
-          {% endfor %}
+          <h4>{{ c.edu_lbl }}</h4>
+          <ol class="tl">{% for e in p.edu %}<li><b>{{ e.t }}</b><span class="o">{{ e.o }}</span>{% if e.get('y') %}<span class="y">{{ e.y }}</span>{% endif %}</li>{% endfor %}</ol>
         </div>
         {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.projects_h }}</h2><p>{{ c.projects_p }}</p></div>
+    <div class="grid3">
+      {% for k in c.projects %}
+      <article class="card proj">
+        <div class="proj-m"><span>{{ k.s }}</span><span class="ctry">{{ k.c }}</span></div>
+        <h3>{{ k.t }}</h3>
+        <p>{{ k.d }}</p>
+        <div class="tags">{% for t in k.tags %}<span>{{ t }}</span>{% endfor %}</div>
       </article>
       {% endfor %}
     </div>
