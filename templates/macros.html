@@ -11,7 +11,7 @@
   <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="{{ s.c }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ICONS[s.icon]|safe }}</svg>
   <h3>{{ s.t }}</h3>
   <ul>{% for x in (s.l[:n] if n else s.l) %}<li>{{ x }}</li>{% endfor %}</ul>
-  <a class="more" href="contacto.html?servicio={{ s.t|urlencode }}">{{ c.quote_this }} →</a>
+  <a class="more" href="contacto?servicio={{ s.t|urlencode }}">{{ c.quote_this }} →</a>
 </article>
 {%- endmacro %}
 

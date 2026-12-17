@@ -8,7 +8,7 @@
     <div class="tags ai-chips">{% for t in A.chips %}<span>{{ t }}</span>{% endfor %}</div>
     <div class="actions">
       <a class="btn btn-p" href="#lab">{{ A.cta_lab }}</a>
-      <a class="btn btn-o" href="contacto.html?servicio={{ ML.t|urlencode }}">{{ c.cta_quote }}</a>
+      <a class="btn btn-o" href="contacto?servicio={{ ML.t|urlencode }}">{{ c.cta_quote }}</a>
     </div>
   </div>
 </section>
@@ -115,7 +115,7 @@
 <section class="band">
   <div class="wrap card cta-card">
     <div><h2>{{ A.cta_h }}</h2><p class="lead">{{ A.cta_p }}</p></div>
-    <a class="btn btn-p" href="contacto.html?servicio={{ ML.t|urlencode }}">{{ c.cta_quote }} →</a>
+    <a class="btn btn-p" href="contacto?servicio={{ ML.t|urlencode }}">{{ c.cta_quote }} →</a>
   </div>
 </section>
 <script type="application/json" id="i18n-ia">{{ {'lab': LB, 'lang': c.lang}|tojson }}</script>

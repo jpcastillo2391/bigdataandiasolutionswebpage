@@ -1,6 +1,7 @@
 """Genera el sitio estático (español en dist/, inglés en dist/en/).
 
 Uso:  pip install jinja2 && python build.py
+      python build.py --serve [puerto]   # genera y sirve dist/ con URLs sin .html (como GitHub Pages)
 """
 from __future__ import annotations
 
@@ -9,6 +10,9 @@ import hashlib
 import json
 import math
 import shutil
+import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -32,6 +36,29 @@ def waves_svg() -> str:
     return "".join(out)
 
 
+def page_url(page: str, base: str = "") -> str:
+    """URL limpia, sin .html: GitHub Pages sirve `nosotros.html` en `/nosotros`. Inicio apunta a la carpeta."""
+    if page == "index":
+        return base or "./"
+    return f"{base}{page}"
+
+
+class CleanURLHandler(SimpleHTTPRequestHandler):
+    """Servidor local que, igual que GitHub Pages, resuelve `/pagina` a `pagina.html`."""
+
+    def translate_path(self, path: str) -> str:
+        fs = Path(super().translate_path(path))
+        if not fs.exists() and fs.with_suffix(".html").is_file():
+            return str(fs.with_suffix(".html"))
+        return str(fs)
+
+
+def serve(port: int = 8000) -> None:
+    handler = partial(CleanURLHandler, directory=str(DIST))
+    print(f"Sirviendo {DIST} en http://localhost:{port}")
+    ThreadingHTTPServer(("", port), handler).serve_forever()
+
+
 def asset_versions() -> dict[str, str]:
     """Hash corto por archivo CSS/JS: el navegador descarga la versión nueva tras cada cambio."""
     return {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:10]
@@ -44,6 +71,7 @@ def build() -> None:
     shutil.copytree(ROOT / "static", DIST)
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True)
+    env.filters["url"] = page_url
     shared = {"waves": waves_svg(), "year": dt.date.today().year, "v": asset_versions()}
     for lang, sub in LANGS.items():
         content = json.loads((ROOT / "content" / f"{lang}.json").read_text(encoding="utf-8"))
@@ -59,3 +87,6 @@ def build() -> None:
 
 if __name__ == "__main__":
     build()
+    if "--serve" in sys.argv:
+        args = sys.argv[sys.argv.index("--serve") + 1:]
+        serve(int(args[0]) if args else 8000)

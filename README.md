@@ -225,11 +225,12 @@ Requisitos que ya están configurados:
 
 ```bash
 pip install jinja2
-python build.py                          # genera dist/
-python -m http.server -d dist 8000       # abrir http://localhost:8000
+python build.py --serve                  # genera dist/ y lo sirve en http://localhost:8000
 ```
 
-Ábralo con `http.server` y no con doble clic sobre el archivo: FormSubmit y Google Sign-In no funcionan desde `file://`.
+Ábralo con `--serve` y no con doble clic sobre el archivo: FormSubmit y Google Sign-In no funcionan desde `file://`, y los enlaces internos no llevan `.html`.
+
+**URLs limpias:** los enlaces apuntan a `/nosotros` en lugar de `/nosotros.html`. Los archivos siguen siendo `.html` y GitHub Pages los sirve sin la extensión. Las direcciones viejas con `.html` siguen funcionando y la barra del navegador las muestra sin la extensión.
 
 ---
 
