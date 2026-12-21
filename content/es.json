@@ -597,7 +597,7 @@
   "send": "Enviar cotización",
   "sending": "Enviando…",
   "send_wa": "Enviar por WhatsApp",
-  "privacy": "Sus datos solo se usan para responder esta solicitud.",
+  "privacy": "Guardamos sus datos solo para responder y dar seguimiento a esta solicitud.",
   "next_h": "¿Qué sigue?",
   "next": [
    "Revisamos su solicitud y le escribimos para agendar una llamada.",
@@ -632,6 +632,16 @@
    },
    "autoresponse": "Hola {name}, gracias por escribirnos. Recibimos su solicitud de cotización y pronto alguien de nuestro equipo se pondrá en contacto con usted. Saludos, Big Data & IA Solutions."
   }
+ },
+ "news": {
+  "h": "Suscríbase a nuestro newsletter",
+  "p": "Ideas prácticas de datos, pronósticos e inteligencia artificial para su empresa.",
+  "ph": "Su correo electrónico",
+  "cta": "Suscribirme",
+  "note": "Usamos su correo solo para el newsletter. Puede pedir la baja cuando quiera.",
+  "ok": "¡Listo! Ya está en la lista.",
+  "invalid": "Revise el correo electrónico.",
+  "fail": "No pudimos registrarlo. Intente de nuevo en unos minutos."
  },
  "foot": {
   "h": "¿Listos para convertir sus datos en resultados?",

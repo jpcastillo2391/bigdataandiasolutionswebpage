@@ -48,10 +48,16 @@ async function initGoogle() {
   try { await loadScript('https://accounts.google.com/gsi/client'); } catch { $('signin').hidden = true; return; }
   google.accounts.id.initialize({
     client_id: SITE.googleClientId,
-    callback: ({credential}) => {
+    callback: async ({credential}) => {
       const p = decodeJwt(credential);
       const u = {name: p.name, given_name: p.given_name, email: p.email, picture: p.picture, email_verified: !!p.email_verified};
       Session.set(u); applyUser(u); track('login', {method: 'Google'});
+      if (!DB.enabled) return;
+      // Si Firebase falla, el visitante sigue pudiendo cotizar; solo se guarda sin la marca de verificado.
+      try {
+        const auth = await DB.signIn(credential);
+        if (Session.get()?.email === u.email) Session.set({...u, ...auth});
+      } catch (err) { console.error('Firebase Auth:', err); }
     },
   });
   google.accounts.id.renderButton($('gbtn'), {theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', locale: T.lang});
@@ -95,6 +101,12 @@ function collect() {
     verificado: !!Session.get()?.email_verified && Session.get()?.email === v('correo'),
   };
 }
+// Copia en la base de datos. No bloquea el envío: si falla, la cotización igual llega por correo o WhatsApp.
+function saveLead(d, canal) {
+  if (!DB.enabled) return;
+  const {email, verificado, ...rest} = d;
+  DB.saveLead({...rest, correo: email, canal, idioma: T.lang}).catch(err => console.error('Base de datos:', err));
+}
 function validate(d, needEmail = true) {
   const e = [];
   if (!d.nombre) e.push(J.name);
@@ -121,6 +133,7 @@ form.addEventListener('submit', async e => {
   if (form.elements._honey.value) return;
   const d = collect(), errs = validate(d);
   if (errs.length) return show('err', `${esc(J.missing)}: ${errs.map(esc).join(', ')}.`);
+  saveLead(d, 'formulario');
   send.disabled = true; send.textContent = T.sending;
   try {
     const res = await fetch(SITE.formEndpoint, {
@@ -148,6 +161,7 @@ form.addEventListener('submit', async e => {
 $('wa').addEventListener('click', () => {
   const d = collect(), errs = validate(d, false);
   if (errs.length) return show('err', `${esc(J.missing)}: ${errs.map(esc).join(', ')}.`);
+  saveLead(d, 'whatsapp');
   track('generate_lead', {method: 'whatsapp'});
   const a = Object.assign(document.createElement('a'), {href: SITE.waLink(asText(d)), target: '_blank', rel: 'noopener'});
   document.body.append(a); a.click(); a.remove();

@@ -1,0 +1,45 @@
+rules_version = '2';
+// Reglas de la base de datos. Péguelas en Firebase > Firestore Database > Reglas > Publicar.
+// El público solo puede escribir con el formato exacto; leer, editar y borrar solo se puede desde la consola de Firebase.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function text(v, max) { return v is string && v.size() <= max; }
+    function email(v) { return text(v, 254) && v.matches('[^\\s@/]+@[^\\s@/]+[.][^\\s@/]+'); }
+
+    // Mensajes del formulario de cotización (enviados por correo o por WhatsApp).
+    match /mensajes/{id} {
+      function valid(d) {
+        return d.keys().hasOnly(['nombre', 'empresa', 'correo', 'telefono', 'cargo', 'pais', 'servicios',
+                                 'presupuesto', 'plazo', 'detalle', 'canal', 'idioma', 'verificado', 'creado'])
+          && text(d.nombre, 200) && d.nombre.size() > 0
+          && text(d.empresa, 200) && d.empresa.size() > 0
+          && (email(d.correo) || (d.canal == 'whatsapp' && d.correo == ''))
+          && text(d.telefono, 60) && text(d.cargo, 200) && text(d.pais, 100)
+          && d.servicios is list && d.servicios.size() <= 20 && text(d.servicios.join(','), 2000)
+          && text(d.presupuesto, 100) && text(d.plazo, 100)
+          && text(d.detalle, 10000)
+          && d.canal in ['formulario', 'whatsapp']
+          && d.idioma in ['es', 'en']
+          && d.creado == request.time;
+      }
+      // "verificado" solo si la sesión de Google demuestra que el correo es de quien escribe.
+      function honest(d) {
+        return d.verificado == false
+          || (d.verificado == true && request.auth != null
+              && request.auth.token.email_verified == true && request.auth.token.email == d.correo);
+      }
+      allow create: if valid(request.resource.data) && honest(request.resource.data);
+    }
+
+    // Suscriptores del newsletter: el id es el correo, así no hay duplicados.
+    match /newsletter/{id} {
+      function valid(d) {
+        return d.keys().hasOnly(['correo', 'idioma', 'pagina', 'creado'])
+          && email(d.correo) && d.correo == id && d.correo == d.correo.lower()
+          && d.idioma in ['es', 'en'] && text(d.pagina, 200)
+          && d.creado == request.time;
+      }
+      allow create, update: if valid(request.resource.data);
+    }
+  }
+}
