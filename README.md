@@ -149,7 +149,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
 | `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | proyecto `bigdataandiasolutions` |
 | `visitas` | Registro de visitas: `'europa'` (aviso solo allí), `'consentimiento'` (aviso en todos) o vacío para apagarlo | `'europa'` |
-| `asistenteUrl` | Conecta el chat de la Demo y de la página de IA con el modelo de [`asistente/`](asistente/README.md) | vacío |
+| `asistenteUrl` | Conecta el chat de la Demo y de la página de IA con el modelo de [`asistente/`](asistente/README.md) | configurado |
 | `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
 | `linkedin` | Enlace del pie | página de la empresa |
 | `linkedinJobs` | Botón de Carreras, al final de cada página | empleos de la empresa en LinkedIn |

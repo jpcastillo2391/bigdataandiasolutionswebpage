@@ -11,6 +11,9 @@
     { "name": "LIMITE_CHAT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
     { "name": "LIMITE_PANEL", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }
   ],
+  // Cloudflare publica una vista previa por cada PR y exige este bloque. Vacío a propósito: solo comprueba que
+  // el Worker compila; sin IA, documentos ni clave, no gasta cuota ni toca los datos de producción.
+  "previews": {},
   "vars": {
     // Sitios que pueden usar el chat, separados por coma. Agregue aquí el dominio propio.
     "ORIGENES": "https://jpcastillo2391.github.io",

@@ -35,7 +35,7 @@ window.SITE = Object.freeze({
 
   // Asistente con IA: dirección del Worker de asistente/, p. ej. 'https://asistente-bigdata.su-cuenta.workers.dev'.
   // Vacío: la Demo responde con textos predefinidos y la página de IA no muestra el chat.
-  asistenteUrl: '',
+  asistenteUrl: 'https://asistente-bigdata.mscjosecastillo.workers.dev',
 
   // Calendly: enlace del evento, p. ej. 'https://calendly.com/su-usuario/diagnostico'.
   calendlyUrl: '',
