@@ -105,7 +105,9 @@ function collect() {
 function saveLead(d, canal) {
   if (!DB.enabled) return;
   const {email, verificado, ...rest} = d;
-  DB.saveLead({...rest, correo: email, canal, idioma: T.lang}).catch(err => console.error('Base de datos:', err));
+  DB.saveLead({...rest, correo: email, canal, idioma: T.lang})
+    .then(Visit.link) // aparte: si el vínculo falla, la cotización ya quedó guardada
+    .catch(err => console.error('Base de datos:', err));
 }
 function validate(d, needEmail = true) {
   const e = [];

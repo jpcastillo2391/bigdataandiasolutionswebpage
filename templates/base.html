@@ -105,14 +105,19 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
   <div class="wrap">
     <span>© {{ year }} {{ c.legal }} · {{ c.foot.loc }}</span>
     <span class="made">{{ flag('gt', 'Guatemala') }}{{ c.foot.made }}</span>
-    <span class="links"><a data-mail href="#"></a><a data-linkedin href="#" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span class="links"><a data-mail href="#"></a><a data-linkedin href="#" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="visit-open" hidden>{{ c.visit.open }}</button></span>
   </div>
 </footer>
 
+<section class="visit-note" id="visit-note" aria-label="{{ c.visit.open }}" hidden>
+  <p>{{ c.visit.p }}</p>
+  <div><button class="btn btn-p btn-sm" type="button">{{ c.visit.yes }}</button><button class="btn btn-o btn-sm" type="button">{{ c.visit.no }}</button></div>
+</section>
 <a class="wa-float" data-wa aria-label="WhatsApp">{{ WA_SVG|safe }}</a>
 <script src="{{ root }}config.js?v={{ v["config.js"] }}"></script>
 <script src="{{ root }}site.js?v={{ v["site.js"] }}"></script>
 <script src="{{ root }}db.js?v={{ v["db.js"] }}"></script>
+<script src="{{ root }}visitas.js?v={{ v["visitas.js"] }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

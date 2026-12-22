@@ -19,6 +19,7 @@ const post = async (url, body, token) => {
 // Valores JS -> formato tipado de Firestore.
 const toValue = v => Array.isArray(v) ? {arrayValue: {values: v.map(toValue)}}
   : typeof v === 'boolean' ? {booleanValue: v}
+  : Number.isInteger(v) ? {integerValue: String(v)}
   : {stringValue: String(v ?? '')};
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(15)), b => b.toString(16).padStart(2, '0')).join('');
 
@@ -48,12 +49,18 @@ window.DB = Object.freeze({
     });
     return {token: r.idToken, tokenExp: Date.now() + (Number(r.expiresIn) - 60) * 1000};
   },
-  saveLead(lead) {
+  // Devuelve el id del mensaje guardado.
+  async saveLead(lead) {
     const s = Session.get();
     const token = s?.tokenExp > Date.now() && s.email === lead.correo ? s.token : null;
     // Sin sesión vigente no se puede demostrar que el correo es suyo, y las reglas lo rechazarían.
-    return write('mensajes', newId(), {...lead, verificado: !!token}, {token, createOnly: true});
+    const id = newId();
+    await write('mensajes', id, {...lead, verificado: !!token}, {token, createOnly: true});
+    return id;
   },
+  saveSession: (id, data) => write('sesiones', id, data, {createOnly: true}),
+  // Mismo id que el mensaje: de una cotización se llega directo a su vínculo.
+  linkLead: (mensaje, data) => write('vinculos', mensaje, {mensaje, ...data}, {createOnly: true}),
   // El correo es el id: suscribirse dos veces no duplica ni revela si ya estaba en la lista.
   subscribe(email, idioma) {
     const correo = email.trim().toLowerCase();

@@ -27,6 +27,12 @@ window.SITE = Object.freeze({
   // diseño; lo que protege los datos son las reglas de firestore.rules.
   firebase: Object.freeze({projectId: 'bigdataandiasolutions', apiKey: 'AIzaSyDkGZEtMsCDf-4cPJQqrKjCpTTF0YNKfJA'}),
 
+  // Registro de visitas (IP, ubicación aproximada, dispositivo y sesión) en Firestore; requiere `firebase`.
+  //   'aviso'           registra y avisa, con opción de rechazar (en Europa siempre pide aceptar antes).
+  //   'consentimiento'  pide aceptar antes en todos los países.
+  //   ''                desactivado.
+  visitas: 'aviso',
+
   // Calendly: enlace del evento, p. ej. 'https://calendly.com/su-usuario/diagnostico'.
   calendlyUrl: '',
 

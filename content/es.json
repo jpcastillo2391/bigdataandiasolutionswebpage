@@ -643,6 +643,12 @@
   "invalid": "Revise el correo electrónico.",
   "fail": "No pudimos registrarlo. Intente de nuevo en unos minutos."
  },
+ "visit": {
+  "open": "Privacidad",
+  "p": "Guardamos su IP, ubicación aproximada y dispositivo para saber desde dónde nos visitan y dar seguimiento a su cotización. Si rechaza, dejamos de registrarlo en este navegador.",
+  "yes": "Aceptar",
+  "no": "Rechazar"
+ },
  "foot": {
   "h": "¿Listos para convertir sus datos en resultados?",
   "p": "Cuéntenos su reto. En una llamada le decimos cómo lo resolveríamos.",
