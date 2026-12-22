@@ -1,4 +1,4 @@
-// Comportamiento común: banner fijo, fondo animado, WhatsApp, Analytics y sesión.
+// Comportamiento común: banner fijo, fondo animado, WhatsApp y Analytics.
 {
 const root = document.documentElement;
 const body = document.body;
@@ -145,20 +145,4 @@ document.querySelectorAll('a[data-wa]').forEach(a => {
 });
 document.querySelectorAll('[data-mail]').forEach(a => { a.href = `mailto:${SITE.email}`; a.textContent = SITE.email; });
 document.querySelectorAll('[data-linkedin]').forEach(a => { a.href = SITE.linkedin; });
-
-// ---------- Sesión de Google (mostrada en las pestañas) ----------
-window.Session = {
-  get() { try { return JSON.parse(sessionStorage.getItem('gUser') || 'null'); } catch { return null; } },
-  set(u) { try { u ? sessionStorage.setItem('gUser', JSON.stringify(u)) : sessionStorage.removeItem('gUser'); } catch {} renderWho(); },
-};
-function renderWho() {
-  const el = document.getElementById('who'), u = Session.get();
-  if (!el) return;
-  el.hidden = !u;
-  if (!u) return;
-  el.replaceChildren();
-  if (u.picture) el.append(Object.assign(document.createElement('img'), {src: u.picture, alt: '', referrerPolicy: 'no-referrer'}));
-  el.append(Object.assign(document.createElement('span'), {textContent: u.given_name || u.name || ''}));
-}
-renderWho();
 }

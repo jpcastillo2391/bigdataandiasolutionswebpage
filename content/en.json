@@ -640,6 +640,10 @@
   "invalid": "Please check your email address.",
   "fail": "We couldn't sign you up. Please try again in a few minutes."
  },
+ "account": {
+  "open": "My account",
+  "note": "We store your name, email and photo to follow up with you."
+ },
  "visit": {
   "open": "Privacy",
   "ask": "Do you accept cookies? We use them to follow up with you.",

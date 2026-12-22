@@ -24,11 +24,6 @@ const pre = new URLSearchParams(location.search).get('servicio');
 if (pre) form.querySelectorAll('[name=servicios]').forEach(ch => { ch.checked = ch.value === pre; });
 
 // ---------- Google Sign-In ----------
-function decodeJwt(token) {
-  const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-  const bin = atob(b64.padEnd(Math.ceil(b64.length / 4) * 4, '='));
-  return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0))));
-}
 function applyUser(u) {
   const on = !!u;
   $('signin-out').hidden = on; $('gbtn').hidden = on;
@@ -41,32 +36,20 @@ function applyUser(u) {
   if (u.name) $('nombre').value = u.name;
   if (u.email) $('correo').value = u.email;
 }
-async function initGoogle() {
-  if (!SITE.googleClientId) return;
-  $('signin').hidden = false;
-  applyUser(Session.get());
-  try { await loadScript('https://accounts.google.com/gsi/client'); } catch { $('signin').hidden = true; return; }
-  google.accounts.id.initialize({
-    client_id: SITE.googleClientId,
-    callback: async ({credential}) => {
-      const p = decodeJwt(credential);
-      const u = {name: p.name, given_name: p.given_name, email: p.email, picture: p.picture, email_verified: !!p.email_verified};
-      Session.set(u); applyUser(u); track('login', {method: 'Google'});
-      if (!DB.enabled) return;
-      // Si Firebase falla, el visitante sigue pudiendo cotizar; solo se guarda sin la marca de verificado.
-      try {
-        const auth = await DB.signIn(credential);
-        if (Session.get()?.email === u.email) Session.set({...u, ...auth});
-      } catch (err) { console.error('Firebase Auth:', err); }
-    },
-  });
-  google.accounts.id.renderButton($('gbtn'), {theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', locale: T.lang});
+// La sesión es común a todo el sitio (sesion.js); aquí solo se refleja en el formulario.
+let connected = null;
+function syncUser() {
+  const u = Session.get();
+  if (connected && !u) $('correo').value = '';
+  if (u?.email !== connected?.email || !u) applyUser(u);
+  connected = u;
 }
-$('signout').addEventListener('click', () => {
-  try { google.accounts.id.disableAutoSelect(); } catch {}
-  Session.set(null); applyUser(null); $('correo').value = '';
-});
-initGoogle();
+if (SITE.googleClientId) {
+  syncUser();
+  document.addEventListener('sessionchange', syncUser);
+  $('signout').addEventListener('click', () => Session.signOut());
+  Session.button($('gbtn'), {size: 'large', text: 'continue_with'}).then(ok => { $('signin').hidden = !ok && !Session.get(); });
+}
 
 // ---------- Formulario ----------
 // Campos legibles comunes a ambos servicios.
