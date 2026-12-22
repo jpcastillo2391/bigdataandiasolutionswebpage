@@ -44,6 +44,8 @@ window.SITE = Object.freeze({
 
   // Página de LinkedIn de la empresa.
   linkedin: 'https://www.linkedin.com/company/big-data-ia-solutions/',
+  // Empleos en LinkedIn (sección Carreras, al final de cada página).
+  linkedinJobs: 'https://www.linkedin.com/company/big-data-ia-solutions/jobs/',
 
   get formEndpoint() {
     return this.web3formsKey ? 'https://api.web3forms.com/submit' : `https://formsubmit.co/ajax/${this.formToken || this.email}`;

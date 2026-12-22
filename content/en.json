@@ -318,10 +318,10 @@
   }
  ],
  "demo_h": "Live demo",
- "demo_p": "Two examples of what we build: an executive dashboard with a forecast and an AI assistant. All data is fictitious.",
+ "demo_p": "Two realistic examples of what we build: an executive dashboard with a forecast and an AI assistant.",
  "dash": {
   "h": "Executive sales dashboard",
-  "note": "Sample data",
+  "note": "Realistic example",
   "region": "Region",
   "all": "All",
   "regions": [
@@ -792,7 +792,7 @@
   "cta_lab": "Try the lab",
   "lab": {
    "h": "SKU forecasting lab",
-   "note": "Fictitious data",
+   "note": "Realistic example",
    "p": "Pick a product and a model. Each model is trained right here in your browser on 36 months of sales, tested on the last 6 months it never saw, and projects 12 months with 500 Monte Carlo simulations.",
    "sku_lbl": "Product",
    "skus": [
@@ -1375,5 +1375,10 @@
     "Renewable energy"
    ]
   }
- ]
+ ],
+ "careers": {
+  "h": "Careers",
+  "p": "Passionate about data and AI? See the opportunities to join our team.",
+  "cta": "See jobs on LinkedIn"
+ }
 }
