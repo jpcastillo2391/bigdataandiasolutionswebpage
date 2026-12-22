@@ -142,7 +142,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `googleClientId` | Activa "Continuar con Google" en Contacto | vacío |
 | `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
 | `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | vacío |
-| `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | vacío |
+| `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
 | `linkedin` | Enlace del pie | perfil de José Pablo |
 
 ---

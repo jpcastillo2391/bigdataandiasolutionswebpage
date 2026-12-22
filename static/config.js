@@ -34,7 +34,7 @@ window.SITE = Object.freeze({
   bookingUrl: 'https://tidycal.com/mscjosecastillo/30-minute-meeting',
 
   // Google Analytics 4: ID de medición, p. ej. 'G-XXXXXXXXXX'.
-  gaId: '',
+  gaId: 'G-WNWVWGP6Y2',
 
   // LinkedIn de la empresa o del fundador.
   linkedin: 'https://linkedin.com/in/mscjosecastillo',
