@@ -643,6 +643,10 @@
   "invalid": "Revise el correo electrónico.",
   "fail": "No pudimos registrarlo. Intente de nuevo en unos minutos."
  },
+ "account": {
+  "open": "Mi cuenta",
+  "note": "Guardamos su nombre, correo y foto para darle seguimiento."
+ },
  "visit": {
   "open": "Privacidad",
   "p": "Guardamos su IP, ubicación aproximada y dispositivo para saber desde dónde nos visitan y dar seguimiento a su cotización. Si rechaza, dejamos de registrarlo en este navegador.",

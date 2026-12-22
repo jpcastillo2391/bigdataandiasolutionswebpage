@@ -64,6 +64,22 @@ service cloud.firestore {
       allow create: if valid(request.resource.data);
     }
 
+    // Personas que inician sesión con Google. Cada quien solo puede escribir su propia ficha.
+    match /usuarios/{uid} {
+      function valid(d) {
+        return request.auth != null && request.auth.uid == uid
+          && d.keys().hasOnly(['correo', 'nombre', 'foto', 'idioma', 'accesos', 'creado', 'ultimoAcceso'])
+          && email(d.correo) && d.correo == request.auth.token.email
+          && text(d.nombre, 200) && text(d.foto, 1000) && d.idioma in ['es', 'en']
+          && d.ultimoAcceso == request.time;
+      }
+      allow create: if valid(request.resource.data)
+        && request.resource.data.accesos == 1 && request.resource.data.creado == request.time;
+      allow update: if valid(request.resource.data)
+        && request.resource.data.accesos == resource.data.accesos + 1
+        && request.resource.data.creado == resource.data.creado;
+    }
+
     // Suscriptores del newsletter: el id es el correo, así no hay duplicados.
     match /newsletter/{id} {
       function valid(d) {

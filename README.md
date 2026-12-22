@@ -198,7 +198,7 @@ Los cuatro valores son públicos por diseño. **No ponga en el repo** el *secret
 | Visitas: IP, ciudad, proveedor, dispositivo, navegador, origen y número de visita | Firestore → colección `sesiones` |
 | Qué sesión hizo cada cotización | Firestore → colección `vinculos` (mismo id que el mensaje; `sesion` es el id en `sesiones`) |
 | Suscriptores | Firestore → colección `newsletter` (el id es el correo; para dar de baja, borre el documento) |
-| Personas que iniciaron sesión | Authentication → Usuarios |
+| Personas que iniciaron sesión | Firestore → colección `usuarios` (nombre, correo, foto, primer y último acceso, número de accesos) |
 
 - La base de datos es una copia: el correo de cada cotización sigue llegando igual. Si el correo falla, el mensaje queda guardado.
 - `verificado` es `true` solo si la sesión de Google demuestra que el correo es de quien escribe.

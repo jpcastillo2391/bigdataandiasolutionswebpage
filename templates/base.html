@@ -42,7 +42,18 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
       <a class="btn btn-p menu-cta" href="contacto">{{ c.cta_quote }}</a>
     </nav>
     <div class="right">
-      <span class="who" id="who" hidden></span>
+      <div class="who" id="who" hidden>
+        <div class="who-btn"></div>
+        <details hidden>
+          <summary aria-label="{{ c.account.open }}"></summary>
+          <div class="who-menu">
+            <strong class="who-name"></strong>
+            <span class="who-mail"></span>
+            <p>{{ c.account.note }}</p>
+            <button class="btn btn-o btn-sm" type="button">{{ c.contact.signout }}</button>
+          </div>
+        </details>
+      </div>
       <a class="lang" href="{{ page|url(alt) }}" hreflang="{{ 'en' if c.lang == 'es' else 'es' }}">{{ c.switch }}</a>
       <a class="btn btn-p btn-sm" href="contacto">{{ c.cta_quote }}</a>
     </div>
@@ -117,6 +128,7 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
 <script src="{{ root }}config.js?v={{ v["config.js"] }}"></script>
 <script src="{{ root }}site.js?v={{ v["site.js"] }}"></script>
 <script src="{{ root }}db.js?v={{ v["db.js"] }}"></script>
+<script src="{{ root }}sesion.js?v={{ v["sesion.js"] }}"></script>
 <script src="{{ root }}visitas.js?v={{ v["visitas.js"] }}"></script>
 {% block scripts %}{% endblock %}
 </body>

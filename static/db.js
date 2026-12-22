@@ -23,8 +23,9 @@ const toValue = v => Array.isArray(v) ? {arrayValue: {values: v.map(toValue)}}
   : {stringValue: String(v ?? '')};
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(15)), b => b.toString(16).padStart(2, '0')).join('');
 
-// Guarda un documento; `creado` lo pone el servidor, no el reloj del visitante.
-function write(collection, id, data, {token, createOnly = false} = {}) {
+// Guarda un documento. `set` son valores que calcula el servidor (fechas y contadores), no el reloj del visitante.
+const NOW = {now: true};
+function write(collection, id, data, {token, createOnly = false, merge = false, set = {creado: NOW}} = {}) {
   const root = `projects/${FB.projectId}/databases/(default)/documents`;
   return post(`https://firestore.googleapis.com/v1/${root}:commit`, {
     writes: [{
@@ -32,10 +33,30 @@ function write(collection, id, data, {token, createOnly = false} = {}) {
         name: `${root}/${collection}/${id}`,
         fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, toValue(v)])),
       },
-      updateTransforms: [{fieldPath: 'creado', setToServerValue: 'REQUEST_TIME'}],
-      ...(createOnly ? {currentDocument: {exists: false}} : {}),
+      updateTransforms: Object.entries(set).map(([fieldPath, v]) => v === NOW
+        ? {fieldPath, setToServerValue: 'REQUEST_TIME'}
+        : {fieldPath, increment: toValue(v.increment)}),
+      ...(merge ? {updateMask: {fieldPaths: Object.keys(data)}} : {}),
+      ...(createOnly || merge ? {currentDocument: {exists: merge}} : {}),
     }],
   }, token);
+}
+
+// La sesión de Firebase dura una hora; con `refresh` se renueva sin pedir que la persona vuelva a entrar.
+const tokens = (token, refresh, seconds) => ({token, refresh, tokenExp: Date.now() + (Number(seconds) - 60) * 1000});
+async function freshToken() {
+  const s = Session.get();
+  if (!s?.token) return null;
+  if (s.tokenExp > Date.now()) return s.token;
+  try {
+    const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(FB.apiKey)}`, {
+      method: 'POST', body: new URLSearchParams({grant_type: 'refresh_token', refresh_token: s.refresh}),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const r = await res.json();
+    Session.patch(s.email, tokens(r.id_token, r.refresh_token, r.expires_in));
+    return r.id_token;
+  } catch (err) { console.warn('Renovación de sesión:', err); return null; }
 }
 
 window.DB = Object.freeze({
@@ -47,12 +68,19 @@ window.DB = Object.freeze({
       postBody: new URLSearchParams({id_token: credential, providerId: 'google.com'}).toString(),
       returnSecureToken: true,
     });
-    return {token: r.idToken, tokenExp: Date.now() + (Number(r.expiresIn) - 60) * 1000};
+    return {uid: r.localId, email: r.email, isNew: !!r.isNewUser, ...tokens(r.idToken, r.refreshToken, r.expiresIn)};
+  },
+  // Ficha de quien inicia sesión: el id es el de Authentication. `creado` queda fijo; cada acceso suma uno.
+  async saveUser(data, {uid, token}, isNew) {
+    const create = () => write('usuarios', uid, data, {token, createOnly: true, set: {creado: NOW, ultimoAcceso: NOW, accesos: {increment: 1}}});
+    const update = () => write('usuarios', uid, data, {token, merge: true, set: {ultimoAcceso: NOW, accesos: {increment: 1}}});
+    // isNew puede no coincidir con la ficha (p. ej. entró antes de que existiera la colección): se intenta lo otro.
+    const [first, second] = isNew ? [create, update] : [update, create];
+    try { await first(); } catch { await second(); }
   },
   // Devuelve el id del mensaje guardado.
   async saveLead(lead) {
-    const s = Session.get();
-    const token = s?.tokenExp > Date.now() && s.email === lead.correo ? s.token : null;
+    const token = Session.get()?.email === lead.correo ? await freshToken() : null;
     // Sin sesión vigente no se puede demostrar que el correo es suyo, y las reglas lo rechazarían.
     const id = newId();
     await write('mensajes', id, {...lead, verificado: !!token}, {token, createOnly: true});
