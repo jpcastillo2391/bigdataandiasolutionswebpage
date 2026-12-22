@@ -137,7 +137,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 
 | Clave | Para qué sirve | Valor actual |
 |---|---|---|
-| `email` | Correo que recibe las cotizaciones y aparece en el pie | `mscjosecastillo@gmail.com` |
+| `email` | Correo que recibe las cotizaciones y abre el botón "Correo" del pie (la dirección no se muestra) | ver `config.js` |
 | `formToken` | Código de FormSubmit (llega en el correo de activación). Evita publicar el correo real en el código | configurado |
 | `ccEmails` | Correos que reciben copia de cada cotización, separados por coma | vacío |
 | `whatsapp` | Número en formato internacional, solo dígitos | `50232700123` |
@@ -146,7 +146,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | proyecto `bigdataandiasolutions` |
 | `visitas` | Registro de visitas: `'europa'` (aviso solo allí), `'consentimiento'` (aviso en todos) o vacío para apagarlo | `'europa'` |
 | `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
-| `linkedin` | Enlace del pie | perfil de José Pablo |
+| `linkedin` | Enlace del pie | página de la empresa |
 
 ---
 

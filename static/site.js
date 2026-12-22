@@ -143,6 +143,7 @@ document.querySelectorAll('a[data-wa]').forEach(a => {
   a.target = '_blank'; a.rel = 'noopener';
   a.addEventListener('click', () => track('whatsapp_click', {page: location.pathname}));
 });
-document.querySelectorAll('[data-mail]').forEach(a => { a.href = `mailto:${SITE.email}`; a.textContent = SITE.email; });
+// La dirección no se escribe en la página (ni al pasar el cursor): solo se usa al abrir el mensaje.
+document.querySelectorAll('[data-mail]').forEach(b => b.addEventListener('click', () => { location.href = `mailto:${SITE.email}`; }));
 document.querySelectorAll('[data-linkedin]').forEach(a => { a.href = SITE.linkedin; });
 }
