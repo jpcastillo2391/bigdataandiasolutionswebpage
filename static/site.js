@@ -5,16 +5,17 @@ const body = document.body;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-// ---------- Analytics (solo si hay gaId) ----------
+// ---------- Analytics (solo si hay gaId). visitas.js lo carga, según el permiso del visitante ----------
 window.track = (name, params = {}) => { try { window.gtag?.('event', name, params); } catch {} };
-if (SITE.gaId) {
+window.startAnalytics = () => {
+  if (!SITE.gaId || window.gtag) return;
   const s = Object.assign(document.createElement('script'), {async: true, src: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(SITE.gaId)}`});
   document.head.append(s);
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
   gtag('config', SITE.gaId);
-}
+};
 
 // ---------- Banner fijo que se compacta y se desvanece ----------
 // En móvil la barra de direcciones cambia innerHeight al desplazarse: solo se recalcula si cambia el ancho,
@@ -136,7 +137,8 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------- WhatsApp ----------
 const waText = body.dataset.wa || '';
-document.querySelectorAll('[data-wa]').forEach(a => {
+// Solo enlaces: <body> también lleva data-wa (el texto por defecto) y contaría cualquier clic de la página.
+document.querySelectorAll('a[data-wa]').forEach(a => {
   a.href = SITE.waLink(a.dataset.wa || waText);
   a.target = '_blank'; a.rel = 'noopener';
   a.addEventListener('click', () => track('whatsapp_click', {page: location.pathname}));

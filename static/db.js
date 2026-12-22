@@ -4,11 +4,11 @@
 const FB = SITE.firebase;
 const enabled = !!(FB.projectId && FB.apiKey);
 
-const post = async (url, body, token) => {
+const post = async (url, body, {token, type = 'application/json'} = {}) => {
   const res = await fetch(`${url}?key=${encodeURIComponent(FB.apiKey)}`, {
     method: 'POST',
     keepalive: true, // el envío termina aunque el visitante salga de la página (p. ej. hacia WhatsApp)
-    headers: {'Content-Type': 'application/json', ...(token ? {Authorization: `Bearer ${token}`} : {})},
+    headers: {'Content-Type': type, ...(token ? {Authorization: `Bearer ${token}`} : {})},
     body: JSON.stringify(body),
   });
   const data = await res.json().catch(() => ({}));
@@ -39,7 +39,8 @@ function write(collection, id, data, {token, createOnly = false, merge = false, 
       ...(merge ? {updateMask: {fieldPaths: Object.keys(data)}} : {}),
       ...(createOnly || merge ? {currentDocument: {exists: merge}} : {}),
     }],
-  }, token);
+  // text/plain evita la consulta previa de CORS, que se pierde si la persona ya está saliendo de la página.
+  }, {token, type: 'text/plain'});
 }
 
 // La sesión de Firebase dura una hora; con `refresh` se renueva sin pedir que la persona vuelva a entrar.
@@ -87,6 +88,8 @@ window.DB = Object.freeze({
     return id;
   },
   saveSession: (id, data) => write('sesiones', id, data, {createOnly: true}),
+  // Se reescribe completa conforme avanza la sesión.
+  saveActivity: (id, data) => write('actividad', id, data, {set: {actualizado: NOW}}),
   // Mismo id que el mensaje: de una cotización se llega directo a su vínculo.
   linkLead: (mensaje, data) => write('vinculos', mensaje, {mensaje, ...data}, {createOnly: true}),
   // El correo es el id: suscribirse dos veces no duplica ni revela si ya estaba en la lista.

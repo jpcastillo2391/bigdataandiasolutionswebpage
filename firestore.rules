@@ -52,6 +52,29 @@ service cloud.firestore {
       allow create: if valid(request.resource.data);
     }
 
+    // Actividad de la sesión (mismo id): se reescribe mientras la persona navega. El id no se puede adivinar.
+    match /actividad/{id} {
+      function count(v) { return v is int && v >= 0 && v <= 1000000; }
+      function valid(d) {
+        return d.keys().hasOnly(['visitante', 'mensaje', 'segundos', 'paginas', 'servicios', 'whatsapp', 'agenda',
+                                 'correo', 'laboratorio', 'demo', 'cotizacion', 'ultimo_campo', 'fuente', 'medio',
+                                 'campana', 'puntaje', 'nivel', 'actualizado'])
+          && token(id) && token(d.visitante) && (d.mensaje == '' || token(d.mensaje))
+          && count(d.segundos) && count(d.whatsapp) && count(d.agenda) && count(d.correo)
+          && count(d.laboratorio) && count(d.demo)
+          && d.paginas is list && d.paginas.size() <= 20 && text(d.paginas.join(','), 1000)
+          && d.servicios is list && d.servicios.size() <= 20 && text(d.servicios.join(','), 2000)
+          && d.cotizacion in ['no', 'incompleta', 'enviada'] && text(d.ultimo_campo, 40)
+          && text(d.fuente, 200) && text(d.medio, 200) && text(d.campana, 200)
+          && count(d.puntaje) && d.puntaje <= 100 && d.nivel in ['bajo', 'medio', 'alto']
+          && d.actualizado == request.time;
+      }
+      allow create: if valid(request.resource.data)
+        && get(/databases/$(database)/documents/sesiones/$(id)).data.visitante == request.resource.data.visitante;
+      allow update: if valid(request.resource.data)
+        && resource.data.visitante == request.resource.data.visitante;
+    }
+
     // Une una cotización con su sesión. El id es el del mensaje; ambos documentos deben existir.
     match /vinculos/{id} {
       function valid(d) {

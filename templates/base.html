@@ -18,7 +18,7 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
 <link rel="stylesheet" href="{{ root }}site.css?v={{ v["site.css"] }}">
 {% block head %}{% endblock %}
 </head>
-<body data-hero="{{ 'full' if page == 'index' else 'short' }}" data-wa="{{ c.wa_hello }}">
+<body data-page="{{ 'inicio' if page == 'index' else page }}" data-hero="{{ 'full' if page == 'index' else 'short' }}" data-wa="{{ c.wa_hello }}">
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <header class="top">
@@ -121,7 +121,8 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
 </footer>
 
 <section class="visit-note" id="visit-note" aria-label="{{ c.visit.open }}" hidden>
-  <p>{{ c.visit.p }}</p>
+  <p>{{ c.visit.ask }}</p>
+  <details><summary>{{ c.visit.more }}</summary><p>{{ c.visit.p }}</p></details>
   <div><button class="btn btn-p btn-sm" type="button">{{ c.visit.yes }}</button><button class="btn btn-o btn-sm" type="button">{{ c.visit.no }}</button></div>
 </section>
 <a class="wa-float" data-wa aria-label="WhatsApp">{{ WA_SVG|safe }}</a>
@@ -130,6 +131,7 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
 <script src="{{ root }}db.js?v={{ v["db.js"] }}"></script>
 <script src="{{ root }}sesion.js?v={{ v["sesion.js"] }}"></script>
 <script src="{{ root }}visitas.js?v={{ v["visitas.js"] }}"></script>
+<script src="{{ root }}actividad.js?v={{ v["actividad.js"] }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

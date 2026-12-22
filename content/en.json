@@ -646,7 +646,9 @@
  },
  "visit": {
   "open": "Privacy",
-  "p": "We store your IP address, approximate location and device to know where our visitors come from and to follow up on your quote. If you decline, we stop recording you in this browser.",
+  "ask": "Do you accept cookies? We use them to follow up with you.",
+  "more": "What we store",
+  "p": "We store your IP address, approximate location, device and activity on this site to learn what interests you and to follow up on your quote. If you decline, we stop recording you in this browser.",
   "yes": "Accept",
   "no": "Decline"
  },
