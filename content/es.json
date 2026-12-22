@@ -645,7 +645,9 @@
  },
  "visit": {
   "open": "Privacidad",
-  "p": "Guardamos su IP, ubicación aproximada y dispositivo para saber desde dónde nos visitan y dar seguimiento a su cotización. Si rechaza, dejamos de registrarlo en este navegador.",
+  "ask": "¿Acepta cookies? Las usamos para darle seguimiento.",
+  "more": "Qué guardamos",
+  "p": "Guardamos su IP, ubicación aproximada, dispositivo y actividad en este sitio para conocer qué le interesa y dar seguimiento a su cotización. Si rechaza, dejamos de registrarlo en este navegador.",
   "yes": "Aceptar",
   "no": "Rechazar"
  },

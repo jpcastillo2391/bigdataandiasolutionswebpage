@@ -15,11 +15,14 @@ const enabled = !!(SITE.visitas && DB.enabled) && !/bot|crawl|spider|lighthouse|
 
 // ---------- Permiso ----------
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-// En Europa la ley exige aceptar antes de registrar; en el resto se avisa y se puede rechazar.
+// En Europa la ley exige aceptar antes de registrar; en el resto se registra sin mostrar el aviso,
+// y "Privacidad", en el pie, explica qué se guarda y permite rechazarlo.
 const inEurope = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)$/.test(timeZone);
 const mustAsk = SITE.visitas === 'consentimiento' || inEurope;
-const choice = () => local.get('visitas'); // 'si' | 'no' | null
-const allowed = () => enabled && !navigator.globalPrivacyControl && (choice() === 'si' || (!mustAsk && choice() !== 'no'));
+const YES = 'si-2'; // súbalo si se registra algo nuevo: quien aceptó antes debe volver a decidir
+const choice = () => local.get('visitas'); // YES | 'no' | null
+const permitted = () => !navigator.globalPrivacyControl && (choice() === YES || (!mustAsk && choice() !== 'no'));
+const allowed = () => enabled && permitted();
 
 // ---------- Datos de la sesión ----------
 // GeoJS (https://www.geojs.io) devuelve la IP pública y la ciudad estimada. No pide permiso de GPS.
@@ -107,34 +110,43 @@ let ready = null;
 const start = () => { ready ??= register().catch(err => console.error('Registro de visita:', err)); };
 
 window.Visit = Object.freeze({
+  enabled, allowed,
+  // Sesión ya guardada, o null si no hay permiso o no se pudo registrar.
+  async session() {
+    if (!allowed()) return null;
+    start();
+    await ready;
+    if (!tab.get('sesion_ok') || !allowed()) return null;
+    return {...identify(), visita: Number(local.get('visitas_n')) || 1, mensaje: tab.get('mensaje') || ''};
+  },
   // Liga una cotización ya guardada con la sesión desde la que se envió.
   async link(mensaje) {
     if (!allowed()) return;
-    start();
-    await ready;
-    if (!tab.get('sesion_ok') || !allowed()) return;
-    const {visitante, sesion} = identify();
-    await DB.linkLead(mensaje, {sesion, visitante});
+    tab.set('mensaje', mensaje);
+    const s = await Visit.session();
+    if (s) await DB.linkLead(mensaje, {sesion: s.sesion, visitante: s.visitante});
   },
 });
 
-// ---------- Aviso ----------
+// ---------- Aviso y Analytics ----------
+if (!enabled || permitted()) startAnalytics();
 if (enabled) {
   const [yes, no] = bar.querySelectorAll('button');
   const decide = value => {
     local.set('visitas', value);
     bar.hidden = true;
-    if (value === 'si') return start();
+    window[`ga-disable-${SITE.gaId}`] = value === 'no';
+    if (value === YES) { startAnalytics(); return start(); }
     ['visitante', 'visitas_n'].forEach(local.del);
-    ['sesion', 'sesion_ok', 'origen', 'entrada'].forEach(tab.del);
+    ['sesion', 'sesion_ok', 'origen', 'entrada', 'mensaje', 'actividad'].forEach(tab.del);
     ready = null;
   };
-  yes.addEventListener('click', () => decide('si'));
+  yes.addEventListener('click', () => decide(YES));
   no.addEventListener('click', () => decide('no'));
   const open = document.getElementById('visit-open');
   open.hidden = false;
-  open.addEventListener('click', () => { bar.hidden = false; yes.focus(); });
-  bar.hidden = !!choice() || !!navigator.globalPrivacyControl;
+  open.addEventListener('click', () => { bar.hidden = false; bar.querySelector('details').open = true; yes.focus(); });
+  bar.hidden = !mustAsk || [YES, 'no'].includes(choice()) || !!navigator.globalPrivacyControl;
   if (allowed()) start();
 }
 }
