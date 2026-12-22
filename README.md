@@ -43,7 +43,7 @@ En todas las páginas:
 - **Banner fijo** que se compacta y se desvanece al bajar.
 - **Fondo animado:** red de nodos neón en `<canvas>`. Se pausa si la pestaña no está visible y respeta *reducir movimiento* del sistema.
 - **Banner de cierre** con ondas animadas y botones de cotizar, agendar y WhatsApp.
-- **Botón flotante de WhatsApp.**
+- **Botón flotante de WhatsApp.** En móvil lo reemplaza una barra fija con *Solicitar cotización* y WhatsApp (excepto en Contacto).
 - **Selector de idioma** español / inglés.
 
 > El laboratorio de pronóstico (`ia.js`) entrena de verdad SARIMA(0,1,1)(0,1,1)₁₂, Holt-Winters y una regresión Ridge en el navegador sobre datos ficticios y deterministas, y calcula los rangos con 500 simulaciones Monte Carlo.

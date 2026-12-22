@@ -55,7 +55,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   .tabs .list .sub{display:grid;padding:0 0 8px 14px}
   .tabs .list .sub a{display:flex;align-items:center;min-height:42px;padding:0 14px;font-size:15px;border-left:1px solid var(--line);border-radius:0 8px 8px 0}
   .tabs .list .sub a::before{content:"";width:6px;height:6px;margin-right:10px;transform:rotate(45deg);border:1.5px solid var(--vio)}
-  .tabs .list .menu-cta{display:flex;margin-top:14px;min-height:48px;color:#fff!important}
+  .tabs .list .menu-cta{display:flex;order:-2;margin-bottom:6px;min-height:48px;font-size:16px;color:#fff!important}
+  .tabs .list .item[data-first]{order:-1}
   .tabs .right .btn{display:none}
   .scrim{display:block;position:fixed;inset:0;z-index:-1;background:rgba(3,5,18,.6);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 }
@@ -314,6 +315,19 @@ button.bar[aria-pressed=true]{border-color:var(--vio);background:rgba(177,59,255
 .visit-note details p{margin:6px 0 0}
 .visit-note div{display:flex;flex-wrap:wrap;gap:8px}
 .wa-float svg{width:30px;height:30px;fill:currentColor}
+
+/* Móvil: barra fija para cotizar o escribir por WhatsApp; reemplaza al botón flotante */
+.mbar{display:none}
+@media(max-width:960px){
+  .mbar{--pad:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:10px;padding:var(--pad) max(12px,env(safe-area-inset-right,0px)) calc(var(--pad) + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(7,11,36,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mbar .btn{min-height:48px;padding-inline:14px}
+  .mbar .btn-p{flex:1}
+  body:has(.mbar){padding-bottom:calc(69px + env(safe-area-inset-bottom,0px))}
+  body:has(.mbar) .wa-float{display:none}
+  body:has(.mbar) .visit-note{bottom:calc(81px + env(safe-area-inset-bottom,0px))}
+  /* Con el teclado abierto la barra taparía lo que se escribe. */
+  body:has(:is(textarea,input:not([type=checkbox],[type=radio],[type=range])):focus) .mbar{display:none}
+}
 
 @media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.intro,.grid2,.grid3,.endband .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.route{display:none}.endband .actions{justify-content:flex-start}}
