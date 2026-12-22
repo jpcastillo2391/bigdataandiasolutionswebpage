@@ -55,6 +55,13 @@
 
 <section class="band">
   <div class="wrap">
+    <div class="head"><h2>{{ A.uses_h }}</h2><p>{{ A.uses_p }}</p></div>
+    <div class="grid3">{% for t, d in A.uses %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
     <div class="head"><h2>{{ A.models_h }}</h2><p>{{ A.models_p }}</p></div>
     <div class="grid4 svc">
       {% for f in A.families %}
@@ -65,13 +72,6 @@
       </article>
       {% endfor %}
     </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="head"><h2>{{ A.uses_h }}</h2><p>{{ A.uses_p }}</p></div>
-    <div class="grid3">{% for t, d in A.uses %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
   </div>
 </section>
 
