@@ -9,6 +9,7 @@
   "ia": "AI & forecasting",
   "casos": "Case studies",
   "demo": "Live demo",
+  "proyectos": "Projects",
   "nosotros": "About us",
   "contacto": "Contact"
  },
@@ -22,6 +23,7 @@
   "ia": "Artificial intelligence and predictive models",
   "casos": "Case studies",
   "demo": "Live demo",
+  "proyectos": "Our projects",
   "nosotros": "About us",
   "contacto": "Contact and quote"
  },
@@ -1161,23 +1163,92 @@
     "llamada",
     "Book a call"
    ]
-  ],
-  "nosotros": [
-   [
-    "proyectos",
-    "Featured projects"
-   ]
   ]
  },
  "edu_lbl": "Education",
- "projects_h": "Featured projects",
+ "projects_h": "Our projects",
  "projects_p": "A sample of the team's work for organizations in Guatemala and abroad. For confidentiality we do not publish client names.",
+ "project_lbl": [
+  "Context",
+  "What we did",
+  "Result"
+ ],
  "projects": [
+  {
+   "s": "Consumer goods",
+   "c": "Regional",
+   "t": "Elasticity, cannibalization and promotions (RGM)",
+   "m": "~3,500",
+   "ml": "regional SKUs analyzed",
+   "p": "The Revenue Management team needed to know which promotions, discounts and combos brought in additional sales and which only shifted them from one product to another.",
+   "w": [
+    "Consolidated SAP, Nielsen, Kantar and internal data into a revenue data lake on Databricks and Delta Lake.",
+    "Regression and clustering models to forecast price elasticity, cannibalization between products and promotion impact.",
+    "Dashboards for incremental sales and the rebound after each promotion.",
+    "Imputation and validation of missing or late data using business rules."
+   ],
+   "r": "Commercial and finance teams adopted the tools, which supported the reallocation of about Q40 million in investment.",
+   "tags": [
+    "Databricks",
+    "PySpark",
+    "SAP",
+    "Elasticities",
+    "Clustering",
+    "Power BI"
+   ]
+  },
+  {
+   "s": "Pawn lending",
+   "t": "Repayment prediction and customer segmentation",
+   "m": "3 months",
+   "ml": "to implement Databricks in the cloud",
+   "p": "A pawn lender wanted to use the data in its core system to understand its customers better and anticipate who would repay their loan.",
+   "w": [
+    "Databricks implemented in the cloud in 3 months.",
+    "Integration of the lender's 3 core databases.",
+    "Clustering to segment customers by behavior.",
+    "Classification model, using logistic regression and decision trees, that predicts whether a customer will repay the loan."
+   ],
+   "r": "The lender now has its core data on a cloud platform, its customers segmented and a model that predicts loan repayment.",
+   "tags": [
+    "Databricks",
+    "Machine learning",
+    "Logistic regression",
+    "Decision trees",
+    "Clustering"
+   ]
+  },
+  {
+   "s": "Quick-service restaurants",
+   "c": "USA",
+   "t": "Data assessment and consumption forecasting",
+   "p": "The models forecasting consumption and sales relied on pipelines with issues and on metrics that arrived incomplete.",
+   "w": [
+    "End-to-end assessment of the information flow, from source to model.",
+    "Evaluation of the existing pipelines and replication of some of them.",
+    "Review of how data fed the machine learning models that predict consumption and sales by point of sale and region.",
+    "Regression models for ingredient consumption and AWS architecture proposals."
+   ],
+   "r": "A validation and imputation process removed the errors that missing data was causing in the regression models.",
+   "tags": [
+    "AWS Glue",
+    "Amazon S3",
+    "Athena",
+    "Redshift",
+    "Machine learning"
+   ]
+  },
   {
    "s": "Multilateral banking",
    "c": "USA",
    "t": "Executive dashboards for the board",
-   "d": "Data mart and dashboards tracking the operations portfolio: approved amounts, expected disbursements and progress by country and program.",
+   "p": "The board tracked the operations portfolio through manual reports, with inconsistent definitions for each indicator.",
+   "w": [
+    "KPI definitions built from the board's own questions.",
+    "Star-schema data mart reconciling portfolio, disbursement and execution data.",
+    "Dashboards for open programs, approved and committed amounts, expected disbursements and progress by country and program."
+   ],
+   "r": "Directors use a single certified view of portfolio progress instead of manual reports.",
    "tags": [
     "Power BI",
     "Star schema",
@@ -1188,10 +1259,17 @@
    "s": "Corporate finance",
    "c": "USA",
    "t": "Accounting reports on a lakehouse",
-   "d": "Migration of legacy accounting reports to Databricks (Bronze/Silver/Gold) with source-to-target reconciliation and a governed data layer.",
+   "p": "Reports on journal entries, balances and movements depended on fragmented legacy extracts.",
+   "w": [
+    "Migration of the accounting reports to a Databricks lakehouse.",
+    "Logic rebuilt in PySpark and Spark SQL across Bronze, Silver and Gold layers.",
+    "Governed views published in Denodo for finance and reporting teams."
+   ],
+   "r": "The migrated reports were delivered with source-to-target reconciliation, and users now query a single governed layer.",
    "tags": [
     "Databricks",
     "PySpark",
+    "Spark SQL",
     "Denodo"
    ]
   },
@@ -1199,7 +1277,13 @@
    "s": "Banking",
    "c": "Costa Rica",
    "t": "Loyalty program analytics",
-   "d": "Ingestion pipelines and a customer, points and redemptions data mart under banking governance and confidentiality requirements.",
+   "p": "Loyalty, card and customer data had to be integrated from the core banking system under strict governance and confidentiality rules.",
+   "w": [
+    "Ingestion and transformation pipelines with Azure Data Factory and Databricks.",
+    "Loyalty data mart in Microsoft Fabric.",
+    "Data model for customer, points and redemption analysis."
+   ],
+   "r": "The program has a data mart and pipelines that serve as the analytical foundation for its reporting.",
    "tags": [
     "Azure Data Factory",
     "Databricks",
@@ -1210,10 +1294,17 @@
    "s": "Industry",
    "c": "Spain",
    "t": "License-free vendor ingestion",
-   "d": "A parameterized ingestion framework that replaced a licensed replication tool and standardized third-party JSON APIs.",
+   "p": "Data replication depended on a licensed tool that was costly and gave the team little control.",
+   "w": [
+    "Custom metadata-driven ingestion framework with parameterized, reusable pipelines.",
+    "Integration of third-party REST APIs and JSON files, with standardized validation and loading into ADLS Gen2.",
+    "Schema change handling and promotion across development, testing and production."
+   ],
+   "r": "The licensed tool was decommissioned, and monitoring and alerting were centralized in Log Analytics.",
    "tags": [
     "Azure Data Factory",
     "ADLS Gen2",
+    "REST APIs",
     "Log Analytics"
    ]
   },
@@ -1221,29 +1312,33 @@
    "s": "Healthcare & insurance",
    "c": "USA",
    "t": "Data Warehouse migration",
-   "d": "Migration of about 30 databases with 24/7 availability, ingesting roughly 2 million records a week plus document OCR.",
+   "m": "~30",
+   "ml": "databases migrated",
+   "p": "A Data Warehouse with thousands of tables had to be moved without stopping a 24/7 operation and in compliance with HIPAA.",
+   "w": [
+    "Phased migration: inventory, prioritization, execution, validation and cutover.",
+    "Model normalization and an indexing strategy for high-volume workloads.",
+    "Ingestion of XML, PDF and APIs, with OCR for scanned invoices and documents.",
+    "Legacy SSIS and Informatica workflows moved to Azure Data Factory."
+   ],
+   "r": "The migration was completed with minimal disruption, and the platform processed about 2 million records per week.",
    "tags": [
     "SQL Server",
     "Azure Synapse",
+    "Azure Data Factory",
     "OCR"
-   ]
-  },
-  {
-   "s": "Consumer goods",
-   "c": "Regional",
-   "t": "Price elasticity and promotions (RGM)",
-   "d": "Elasticity and promotion impact models on Nielsen, Kantar and SAP data that supported commercial investment decisions.",
-   "tags": [
-    "Databricks",
-    "Regression",
-    "Clustering"
    ]
   },
   {
    "s": "Robotics",
    "c": "USA",
    "t": "Perception for autonomous robots",
-   "d": "Computer vision systems that let autonomous robots perceive and act in their environment.",
+   "p": "An autonomous robot has to interpret what it sees in order to move and act on its own.",
+   "w": [
+    "Computer vision systems to perceive the environment.",
+    "More than 2 years of perception engineering work."
+   ],
+   "r": "Perception capabilities that let robots recognize their environment and act in it.",
    "tags": [
     "Computer vision",
     "Deep learning"
@@ -1253,17 +1348,28 @@
    "s": "Aerospace",
    "c": "Guatemala",
    "t": "Guatemala's first satellite",
-   "d": "Power and communications subsystems for a CubeSat pico-satellite, Guatemala's first object in space.",
+   "p": "Guatemala's first object in space had to generate its own power and communicate with Earth from a CubeSat form factor.",
+   "w": [
+    "Analysis, design and development of the power subsystem.",
+    "Analysis, design and development of the communications subsystem."
+   ],
+   "r": "The satellite was deployed into orbit from the International Space Station in 2020.",
    "tags": [
     "Electronics",
-    "Embedded systems"
+    "Embedded systems",
+    "CubeSat"
    ]
   },
   {
    "s": "Energy",
    "c": "Guatemala",
    "t": "Off-grid solar storage",
-   "d": "Solar energy storage systems for communities without access to the power grid.",
+   "p": "Some communities have no access to the power grid and need to store solar energy to use it when they need it.",
+   "w": [
+    "Development of solar energy storage systems.",
+    "Electronics for equipment that runs without a grid connection."
+   ],
+   "r": "More than 2 years developing energy solutions for off-grid areas.",
    "tags": [
     "Electronics",
     "Renewable energy"

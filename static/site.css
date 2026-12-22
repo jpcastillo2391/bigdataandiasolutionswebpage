@@ -33,6 +33,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .tabs .right{display:flex;gap:8px;align-items:center;flex:none}
 .tabs .list .item{display:contents}
 .burger,.tabs-brand,.tabs .list .sub,.tabs .list .menu-cta,.scrim{display:none}
+@media(min-width:961px) and (max-width:1240px){.tabs{padding:0 16px}.tabs .list{gap:0}.tabs .list a{font-size:14px;padding:8px 7px}}
 
 /* Menú móvil: hamburguesa + panel desplegable con submenús */
 @media(max-width:960px){
@@ -136,6 +137,28 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .case dd{margin:2px 0 0;font-size:15px;color:#d7dcf6}
 .disclaimer{font-size:13px;color:var(--mute);margin-top:20px}
 
+/* Proyectos: el primero ocupa todo el ancho */
+.projs{margin-top:32px}
+.proj{display:flex;flex-direction:column;gap:16px}
+.proj-m{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mute)}
+.proj-m .ctry{flex:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:rgba(7,11,36,.5)}
+.proj h2{font-size:clamp(20px,2vw,24px);margin-top:10px}
+.proj .metric{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px}
+.proj .metric b{font:800 clamp(30px,3.2vw,40px)/1 Poppins,sans-serif;white-space:nowrap}
+.proj .metric span{color:var(--mute);font-size:14px}
+.proj dl{margin:0;display:grid;gap:14px;align-content:start;flex:1}
+.proj dt{font-size:13px;font-weight:600;color:var(--mute)}
+.proj dd{margin:3px 0 0;font-size:15px;color:#d7dcf6}
+.proj ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.proj li{position:relative;padding-left:18px}
+.proj li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;transform:rotate(45deg);border:1.5px solid var(--vio)}
+.proj .tags{margin-top:0}
+@media(min-width:721px){
+  .proj:first-child{grid-column:1/-1}
+  .proj:first-child h2{font-size:clamp(24px,2.8vw,34px)}
+  .proj:first-child .metric b{font-size:clamp(38px,4.6vw,58px)}
+}
+
 /* Nosotros */
 .person .photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;border-radius:12px;margin:0 0 18px;background:#0d1440}
 .person h3{font-size:22px}
@@ -152,12 +175,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .tl .o{display:block;font-size:14px;color:var(--ink);opacity:.85}
 .tl .y{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .tl p{margin:4px 0 0;font-size:14px;color:var(--mute)}
-.proj{display:flex;flex-direction:column;gap:10px}
-.proj-m{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mute)}
-.proj-m .ctry{flex:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:rgba(7,11,36,.5)}
-.proj h3{font-size:18px}
-.proj p{margin:0;color:#d7dcf6;font-size:15px;flex:1}
-.proj .tags{margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:500}
 .value h3{font-size:18px;margin-bottom:6px}

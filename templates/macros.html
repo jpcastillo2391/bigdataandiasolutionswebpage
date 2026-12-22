@@ -28,3 +28,20 @@
   <div class="tags">{% for t in k.tags %}<span>{{ t }}</span>{% endfor %}</div>
 </article>
 {%- endmacro %}
+
+{#- `c` (país) y `m`/`ml` (cifra) son opcionales. #}
+{% macro project(k, c) -%}
+<article class="card proj">
+  <header>
+    <div class="proj-m"><span>{{ k.s }}</span>{% if k.get('c') %}<span class="ctry">{{ k.c }}</span>{% endif %}</div>
+    <h2>{{ k.t }}</h2>
+    {% if k.get('m') %}<div class="metric"><b class="grad">{{ k.m }}</b><span>{{ k.ml }}</span></div>{% endif %}
+  </header>
+  <dl>
+    <div><dt>{{ c.project_lbl[0] }}</dt><dd>{{ k.p }}</dd></div>
+    <div><dt>{{ c.project_lbl[1] }}</dt><dd><ul>{% for x in k.w %}<li>{{ x }}</li>{% endfor %}</ul></dd></div>
+    <div><dt>{{ c.project_lbl[2] }}</dt><dd>{{ k.r }}</dd></div>
+  </dl>
+  <div class="tags">{% for t in k.tags %}<span>{{ t }}</span>{% endfor %}</div>
+</article>
+{%- endmacro %}
