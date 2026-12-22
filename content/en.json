@@ -366,6 +366,10 @@
  "bot": {
   "h": "AI assistant",
   "note": "Demo with predefined answers. In a real project we connect it to an LLM with your company's documents.",
+  "note_ai": "Real AI: an open model that answers from our documents. It can make mistakes; please don't type confidential data.",
+  "source": "Source",
+  "busy": "Too many questions in a row. Please wait a minute and try again.",
+  "down": "The assistant isn't available right now. Write to us from the Contact tab or on WhatsApp and we'll get back to you.",
   "hello": "Hi, I'm the Big Data & IA Solutions assistant. Ask me about services, timelines, costs or how to get started.",
   "ph": "Type your question…",
   "send": "Send",

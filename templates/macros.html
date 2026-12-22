@@ -45,3 +45,14 @@
   <div class="tags">{% for t in k.tags %}<span>{{ t }}</span>{% endfor %}</div>
 </article>
 {%- endmacro %}
+
+{# Chat del asistente (asistente.js). Con live_only solo aparece si hay una IA conectada en config.js. #}
+{% macro chat(c, style="", live_only=false) -%}
+<div class="card chat" id="asistente" style="{{ style }}"{% if live_only %} data-live-only hidden{% endif %}>
+  <div><h2>{{ c.bot.h }}</h2><p class="note" id="bot-note">{{ c.bot.note }}</p></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="qchips" id="chips" role="group" aria-label="{{ c.bot.h }}"></div>
+  <form class="ask" id="ask"><input id="q" autocomplete="off" maxlength="600" placeholder="{{ c.bot.ph }}" aria-label="{{ c.bot.ph }}"><button class="btn btn-p" type="submit">{{ c.bot.send }}</button></form>
+  <script type="application/json" id="i18n-bot">{{ {'bot': c.bot, 'lang': c.lang}|tojson }}</script>
+</div>
+{%- endmacro %}
