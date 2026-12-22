@@ -32,7 +32,7 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
     <a class="tabs-brand" href="./"><span>BIG DATA &amp; IA</span></a>
     <nav class="list" id="menu" aria-label="{{ c.menu.label }}">
       {%- for k, v in c.nav.items() %}
-      <div class="item">
+      <div class="item"{% if k == 'contacto' %} data-first{% endif %}>
         <a href="{{ k|url }}"{% if k == page %} aria-current="page"{% endif %}>{{ v }}</a>
         {%- if k in c.nav_sub %}
         <div class="sub">{% for id, t in c.nav_sub[k] %}<a href="{{ k|url }}#{{ id }}">{{ t }}</a>{% endfor %}</div>
@@ -126,6 +126,13 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
   <div><button class="btn btn-p btn-sm" type="button">{{ c.visit.yes }}</button><button class="btn btn-o btn-sm" type="button">{{ c.visit.no }}</button></div>
 </section>
 <a class="wa-float" data-wa aria-label="WhatsApp">{{ WA_SVG|safe }}</a>
+{% if page != 'contacto' %}
+{#- Solo móvil: contacto siempre a un toque. En Contacto se omite para no tapar el formulario. #}
+<nav class="mbar" aria-label="{{ c.nav.contacto }}">
+  <a class="btn btn-p" href="contacto" data-cta="barra_movil">{{ c.cta_quote }}</a>
+  <a class="btn btn-w" data-wa>{{ WA_SVG|safe }}{{ c.cta_wa }}</a>
+</nav>
+{% endif %}
 <script src="{{ root }}config.js?v={{ v["config.js"] }}"></script>
 <script src="{{ root }}site.js?v={{ v["site.js"] }}"></script>
 <script src="{{ root }}db.js?v={{ v["db.js"] }}"></script>
