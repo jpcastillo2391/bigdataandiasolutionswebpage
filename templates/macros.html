@@ -7,7 +7,7 @@
  'edu': '<path d="M4 16l18-8 18 8-18 8z"/><path d="M11 20v9c4 4 18 4 22 0v-9M40 16v10"/>'} %}
 
 {% macro service(s, c, n=None) -%}
-<article class="card" style="--c:{{ s.c }}">
+<article class="card" style="--c:{{ s.c }}" data-service="{{ s.t }}">
   <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="{{ s.c }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ICONS[s.icon]|safe }}</svg>
   <h3>{{ s.t }}</h3>
   <ul>{% for x in (s.l[:n] if n else s.l) %}<li>{{ x }}</li>{% endfor %}</ul>

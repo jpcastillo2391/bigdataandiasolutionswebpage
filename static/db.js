@@ -4,11 +4,11 @@
 const FB = SITE.firebase;
 const enabled = !!(FB.projectId && FB.apiKey);
 
-const post = async (url, body, token) => {
+const post = async (url, body, {token, type = 'application/json'} = {}) => {
   const res = await fetch(`${url}?key=${encodeURIComponent(FB.apiKey)}`, {
     method: 'POST',
     keepalive: true, // el envío termina aunque el visitante salga de la página (p. ej. hacia WhatsApp)
-    headers: {'Content-Type': 'application/json', ...(token ? {Authorization: `Bearer ${token}`} : {})},
+    headers: {'Content-Type': type, ...(token ? {Authorization: `Bearer ${token}`} : {})},
     body: JSON.stringify(body),
   });
   const data = await res.json().catch(() => ({}));
@@ -23,8 +23,8 @@ const toValue = v => Array.isArray(v) ? {arrayValue: {values: v.map(toValue)}}
   : {stringValue: String(v ?? '')};
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(15)), b => b.toString(16).padStart(2, '0')).join('');
 
-// Guarda un documento; `creado` lo pone el servidor, no el reloj del visitante.
-function write(collection, id, data, {token, createOnly = false} = {}) {
+// Guarda un documento; la fecha (`creado`) la pone el servidor, no el reloj del visitante.
+function write(collection, id, data, {token, createOnly = false, stamp = 'creado'} = {}) {
   const root = `projects/${FB.projectId}/databases/(default)/documents`;
   return post(`https://firestore.googleapis.com/v1/${root}:commit`, {
     writes: [{
@@ -32,10 +32,11 @@ function write(collection, id, data, {token, createOnly = false} = {}) {
         name: `${root}/${collection}/${id}`,
         fields: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, toValue(v)])),
       },
-      updateTransforms: [{fieldPath: 'creado', setToServerValue: 'REQUEST_TIME'}],
+      updateTransforms: [{fieldPath: stamp, setToServerValue: 'REQUEST_TIME'}],
       ...(createOnly ? {currentDocument: {exists: false}} : {}),
     }],
-  }, token);
+  // text/plain evita la consulta previa de CORS, que se pierde si la persona ya está saliendo de la página.
+  }, {token, type: 'text/plain'});
 }
 
 window.DB = Object.freeze({
@@ -59,6 +60,8 @@ window.DB = Object.freeze({
     return id;
   },
   saveSession: (id, data) => write('sesiones', id, data, {createOnly: true}),
+  // Se reescribe completa conforme avanza la sesión.
+  saveActivity: (id, data) => write('actividad', id, data, {stamp: 'actualizado'}),
   // Mismo id que el mensaje: de una cotización se llega directo a su vínculo.
   linkLead: (mensaje, data) => write('vinculos', mensaje, {mensaje, ...data}, {createOnly: true}),
   // El correo es el id: suscribirse dos veces no duplica ni revela si ya estaba en la lista.
