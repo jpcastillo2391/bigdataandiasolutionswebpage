@@ -116,7 +116,7 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
   <div class="wrap">
     <span>© {{ year }} {{ c.legal }} · {{ c.foot.loc }}</span>
     <span class="made">{{ flag('gt', 'Guatemala') }}{{ c.foot.made }}</span>
-    <span class="links"><a data-mail href="#"></a><a data-linkedin href="#" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="visit-open" hidden>{{ c.visit.open }}</button></span>
+    <span class="links"><button type="button" data-mail>{{ c.foot.mail }}</button><a data-linkedin href="#" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="visit-open" hidden>{{ c.visit.open }}</button></span>
   </div>
 </footer>
 

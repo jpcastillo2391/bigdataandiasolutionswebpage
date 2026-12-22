@@ -141,6 +141,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .person h3{font-size:22px}
 .person .role{font-weight:600;margin:4px 0 12px}
 .person p{margin:0 0 10px;color:#d7dcf6;font-size:15px}
+.person .in{margin:14px 0 0}
 .cv{margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
 .cv h4{margin:0 0 10px;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:14px}

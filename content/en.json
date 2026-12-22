@@ -461,6 +461,7 @@
   {
    "n": "José Pablo Castillo Rodas, MSc",
    "img": "team/jose-castillo.webp",
+   "linkedin": "https://www.linkedin.com/in/mscjosecastillo/",
    "r": "Co-founder · Cloud Data Architect",
    "p": [
     "10+ years designing enterprise data platforms, migrating Data Warehouses and legacy ETL to the cloud, and leading teams of 10 to 35 people.",
@@ -653,6 +654,7 @@
   "no": "Decline"
  },
  "foot": {
+  "mail": "Email",
   "h": "Ready to turn your data into results?",
   "p": "Tell us your challenge. On a call we'll show you how we'd solve it.",
   "loc": "Guatemala · remote service across the region",

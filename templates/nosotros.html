@@ -12,6 +12,7 @@
         <div class="role grad">{{ p.r }}</div>
         {% for x in p.p %}<p>{{ x }}</p>{% endfor %}
         <div class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
+        {% if p.get('linkedin') %}<p class="in"><a href="{{ p.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn · {{ p.n }}">LinkedIn</a></p>{% endif %}
         {% if p.get('edu') %}
         <div class="cv">
           <h4>{{ c.edu_lbl }}</h4>
