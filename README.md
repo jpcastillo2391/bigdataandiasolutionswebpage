@@ -100,6 +100,7 @@ sequenceDiagram
     ├── site.js                   # Banner, fondo animado, WhatsApp, Analytics, sesión
     ├── contacto.js               # Formulario, Google Sign-In, Calendly
     ├── db.js                     # Base de datos, sesión de Firebase y newsletter
+    ├── visitas.js               # Registro de visitas y su vínculo con las cotizaciones
     ├── demo.js                   # Tablero de ejemplo y asistente
     ├── ia.js                     # Laboratorio de pronóstico por SKU (modelos en el navegador)
     └── hero.jpg                  # Imagen de marca
@@ -142,6 +143,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `googleClientId` | Activa "Continuar con Google" en Contacto | configurado |
 | `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
 | `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | proyecto `bigdataandiasolutions` |
+| `visitas` | Registro de visitas: `'aviso'`, `'consentimiento'` o vacío para apagarlo | `'aviso'` |
 | `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
 | `linkedin` | Enlace del pie | perfil de José Pablo |
 
@@ -193,12 +195,18 @@ Los cuatro valores son públicos por diseño. **No ponga en el repo** el *secret
 | Qué | Dónde |
 |---|---|
 | Mensajes del formulario y de WhatsApp | Firestore → colección `mensajes` |
+| Visitas: IP, ciudad, proveedor, dispositivo, navegador, origen y número de visita | Firestore → colección `sesiones` |
+| Qué sesión hizo cada cotización | Firestore → colección `vinculos` (mismo id que el mensaje; `sesion` es el id en `sesiones`) |
 | Suscriptores | Firestore → colección `newsletter` (el id es el correo; para dar de baja, borre el documento) |
 | Personas que iniciaron sesión | Authentication → Usuarios |
 
 - La base de datos es una copia: el correo de cada cotización sigue llegando igual. Si el correo falla, el mensaje queda guardado.
 - `verificado` es `true` solo si la sesión de Google demuestra que el correo es de quien escribe.
 - El mensaje de WhatsApp se guarda al pulsar el botón, aunque la persona no llegue a enviarlo.
+- **Visitas** (`static/visitas.js`): `sesion` dura mientras la pestaña siga abierta; `visitante` es el mismo cuando la persona vuelve con el mismo navegador, y `visita` cuenta cuántas lleva. Filtre `sesiones` por `visitante` para ver su historial.
+- La IP y la ciudad vienen de [GeoJS](https://www.geojs.io). La ciudad es la del proveedor de internet, así que es aproximada, y con VPN no es real. El navegador no revela la marca de la laptop; el modelo solo aparece en algunos Android.
+- El visitante ve un aviso y puede rechazar el registro; con `visitas` en `config.js` se cambia o se apaga. La cotización se guarda igual aunque rechace.
+- Si cambia `firestore.rules`, hay que volver a publicarlas en la consola (paso 3).
 - El sitio solo **guarda** suscriptores. Para enviar el newsletter hace falta un servicio de envíos (por ejemplo Brevo o Mailchimp).
 
 ### Calendly

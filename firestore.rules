@@ -31,6 +31,39 @@ service cloud.firestore {
       allow create: if valid(request.resource.data) && honest(request.resource.data);
     }
 
+    function token(v) { return v is string && v.matches('[0-9a-f]{30}'); }
+
+    // Visitas: una por sesión del navegador. La IP y la ubicación las reporta el navegador del visitante.
+    match /sesiones/{id} {
+      function valid(d) {
+        return d.keys().hasOnly(['visitante', 'visita', 'recurrente', 'ip', 'pais', 'region', 'ciudad', 'proveedor',
+                                 'zona', 'dispositivo', 'sistema', 'navegador', 'modelo', 'pantalla', 'agente',
+                                 'idioma', 'origen', 'entrada', 'creado'])
+          && token(id) && token(d.visitante)
+          && d.visita is int && d.visita >= 1 && d.visita <= 1000000 && d.recurrente == (d.visita > 1)
+          && text(d.ip, 45) && text(d.pais, 100) && text(d.region, 100) && text(d.ciudad, 100)
+          && text(d.proveedor, 200) && text(d.zona, 60)
+          && d.dispositivo in ['computadora', 'movil', 'tablet']
+          && text(d.sistema, 40) && text(d.navegador, 40) && text(d.modelo, 100)
+          && text(d.pantalla, 20) && text(d.agente, 400)
+          && text(d.idioma, 35) && text(d.origen, 200) && text(d.entrada, 200)
+          && d.creado == request.time;
+      }
+      allow create: if valid(request.resource.data);
+    }
+
+    // Une una cotización con su sesión. El id es el del mensaje; ambos documentos deben existir.
+    match /vinculos/{id} {
+      function valid(d) {
+        return d.keys().hasOnly(['mensaje', 'sesion', 'visitante', 'creado'])
+          && token(id) && d.mensaje == id && token(d.sesion)
+          && exists(/databases/$(database)/documents/mensajes/$(id))
+          && get(/databases/$(database)/documents/sesiones/$(d.sesion)).data.visitante == d.visitante
+          && d.creado == request.time;
+      }
+      allow create: if valid(request.resource.data);
+    }
+
     // Suscriptores del newsletter: el id es el correo, así no hay duplicados.
     match /newsletter/{id} {
       function valid(d) {
