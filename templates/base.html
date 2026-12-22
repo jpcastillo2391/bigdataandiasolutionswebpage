@@ -83,6 +83,24 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
   </div>
 </section>
 
+<section class="news" id="news" aria-labelledby="news-h" data-ok="{{ c.news.ok }}" data-fail="{{ c.news.fail }}" data-invalid="{{ c.news.invalid }}" hidden>
+  <div class="wrap">
+    <div>
+      <h2 id="news-h">{{ c.news.h }}</h2>
+      <p>{{ c.news.p }}</p>
+    </div>
+    <div>
+      <form novalidate>
+        <input type="email" name="correo" autocomplete="email" maxlength="254" placeholder="{{ c.news.ph }}" aria-label="{{ c.news.ph }}" required>
+        <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-p" type="submit">{{ c.news.cta }}</button>
+      </form>
+      <p class="news-note">{{ c.news.note }}</p>
+      <p class="news-msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="wrap">
     <span>© {{ year }} {{ c.legal }} · {{ c.foot.loc }}</span>
@@ -94,6 +112,7 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
 <a class="wa-float" data-wa aria-label="WhatsApp">{{ WA_SVG|safe }}</a>
 <script src="{{ root }}config.js?v={{ v["config.js"] }}"></script>
 <script src="{{ root }}site.js?v={{ v["site.js"] }}"></script>
+<script src="{{ root }}db.js?v={{ v["db.js"] }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

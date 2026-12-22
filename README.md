@@ -4,7 +4,7 @@ Sitio corporativo de **Soluciones de Inteligencia y Datos Avanzados, S.A.**
 
 **En vivo:** https://jpcastillo2391.github.io/bigdataandiasolutionswebpage/ (inglés en [`/en/`](https://jpcastillo2391.github.io/bigdataandiasolutionswebpage/en/))
 
-Es un sitio **estático**: HTML, CSS y JavaScript sin servidor ni base de datos. Un script de Python genera las páginas a partir de plantillas y textos, y GitHub Actions lo publica solo en GitHub Pages con cada cambio en `main`.
+Es un sitio **estático**: HTML, CSS y JavaScript sin servidor propio. Los mensajes y suscriptores se guardan en Firebase cuando se configura. Un script de Python genera las páginas a partir de plantillas y textos, y GitHub Actions lo publica solo en GitHub Pages con cada cambio en `main`.
 
 ---
 
@@ -84,6 +84,7 @@ sequenceDiagram
 ```
 .
 ├── .github/workflows/pages.yml   # Construye y publica en GitHub Pages
+├── firestore.rules               # Reglas de seguridad de la base de datos (se pegan en Firebase)
 ├── build.py                      # Genera dist/ (Jinja2)
 ├── content/
 │   ├── es.json                   # Todos los textos en español
@@ -98,6 +99,7 @@ sequenceDiagram
     ├── site.css                  # Estilos de todo el sitio
     ├── site.js                   # Banner, fondo animado, WhatsApp, Analytics, sesión
     ├── contacto.js               # Formulario, Google Sign-In, Calendly
+    ├── db.js                     # Base de datos, sesión de Firebase y newsletter
     ├── demo.js                   # Tablero de ejemplo y asistente
     ├── ia.js                     # Laboratorio de pronóstico por SKU (modelos en el navegador)
     └── hero.jpg                  # Imagen de marca
@@ -137,9 +139,10 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `formToken` | Código de FormSubmit (llega en el correo de activación). Evita publicar el correo real en el código | configurado |
 | `ccEmails` | Correos que reciben copia de cada cotización, separados por coma | vacío |
 | `whatsapp` | Número en formato internacional, solo dígitos | `50232700123` |
-| `googleClientId` | Activa "Continuar con Google" en Contacto | vacío |
+| `googleClientId` | Activa "Continuar con Google" en Contacto | configurado |
 | `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
-| `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | vacío |
+| `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | proyecto `bigdataandiasolutions` |
+| `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
 | `linkedin` | Enlace del pie | perfil de José Pablo |
 
 ---
@@ -172,12 +175,31 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 ### FormSubmit (envío de cotizaciones): ✅ activo
 No necesita cuenta. Si cambia el correo en `config.js`, el primer envío le mandará otro correo de activación con un **nuevo código**: actívelo y ponga ese código en `formToken`.
 
-### Google Sign-In
-1. Entre a [console.cloud.google.com](https://console.cloud.google.com) y cree un proyecto.
-2. Vaya a **APIs y servicios → Pantalla de consentimiento de OAuth**: tipo *Externo*, nombre de la app y su correo.
-3. Vaya a **Credenciales → Crear credenciales → ID de cliente de OAuth**, tipo **Aplicación web**.
-4. En **Orígenes de JavaScript autorizados** agregue `https://jpcastillo2391.github.io` y, cuando lo tenga, su dominio propio.
-5. Copie el ID (`….apps.googleusercontent.com`) en `googleClientId`.
+### Firebase: base de datos, newsletter y login con Google
+Un solo proyecto de Firebase cubre las tres cosas, y también Analytics.
+
+1. **Proyecto.** En [console.firebase.google.com](https://console.firebase.google.com) pulse **Crear un proyecto**. Deje activado **Google Analytics**. No hace falta tarjeta.
+2. **App web.** En **Configuración del proyecto → Tus apps** agregue una app **Web** (`</>`). De lo que muestra copie:
+   - `projectId` y `apiKey` → `firebase` en `config.js`.
+   - `measurementId` (`G-…`) → `gaId` en `config.js`.
+3. **Base de datos.** En **Firestore Database → Crear base de datos** elija el modo de producción y deje el ID `(default)`. Luego, en la pestaña **Reglas**, reemplace todo por el contenido de [`firestore.rules`](firestore.rules) y pulse **Publicar**.
+4. **Login.** En **Authentication → Método de acceso** habilite **Google**. En ese mismo panel, en **Configuración del SDK web**, copie el **ID de cliente web** (`….apps.googleusercontent.com`) → `googleClientId`.
+5. **Origen autorizado.** En [Google Cloud → Credenciales](https://console.cloud.google.com/apis/credentials), con el mismo proyecto, abra ese cliente web y agregue `https://jpcastillo2391.github.io` (y su dominio propio cuando lo tenga) en **Orígenes de JavaScript autorizados**.
+
+Los cuatro valores son públicos por diseño. **No ponga en el repo** el *secreto del cliente* ni una clave de *cuenta de servicio*.
+
+**Dónde ver los datos** (solo quien tenga acceso al proyecto de Firebase):
+
+| Qué | Dónde |
+|---|---|
+| Mensajes del formulario y de WhatsApp | Firestore → colección `mensajes` |
+| Suscriptores | Firestore → colección `newsletter` (el id es el correo; para dar de baja, borre el documento) |
+| Personas que iniciaron sesión | Authentication → Usuarios |
+
+- La base de datos es una copia: el correo de cada cotización sigue llegando igual. Si el correo falla, el mensaje queda guardado.
+- `verificado` es `true` solo si la sesión de Google demuestra que el correo es de quien escribe.
+- El mensaje de WhatsApp se guarda al pulsar el botón, aunque la persona no llegue a enviarlo.
+- El sitio solo **guarda** suscriptores. Para enviar el newsletter hace falta un servicio de envíos (por ejemplo Brevo o Mailchimp).
 
 ### Calendly
 1. Cree una cuenta gratis en [calendly.com](https://calendly.com) y conecte su Google Calendar.
@@ -195,6 +217,7 @@ Eventos que envía el sitio:
 | `generate_lead` | Cotización enviada (`method`: `form`, `whatsapp` o `calendly`) |
 | `whatsapp_click` | Clic en cualquier botón de WhatsApp |
 | `login` | Inicio de sesión con Google |
+| `newsletter_signup` | Suscripción al newsletter |
 | `demo_filter` / `demo_bot_question` | Uso de la demo |
 
 En GA4 marque `generate_lead` como **evento clave** para medir conversiones.
@@ -241,6 +264,7 @@ python build.py --serve                  # genera dist/ y lo sirve en http://loc
 | GitHub Pages y GitHub Actions (repo público) | Gratis |
 | FormSubmit | Gratis |
 | Google Sign-In y Google Analytics | Gratis |
+| Firebase (plan Spark: 1 GiB y 20,000 escrituras al día) | Gratis, sin tarjeta |
 | Calendly (1 tipo de evento) | Gratis |
 | Dominio propio | Aproximadamente USD 10 a 15 al año (opcional) |
 | Correo con dominio | Zoho: plan gratis; Google Workspace: de pago (opcional) |

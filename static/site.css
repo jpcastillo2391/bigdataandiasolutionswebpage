@@ -163,6 +163,19 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .endband h2{font-size:clamp(28px,3.8vw,46px);font-weight:800}
 .endband p{color:#cfd5f5;margin:12px 0 0;max-width:50ch}
 .endband .actions{justify-content:flex-end;margin:0}
+.news{border-top:1px solid var(--line);background:rgba(13,20,64,.92);padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 28px max(5vw,16px,env(safe-area-inset-left,0px))}
+.news .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:center}
+.news h2{font-size:22px}
+.news p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.news form{display:flex;gap:10px}
+.news input[type=email]{flex:1 1 auto;min-width:0;width:auto;min-height:44px;font:16px Inter,sans-serif;color:var(--ink);background:rgba(7,11,36,.75);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.news .trap{position:absolute;left:-9999px;width:1px}
+.news .news-note{font-size:13px}
+.news .news-msg{color:var(--ok);font-weight:500}
+.news .news-msg.bad{color:#ff7d90}
+.news .news-msg:empty{display:none}
+@media(max-width:720px){.news .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.news form{flex-direction:column}}
 .foot{padding-block:22px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;background:rgba(7,11,36,.92)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 .foot a{color:var(--ink);overflow-wrap:anywhere}

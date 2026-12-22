@@ -594,7 +594,7 @@
   "send": "Send quote request",
   "sending": "Sending…",
   "send_wa": "Send via WhatsApp",
-  "privacy": "Your data is only used to answer this request.",
+  "privacy": "We store your data only to answer and follow up on this request.",
   "next_h": "What happens next?",
   "next": [
    "We review your request and reach out to schedule a call.",
@@ -629,6 +629,16 @@
    },
    "autoresponse": "Hi {name}, thank you for reaching out. We received your quote request and someone from our team will contact you shortly. Best regards, Big Data & IA Solutions."
   }
+ },
+ "news": {
+  "h": "Subscribe to our newsletter",
+  "p": "Practical ideas on data, forecasting and artificial intelligence for your company.",
+  "ph": "Your email address",
+  "cta": "Subscribe",
+  "note": "We only use your email for the newsletter. You can ask to be removed at any time.",
+  "ok": "Done! You are on the list.",
+  "invalid": "Please check your email address.",
+  "fail": "We couldn't sign you up. Please try again in a few minutes."
  },
  "foot": {
   "h": "Ready to turn your data into results?",
