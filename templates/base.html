@@ -112,6 +112,16 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
   </div>
 </section>
 
+<section class="careers" id="carreras" aria-labelledby="careers-h">
+  <div class="wrap">
+    <div>
+      <h2 id="careers-h">{{ c.careers.h }}</h2>
+      <p>{{ c.careers.p }}</p>
+    </div>
+    <a class="btn btn-o" data-jobs href="#" target="_blank" rel="noopener">{{ c.careers.cta }} →</a>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="wrap">
     <span>© {{ year }} {{ c.legal }} · {{ c.foot.loc }}</span>

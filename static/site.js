@@ -146,4 +146,5 @@ document.querySelectorAll('a[data-wa]').forEach(a => {
 // La dirección no se escribe en la página (ni al pasar el cursor): solo se usa al abrir el mensaje.
 document.querySelectorAll('[data-mail]').forEach(b => b.addEventListener('click', () => { location.href = `mailto:${SITE.email}`; }));
 document.querySelectorAll('[data-linkedin]').forEach(a => { a.href = SITE.linkedin; });
+document.querySelectorAll('[data-jobs]').forEach(a => { a.href = SITE.linkedinJobs; });
 }

@@ -1375,5 +1375,10 @@
     "Renewable energy"
    ]
   }
- ]
+ ],
+ "careers": {
+  "h": "Careers",
+  "p": "Passionate about data and AI? See the opportunities to join our team.",
+  "cta": "See jobs on LinkedIn"
+ }
 }
