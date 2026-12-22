@@ -25,7 +25,7 @@ window.SITE = Object.freeze({
 
   // Base de datos y newsletter: Firebase > Configuración del proyecto > Tus apps > Web. Ambos valores son públicos por
   // diseño; lo que protege los datos son las reglas de firestore.rules.
-  firebase: Object.freeze({projectId: '', apiKey: ''}),
+  firebase: Object.freeze({projectId: 'bigdataandiasolutions', apiKey: 'AIzaSyDkGZEtMsCDf-4cPJQqrKjCpTTF0YNKfJA'}),
 
   // Calendly: enlace del evento, p. ej. 'https://calendly.com/su-usuario/diagnostico'.
   calendlyUrl: '',
