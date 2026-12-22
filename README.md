@@ -33,7 +33,7 @@ Es un sitio **estático**: HTML, CSS y JavaScript sin servidor propio. Los mensa
 | Servicios | `servicios.html` | Seis líneas de servicio, modelos predictivos por SKU, proceso de trabajo animado y tecnologías |
 | IA y pronósticos | `ia.html` | Laboratorio interactivo de pronóstico por SKU (SARIMA, Holt-Winters, ML y ensamble con Monte Carlo), familias de modelos, casos de uso, Databricks/AWS/Azure, IA generativa y preguntas frecuentes |
 | Casos de éxito | `casos.html` | Seis casos anónimos con reto, solución y resultado |
-| Demo en vivo | `demo.html` | Tablero de ventas interactivo (datos ficticios) y asistente de IA de demostración |
+| Demo en vivo | `demo.html` | Tablero de ventas interactivo (datos ficticios) y asistente de IA |
 | Proyectos | `proyectos.html` | Proyectos realizados, anónimos por industria y país, con contexto, trabajo y resultado |
 | Nosotros | `nosotros.html` | Equipo fundador, forma de trabajo y sectores |
 | Contacto | `contacto.html` | Cotización (con Google Sign-In opcional), agenda con Calendly y WhatsApp |
@@ -48,7 +48,7 @@ En todas las páginas:
 
 > El laboratorio de pronóstico (`ia.js`) entrena de verdad SARIMA(0,1,1)(0,1,1)₁₂, Holt-Winters y una regresión Ridge en el navegador sobre datos ficticios y deterministas, y calcula los rangos con 500 simulaciones Monte Carlo.
 
-> El asistente de la demo **no usa IA real**: responde por palabras clave con textos fijos (`bot.kb` en `content/*.json`), así que no genera costo. Para conectarlo a un LLM real hace falta un intermediario (por ejemplo un Cloudflare Worker) que guarde la API key.
+> El asistente usa un modelo abierto real cuando `asistenteUrl` está configurado (ver [`asistente/`](asistente/README.md)). Mientras esté vacío, la Demo responde con los textos fijos de `bot.kb` y la página de IA no muestra el chat.
 
 ---
 
@@ -86,6 +86,7 @@ sequenceDiagram
 .
 ├── .github/workflows/pages.yml   # Construye y publica en GitHub Pages
 ├── firestore.rules               # Reglas de seguridad de la base de datos (se pegan en Firebase)
+├── asistente/                    # IA del chat: Worker de Cloudflare y panel de documentos
 ├── build.py                      # Genera dist/ (Jinja2)
 ├── content/
 │   ├── es.json                   # Todos los textos en español
@@ -104,6 +105,7 @@ sequenceDiagram
     ├── visitas.js               # Registro de visitas y su vínculo con las cotizaciones
     ├── actividad.js             # Páginas, servicios, clics, cotización sin terminar y puntaje
     ├── demo.js                   # Tablero de ejemplo y asistente
+    ├── asistente.js              # Chat del asistente (Demo e IA)
     ├── ia.js                     # Laboratorio de pronóstico por SKU (modelos en el navegador)
     └── hero.jpg                  # Imagen de marca
 ```
@@ -147,6 +149,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
 | `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | proyecto `bigdataandiasolutions` |
 | `visitas` | Registro de visitas: `'europa'` (aviso solo allí), `'consentimiento'` (aviso en todos) o vacío para apagarlo | `'europa'` |
+| `asistenteUrl` | Conecta el chat de la Demo y de la página de IA con el modelo de [`asistente/`](asistente/README.md) | vacío |
 | `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
 | `linkedin` | Enlace del pie | página de la empresa |
 | `linkedinJobs` | Botón de Carreras, al final de cada página | empleos de la empresa en LinkedIn |
@@ -282,6 +285,7 @@ python build.py --serve                  # genera dist/ y lo sirve en http://loc
 | Google Sign-In y Google Analytics | Gratis |
 | Firebase (plan Spark: 1 GiB y 20,000 escrituras al día) | Gratis, sin tarjeta |
 | Calendly (1 tipo de evento) | Gratis |
+| Cloudflare Workers AI (10,000 neuronas al día) | Gratis, sin tarjeta; al agotarse se detiene, no cobra |
 | Dominio propio | Aproximadamente USD 10 a 15 al año (opcional) |
 | Correo con dominio | Zoho: plan gratis; Google Workspace: de pago (opcional) |
 

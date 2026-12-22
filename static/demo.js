@@ -1,7 +1,7 @@
-// Demo: tablero directivo con datos ficticios + asistente con respuestas predefinidas.
+// Demo: tablero directivo con datos ficticios.
 {
 const T = JSON.parse(document.getElementById('i18n').textContent);
-const D = T.dash, B = T.bot;
+const D = T.dash;
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat(T.lang === 'es' ? 'es-GT' : 'en-US', {maximumFractionDigits: 0});
 // Eje compacto para pantallas angostas: 12000 -> 12k ("12 mil" no cabe en el margen).
@@ -96,34 +96,4 @@ function renderBars() {
 
 function renderAll() { renderKpis(); drawTrend(); renderBars(); }
 renderRegions(); renderAll();
-
-// ---------- Asistente ----------
-const log = $('log');
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-function add(who, text) {
-  const d = document.createElement('div');
-  d.className = `msg ${who}`; d.textContent = text;
-  log.append(d); log.scrollTop = log.scrollHeight;
-  return d;
-}
-function answer(q) {
-  const n = norm(q);
-  let best = null, score = 0;
-  for (const [keys, a] of B.kb) {
-    const s = keys.reduce((acc, k) => acc + (n.includes(norm(k)) ? 1 : 0), 0);
-    if (s > score) { score = s; best = a; }
-  }
-  return best || B.fallback;
-}
-function ask(q) {
-  q = q.trim(); if (!q) return;
-  add('me', q);
-  const t = add('bot typing', '…');
-  track('demo_bot_question');
-  setTimeout(() => { t.classList.remove('typing'); t.textContent = answer(q); log.scrollTop = log.scrollHeight; }, 650);
-}
-add('bot', B.hello);
-// Sugerencias en una sola fila desplazable: no le quitan alto a la conversación.
-$('chips').append(...B.chips.map(text => Object.assign(document.createElement('button'), {type: 'button', textContent: text, onclick: () => ask(text)})));
-$('ask').addEventListener('submit', e => { e.preventDefault(); ask($('q').value); $('q').value = ''; });
 }

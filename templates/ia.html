@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% import "macros.html" as m with context %}
 {% set A = c.ai %}{% set LB = A.lab %}{% set ML = c.services|selectattr('icon', 'equalto', 'ai')|first %}
 {% block main %}
 <section class="band">
@@ -102,6 +102,7 @@
   <div class="wrap">
     <div class="head"><h2>{{ A.genai_h }}</h2><p>{{ A.genai_p }}</p></div>
     <div class="grid3">{% for t, d in A.genai %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+    {{ m.chat(c, "margin-top:20px", live_only=true) }}
   </div>
 </section>
 
@@ -120,4 +121,4 @@
 </section>
 <script type="application/json" id="i18n-ia">{{ {'lab': LB, 'lang': c.lang}|tojson }}</script>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}ia.js?v={{ v["ia.js"] }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}ia.js?v={{ v["ia.js"] }}"></script><script src="{{ root }}asistente.js?v={{ v["asistente.js"] }}"></script>{% endblock %}

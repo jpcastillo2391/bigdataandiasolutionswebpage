@@ -366,6 +366,10 @@
  "bot": {
   "h": "Asistente de IA",
   "note": "Demo con respuestas predefinidas. En un proyecto real lo conectamos a un LLM con los documentos de su empresa.",
+  "note_ai": "IA real: un modelo abierto que responde con nuestros documentos. Puede equivocarse; no escriba datos confidenciales.",
+  "source": "Fuente",
+  "busy": "Recibimos muchas preguntas seguidas. Espere un minuto e intente de nuevo.",
+  "down": "El asistente no está disponible en este momento. Escríbanos desde la pestaña Contacto o por WhatsApp y le respondemos.",
   "hello": "Hola, soy el asistente de Big Data & IA Solutions. Pregúnteme por servicios, tiempos, costos o cómo empezar.",
   "ph": "Escriba su pregunta…",
   "send": "Enviar",

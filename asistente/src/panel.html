@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel del asistente</title>
+<style>
+:root{color-scheme:dark;--bg:#070b24;--card:#0d1440;--ink:#eef1ff;--mute:#a9b2dc;--line:#26337a;--vio:#b13bff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px;display:grid;gap:20px}
+h1{font-size:28px;margin:0}h2{font-size:19px;margin:0 0 4px}
+p{margin:0 0 12px;color:var(--mute);font-size:15px}
+section,form.login{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:120px;resize:vertical}
+button{font:600 15px/1 inherit;font-family:inherit;color:#fff;background:#7a2be0;border:0;border-radius:10px;min-height:44px;padding:10px 18px;margin-top:12px;cursor:pointer}
+button.del{background:transparent;border:1px solid var(--line);margin:0;min-height:36px;padding:6px 12px}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+li b{overflow-wrap:anywhere}li small{display:block;color:var(--mute)}
+[role=status]{min-height:1.5em;margin:0;color:var(--ink)}
+.bad{color:#ff7d90!important}
+</style>
+<main>
+  <h1>Panel del asistente</h1>
+  <p role="status" id="status"></p>
+  <form class="login" id="login">
+    <label for="key">Clave del panel</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button>Entrar</button>
+  </form>
+  <div id="app" hidden style="display:grid;gap:20px">
+    <section>
+      <h2>Documentos</h2>
+      <p>El asistente responde con esto a cualquier visitante de la web: no suba nada confidencial. Los cambios tardan hasta un minuto.</p>
+      <ul id="docs"></ul>
+      <form id="upload">
+        <label for="files">Subir archivos (PDF con texto, Word, Excel, TXT, Markdown o CSV; hasta 10 MB)</label>
+        <input id="files" type="file" multiple required accept=".pdf,.docx,.xlsx,.xls,.ods,.odt,.csv,.txt,.md,.html">
+        <button>Subir</button>
+      </form>
+      <form id="write">
+        <label for="title">O escriba algo que deba saber</label>
+        <input id="title" placeholder="Título, p. ej. Preguntas de clientes" maxlength="120" required>
+        <textarea id="text" aria-label="Contenido" placeholder="¿Atienden fuera de Guatemala? Sí, en toda la región…" style="margin-top:8px" required></textarea>
+        <button>Guardar texto</button>
+      </form>
+    </section>
+    <section>
+      <h2>Instrucciones</h2>
+      <p>Cómo debe comportarse: tono, qué ofrecer, qué no responder.</p>
+      <form id="rules">
+        <textarea id="instructions" aria-label="Instrucciones" maxlength="4000"></textarea>
+        <button>Guardar instrucciones</button>
+      </form>
+    </section>
+    <section>
+      <h2>Probar</h2>
+      <form id="try">
+        <input id="question" aria-label="Pregunta" placeholder="Escriba una pregunta" maxlength="600" required>
+        <button>Preguntar</button>
+      </form>
+      <p id="reply" style="white-space:pre-wrap;margin-top:12px;color:var(--ink)"></p>
+    </section>
+    <p id="model"></p>
+  </div>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id);
+const CHUNK = 1200, OVERLAP = 150, BATCH = 16, MAX_CHUNKS = 600;
+let key = sessionStorage.getItem('clave') || '';
+
+const say = (text, bad = false) => { $('status').textContent = text; $('status').classList.toggle('bad', bad); };
+async function call(path, options = {}) {
+  const res = await fetch(path, {...options, headers: {Authorization: `Bearer ${key}`, ...options.headers}});
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Error ${res.status}`);
+  return res;
+}
+const json = (method, data) => ({method, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+
+// Corta en párrafos, frases o palabras (en ese orden) y repite un poco del final para no perder contexto.
+function split(text) {
+  text = text.replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  const out = [];
+  for (let from = 0; from < text.length;) {
+    let to = Math.min(from + CHUNK, text.length);
+    if (to < text.length) {
+      const piece = text.slice(from, to);
+      const cut = ['\n\n', '\n', '. ', ' '].map(s => piece.lastIndexOf(s)).find(i => i > CHUNK / 2);
+      if (cut) to = from + cut + 1;
+    }
+    const chunk = text.slice(from, to).trim();
+    if (chunk) out.push(chunk);
+    if (to >= text.length) break;
+    const word = text.indexOf(' ', to - OVERLAP) + 1; // empieza en una palabra completa
+    from = word > 0 && word < to ? word : to;
+  }
+  return out;
+}
+
+async function save(name, text) {
+  const chunks = split(text);
+  if (!chunks.length) throw new Error(`${name} no tiene texto (¿es un PDF escaneado?)`);
+  if (chunks.length > MAX_CHUNKS) throw new Error(`${name} es muy largo: divídalo en partes`);
+  const vectors = [];
+  for (let i = 0; i < chunks.length; i += BATCH) {
+    say(`${name}: procesando ${i} de ${chunks.length} fragmentos…`);
+    // El nombre va en cada fragmento para que también cuente en la búsqueda.
+    const texts = chunks.slice(i, i + BATCH).map(c => `${name}\n${c}`);
+    vectors.push(await (await call('/api/vectores', json('POST', {texts}))).blob());
+  }
+  const form = new FormData();
+  form.set('name', name);
+  form.set('chunks', chunks.length);
+  form.set('texts', new Blob([JSON.stringify(chunks)]), 'texts');
+  form.set('vectors', new Blob(vectors), 'vectors');
+  const {id} = await (await call('/api/documentos', {method: 'POST', body: form})).json();
+  addDoc({id, name, chunks: chunks.length, date: new Date().toISOString()});
+}
+
+async function readFile(file) {
+  if (/\.(txt|md|csv)$/i.test(file.name)) return file.text();
+  say(`${file.name}: leyendo…`);
+  const form = new FormData();
+  form.set('file', file);
+  return (await (await call('/api/convertir', {method: 'POST', body: form})).json()).text;
+}
+
+function addDoc({id, name, chunks, date}) {
+  const li = document.createElement('li'), info = document.createElement('div'), del = document.createElement('button');
+  info.append(Object.assign(document.createElement('b'), {textContent: name}),
+    Object.assign(document.createElement('small'), {textContent: `${chunks} fragmentos · ${new Date(date).toLocaleDateString('es-GT')}`}));
+  Object.assign(del, {type: 'button', className: 'del', textContent: 'Borrar'});
+  del.setAttribute('aria-label', `Borrar ${name}`);
+  del.addEventListener('click', () => run(del, async () => {
+    await call(`/api/documentos?id=${encodeURIComponent(id)}`, {method: 'DELETE'});
+    li.remove();
+    say(`${name} borrado.`);
+  }));
+  li.append(info, del);
+  $('docs').append(li);
+}
+
+async function run(button, task) {
+  button.disabled = true;
+  try { await task(); } catch (err) { say(err.message, true); } finally { button.disabled = false; }
+}
+const onSubmit = (id, task) => $(id).addEventListener('submit', e => { e.preventDefault(); run(e.target.querySelector('button'), task); });
+
+async function enter() {
+  const state = await (await call('/api/estado')).json();
+  sessionStorage.setItem('clave', key);
+  $('login').hidden = true;
+  $('app').hidden = false;
+  $('docs').replaceChildren();
+  state.docs.forEach(addDoc);
+  $('instructions').value = state.instructions;
+  $('model').textContent = `Modelo: ${state.model}`;
+  say('');
+}
+
+onSubmit('login', () => { key = $('key').value; return enter(); });
+onSubmit('upload', async () => {
+  const files = [...$('files').files];
+  for (const file of files) await save(file.name, await readFile(file));
+  $('upload').reset();
+  say(files.length === 1 ? 'Documento listo.' : `${files.length} documentos listos.`);
+});
+onSubmit('write', async () => { await save($('title').value.trim(), $('text').value); $('write').reset(); say('Texto guardado.'); });
+onSubmit('rules', async () => { await call('/api/instrucciones', json('PUT', {text: $('instructions').value})); say('Instrucciones guardadas.'); });
+onSubmit('try', async () => {
+  $('reply').textContent = 'Pensando…';
+  try {
+    const {answer, sources} = await (await call('/chat', json('POST', {messages: [{role: 'user', content: $('question').value}], lang: 'es'}))).json();
+    $('reply').textContent = answer + (sources.length ? `\n\nFuente: ${sources.join(', ')}` : '');
+  } catch (err) { $('reply').textContent = ''; throw err; }
+});
+if (key) enter().catch(() => { key = ''; sessionStorage.removeItem('clave'); });
+</script>
+</html>

@@ -33,6 +33,10 @@ window.SITE = Object.freeze({
   //   ''                desactivado.
   visitas: 'europa',
 
+  // Asistente con IA: dirección del Worker de asistente/, p. ej. 'https://asistente-bigdata.su-cuenta.workers.dev'.
+  // Vacío: la Demo responde con textos predefinidos y la página de IA no muestra el chat.
+  asistenteUrl: '',
+
   // Calendly: enlace del evento, p. ej. 'https://calendly.com/su-usuario/diagnostico'.
   calendlyUrl: '',
 
