@@ -34,6 +34,7 @@ Es un sitio **estático**: HTML, CSS y JavaScript sin servidor propio. Los mensa
 | IA y pronósticos | `ia.html` | Laboratorio interactivo de pronóstico por SKU (SARIMA, Holt-Winters, ML y ensamble con Monte Carlo), familias de modelos, casos de uso, Databricks/AWS/Azure, IA generativa y preguntas frecuentes |
 | Casos de éxito | `casos.html` | Seis casos anónimos con reto, solución y resultado |
 | Demo en vivo | `demo.html` | Tablero de ventas interactivo (datos ficticios) y asistente de IA de demostración |
+| Proyectos | `proyectos.html` | Proyectos realizados, anónimos por industria y país, con contexto, trabajo y resultado |
 | Nosotros | `nosotros.html` | Equipo fundador, forma de trabajo y sectores |
 | Contacto | `contacto.html` | Cotización (con Google Sign-In opcional), agenda con Calendly y WhatsApp |
 
@@ -93,7 +94,7 @@ sequenceDiagram
 │   ├── base.html                 # Estructura común: banner, pestañas, cierre, pie
 │   ├── macros.html               # Tarjeta de servicio, tarjeta de caso e íconos
 │   ├── index.html  servicios.html  casos.html
-│   └── demo.html   nosotros.html   contacto.html
+│   └── demo.html   proyectos.html  nosotros.html  contacto.html
 └── static/                       # Se copia tal cual a dist/
     ├── config.js                 # ← CONFIGURACIÓN (correo, WhatsApp, Google…)
     ├── site.css                  # Estilos de todo el sitio
@@ -118,6 +119,7 @@ Cualquier cambio que se suba a `main` se publica solo en 1 o 2 minutos. Puede ed
 | Cambiar un texto (títulos, servicios, casos, equipo, sectores) | `content/es.json` **y** `content/en.json` |
 | Agregar un servicio | Agregue un objeto a `services` en ambos JSON: `icon` (`arch`, `etl`, `dash`, `ai`, `llm`, `edu`), color `c`, título `t` y lista `l` |
 | Agregar un caso de éxito | Agregue un objeto a `cases` con `sector`, `t`, `m` (cifra), `ml` (texto de la cifra), `p` (reto), `s` (solución), `r` (resultado) y `tags` |
+| Agregar un proyecto | Agregue un objeto a `projects` en ambos JSON con `s` (industria), `t`, `p` (contexto), `w` (lista de lo que se hizo), `r` (resultado) y `tags`; opcionales: `c` (país), `m` (cifra) y `ml` (texto de la cifra) |
 | Cambiar el perfil de un fundador | `people` en ambos JSON |
 | Cambiar textos de IA y pronósticos (modelos, nubes, preguntas frecuentes) | `ai` en ambos JSON |
 | Cambiar respuestas del asistente | `bot.kb`: lista de `[[palabras clave], "respuesta"]` |

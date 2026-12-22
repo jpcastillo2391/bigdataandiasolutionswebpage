@@ -24,21 +24,6 @@
     </div>
   </div>
 </section>
-<section class="band" id="proyectos">
-  <div class="wrap">
-    <div class="head"><h2>{{ c.projects_h }}</h2><p>{{ c.projects_p }}</p></div>
-    <div class="grid3">
-      {% for k in c.projects %}
-      <article class="card proj">
-        <div class="proj-m"><span>{{ k.s }}</span><span class="ctry">{{ k.c }}</span></div>
-        <h3>{{ k.t }}</h3>
-        <p>{{ k.d }}</p>
-        <div class="tags">{% for t in k.tags %}<span>{{ t }}</span>{% endfor %}</div>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
 <section class="band">
   <div class="wrap">
     <div class="head"><h2>{{ c.values_h }}</h2></div>

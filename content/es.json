@@ -9,6 +9,7 @@
   "ia": "IA y pronósticos",
   "casos": "Casos de éxito",
   "demo": "Demo en vivo",
+  "proyectos": "Proyectos",
   "nosotros": "Nosotros",
   "contacto": "Contacto"
  },
@@ -22,6 +23,7 @@
   "ia": "Inteligencia artificial y modelos predictivos",
   "casos": "Casos de éxito",
   "demo": "Demo en vivo",
+  "proyectos": "Proyectos realizados",
   "nosotros": "Nosotros",
   "contacto": "Contacto y cotización"
  },
@@ -1164,23 +1166,92 @@
     "llamada",
     "Agendar llamada"
    ]
-  ],
-  "nosotros": [
-   [
-    "proyectos",
-    "Proyectos destacados"
-   ]
   ]
  },
  "edu_lbl": "Formación académica",
- "projects_h": "Proyectos destacados",
+ "projects_h": "Proyectos realizados",
  "projects_p": "Una muestra del trabajo del equipo para organizaciones en Guatemala y el extranjero. Por confidencialidad no publicamos nombres de clientes.",
+ "project_lbl": [
+  "Contexto",
+  "Qué hicimos",
+  "Resultado"
+ ],
  "projects": [
+  {
+   "s": "Consumo masivo",
+   "c": "Regional",
+   "t": "Elasticidades, canibalización y promociones (RGM)",
+   "m": "~3,500",
+   "ml": "SKUs regionales analizados",
+   "p": "El área de Revenue Management necesitaba saber qué promociones, descuentos y combos generaban venta adicional y cuáles solo la movían de un producto a otro.",
+   "w": [
+    "Consolidación de datos de SAP, Nielsen, Kantar y fuentes internas en un data lake de ingresos sobre Databricks y Delta Lake.",
+    "Modelos de regresión y clustering para pronosticar elasticidad de precios, canibalización entre productos e impacto de promociones.",
+    "Tableros de venta incremental y de rebote posterior a cada promoción.",
+    "Imputación y validación de datos faltantes o tardíos con reglas de negocio."
+   ],
+   "r": "Los equipos comercial y financiero adoptaron las herramientas, que apoyaron la reasignación de cerca de Q40 millones de inversión.",
+   "tags": [
+    "Databricks",
+    "PySpark",
+    "SAP",
+    "Elasticidades",
+    "Clustering",
+    "Power BI"
+   ]
+  },
+  {
+   "s": "Crédito prendario",
+   "t": "Predicción de pago y segmentación de clientes",
+   "m": "3 meses",
+   "ml": "para implementar Databricks en la nube",
+   "p": "Una entidad de préstamos prendarios quería usar los datos de su sistema central para conocer mejor a sus clientes y anticipar quién pagaría su préstamo.",
+   "w": [
+    "Implementación de Databricks en la nube en 3 meses.",
+    "Integración de las 3 bases de datos del core de la entidad.",
+    "Clustering para segmentar a los clientes según su comportamiento.",
+    "Modelo de clasificación, con regresión logística y árboles de decisión, que predice si el cliente pagará o no el préstamo."
+   ],
+   "r": "La entidad quedó con sus datos centrales en una plataforma en la nube, sus clientes segmentados y un modelo que predice el pago de los préstamos.",
+   "tags": [
+    "Databricks",
+    "Machine learning",
+    "Regresión logística",
+    "Árboles de decisión",
+    "Clustering"
+   ]
+  },
+  {
+   "s": "Restaurantes de comida rápida",
+   "c": "EE. UU.",
+   "t": "Diagnóstico de datos y pronóstico de consumo",
+   "p": "Los modelos que pronosticaban consumo y ventas dependían de pipelines con problemas y de métricas que llegaban incompletas.",
+   "w": [
+    "Diagnóstico general del flujo de información, de la fuente al modelo.",
+    "Evaluación de los pipelines existentes y réplica de algunos de ellos.",
+    "Revisión de cómo se alimentaban los modelos de machine learning que predicen consumo y ventas por punto de venta y región.",
+    "Modelos de regresión del consumo de ingredientes y propuestas de arquitectura en AWS."
+   ],
+   "r": "Un proceso de validación e imputación eliminó los errores que los datos faltantes causaban en los modelos de regresión.",
+   "tags": [
+    "AWS Glue",
+    "Amazon S3",
+    "Athena",
+    "Redshift",
+    "Machine learning"
+   ]
+  },
   {
    "s": "Banca multilateral",
    "c": "EE. UU.",
    "t": "Tableros ejecutivos para el directorio",
-   "d": "Data mart y tableros que siguen la cartera de operaciones: montos aprobados, desembolsos esperados y avance por país y programa.",
+   "p": "El directorio daba seguimiento a la cartera de operaciones con reportes manuales y definiciones distintas de cada indicador.",
+   "w": [
+    "Definición de KPIs a partir de las preguntas del directorio.",
+    "Data mart en modelo estrella que concilia cartera, desembolsos y ejecución.",
+    "Tableros de programas abiertos, montos aprobados y comprometidos, desembolsos esperados y avance por país y programa."
+   ],
+   "r": "Los directores consultan una sola vista certificada del avance de la cartera, en lugar de reportes manuales.",
    "tags": [
     "Power BI",
     "Modelo estrella",
@@ -1191,10 +1262,17 @@
    "s": "Finanzas corporativas",
    "c": "EE. UU.",
    "t": "Reportes contables en lakehouse",
-   "d": "Migración de reportes contables heredados a Databricks (Bronze/Silver/Gold) con conciliación origen-destino y una capa de datos gobernada.",
+   "p": "Los reportes de partidas, saldos y movimientos dependían de extractos heredados y fragmentados.",
+   "w": [
+    "Migración de los reportes contables a un lakehouse en Databricks.",
+    "Reconstrucción de la lógica en PySpark y Spark SQL, en capas Bronze, Silver y Gold.",
+    "Publicación de vistas gobernadas en Denodo para finanzas y reportería."
+   ],
+   "r": "Los reportes migrados se entregaron con conciliación origen-destino, y los usuarios consultan una sola capa gobernada.",
    "tags": [
     "Databricks",
     "PySpark",
+    "Spark SQL",
     "Denodo"
    ]
   },
@@ -1202,7 +1280,13 @@
    "s": "Banca",
    "c": "Costa Rica",
    "t": "Analítica de programa de lealtad",
-   "d": "Pipelines de ingesta y data mart de clientes, puntos y canjes, bajo requisitos de gobierno y confidencialidad bancaria.",
+   "p": "Había que integrar datos de lealtad, tarjetas y clientes desde el core bancario, con reglas estrictas de gobierno y confidencialidad.",
+   "w": [
+    "Pipelines de ingesta y transformación con Azure Data Factory y Databricks.",
+    "Data mart de lealtad en Microsoft Fabric.",
+    "Modelo de datos para analizar clientes, puntos y canjes."
+   ],
+   "r": "El programa cuenta con un data mart y pipelines que son la base analítica de sus reportes.",
    "tags": [
     "Azure Data Factory",
     "Databricks",
@@ -1213,10 +1297,17 @@
    "s": "Industria",
    "c": "España",
    "t": "Ingesta de proveedores sin licencias",
-   "d": "Framework de ingesta parametrizado que reemplazó una herramienta de replicación con licencia y estandarizó APIs JSON de terceros.",
+   "p": "La replicación de datos dependía de una herramienta con licencia, con costos altos y poco control para el equipo.",
+   "w": [
+    "Framework de ingesta propio, guiado por metadatos, con pipelines parametrizados y reutilizables.",
+    "Integración de APIs REST y archivos JSON de terceros, con validación y carga estandarizadas en ADLS Gen2.",
+    "Manejo de cambios de esquema y promoción entre desarrollo, pruebas y producción."
+   ],
+   "r": "Se dio de baja la herramienta con licencia, y el monitoreo y las alertas quedaron centralizados en Log Analytics.",
    "tags": [
     "Azure Data Factory",
     "ADLS Gen2",
+    "APIs REST",
     "Log Analytics"
    ]
   },
@@ -1224,29 +1315,33 @@
    "s": "Salud y seguros",
    "c": "EE. UU.",
    "t": "Migración de Data Warehouse",
-   "d": "Migración de cerca de 30 bases de datos con disponibilidad 24/7, ingesta de unos 2 millones de registros por semana y OCR de documentos.",
+   "m": "~30",
+   "ml": "bases de datos migradas",
+   "p": "Había que trasladar un Data Warehouse con miles de tablas sin detener una operación 24/7 y cumpliendo la normativa de salud (HIPAA).",
+   "w": [
+    "Migración por fases: inventario, priorización, ejecución, validación y corte.",
+    "Normalización de modelos y estrategia de índices para cargas de alto volumen.",
+    "Ingesta de XML, PDF y APIs, con OCR para facturas y documentos escaneados.",
+    "Traslado de flujos heredados de SSIS e Informatica a Azure Data Factory."
+   ],
+   "r": "La migración se completó con interrupción mínima, y la plataforma procesaba unos 2 millones de registros por semana.",
    "tags": [
     "SQL Server",
     "Azure Synapse",
+    "Azure Data Factory",
     "OCR"
-   ]
-  },
-  {
-   "s": "Consumo masivo",
-   "c": "Regional",
-   "t": "Elasticidades y promociones (RGM)",
-   "d": "Modelos de elasticidad e impacto de promociones sobre datos de Nielsen, Kantar y SAP que respaldaron decisiones de inversión comercial.",
-   "tags": [
-    "Databricks",
-    "Regresión",
-    "Clustering"
    ]
   },
   {
    "s": "Robótica",
    "c": "EE. UU.",
    "t": "Percepción para robots autónomos",
-   "d": "Sistemas de visión por computadora para que robots autónomos perciban y actúen en su entorno.",
+   "p": "Un robot autónomo necesita interpretar lo que ve para moverse y actuar por su cuenta.",
+   "w": [
+    "Sistemas de visión por computadora para percibir el entorno.",
+    "Más de 2 años de trabajo de ingeniería de percepción."
+   ],
+   "r": "Capacidades de percepción que permiten a los robots reconocer su entorno y actuar en él.",
    "tags": [
     "Visión por computadora",
     "Deep learning"
@@ -1256,17 +1351,28 @@
    "s": "Aeroespacial",
    "c": "Guatemala",
    "t": "Primer satélite de Guatemala",
-   "d": "Subsistemas de energía y comunicaciones de un picosatélite CubeSat, el primer objeto guatemalteco en el espacio.",
+   "p": "El primer objeto guatemalteco en el espacio debía generar su propia energía y comunicarse con la Tierra desde un formato CubeSat.",
+   "w": [
+    "Análisis, diseño y desarrollo del subsistema de energía.",
+    "Análisis, diseño y desarrollo del subsistema de comunicaciones."
+   ],
+   "r": "El satélite se desplegó en órbita desde la Estación Espacial Internacional en 2020.",
    "tags": [
     "Electrónica",
-    "Sistemas embebidos"
+    "Sistemas embebidos",
+    "CubeSat"
    ]
   },
   {
    "s": "Energía",
    "c": "Guatemala",
    "t": "Almacenamiento solar fuera de red",
-   "d": "Desarrollo de sistemas de almacenamiento de energía solar para comunidades sin acceso a la red eléctrica.",
+   "p": "Hay comunidades sin acceso a la red eléctrica que necesitan guardar la energía del sol para usarla cuando la necesiten.",
+   "w": [
+    "Desarrollo de sistemas de almacenamiento de energía solar.",
+    "Electrónica aplicada a equipos que operan sin conexión a la red."
+   ],
+   "r": "Más de 2 años de desarrollo de soluciones de energía para zonas fuera de la red.",
    "tags": [
     "Electrónica",
     "Energía renovable"

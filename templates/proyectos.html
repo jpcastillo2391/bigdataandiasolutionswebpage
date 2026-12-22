@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block main %}
+<section class="band">
+  <div class="wrap">
+    <h1 class="page-h">{{ c.projects_h }}</h1>
+    <p class="lead">{{ c.projects_p }}</p>
+    <div class="grid2 projs">{% for k in c.projects %}{{ m.project(k, c) }}{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}
