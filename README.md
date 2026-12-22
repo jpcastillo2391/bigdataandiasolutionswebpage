@@ -139,7 +139,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `formToken` | Código de FormSubmit (llega en el correo de activación). Evita publicar el correo real en el código | configurado |
 | `ccEmails` | Correos que reciben copia de cada cotización, separados por coma | vacío |
 | `whatsapp` | Número en formato internacional, solo dígitos | `50232700123` |
-| `googleClientId` | Activa "Continuar con Google" en Contacto | vacío |
+| `googleClientId` | Activa "Continuar con Google" en Contacto | configurado |
 | `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
 | `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | proyecto `bigdataandiasolutions` |
 | `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |

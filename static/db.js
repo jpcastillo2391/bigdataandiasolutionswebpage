@@ -42,7 +42,7 @@ window.DB = Object.freeze({
   // Cambia la credencial de Google por una sesión de Firebase (el usuario queda en Authentication > Users).
   async signIn(credential) {
     const r = await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp', {
-      requestUri: location.origin,
+      requestUri: 'http://localhost', // valor fijo del SDK oficial al usar id_token; no depende del dominio del sitio
       postBody: new URLSearchParams({id_token: credential, providerId: 'google.com'}).toString(),
       returnSecureToken: true,
     });

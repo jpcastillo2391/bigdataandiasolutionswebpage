@@ -21,7 +21,7 @@ window.SITE = Object.freeze({
   whatsapp: '50232700123',
 
   // Google Sign-In: Client ID de Google Cloud Console (termina en .apps.googleusercontent.com).
-  googleClientId: '',
+  googleClientId: '226121977549-68b5dfhnau57kbsj6smgp9kg64midspu.apps.googleusercontent.com',
 
   // Base de datos y newsletter: Firebase > Configuración del proyecto > Tus apps > Web. Ambos valores son públicos por
   // diseño; lo que protege los datos son las reglas de firestore.rules.
