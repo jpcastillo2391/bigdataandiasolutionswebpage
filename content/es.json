@@ -318,10 +318,10 @@
   }
  ],
  "demo_h": "Demo en vivo",
- "demo_p": "Dos ejemplos de lo que construimos: un tablero directivo con pronóstico y un asistente de IA. Todos los datos son ficticios.",
+ "demo_p": "Dos ejemplos realistas de lo que construimos: un tablero directivo con pronóstico y un asistente de IA.",
  "dash": {
   "h": "Tablero directivo de ventas",
-  "note": "Datos de ejemplo",
+  "note": "Ejemplo realista",
   "region": "Región",
   "all": "Todas",
   "regions": [
@@ -795,7 +795,7 @@
   "cta_lab": "Probar el laboratorio",
   "lab": {
    "h": "Laboratorio de pronóstico por SKU",
-   "note": "Datos ficticios",
+   "note": "Ejemplo realista",
    "p": "Elija un producto y un modelo. Cada modelo se entrena aquí mismo en su navegador con 36 meses de ventas, se evalúa con los últimos 6 meses que no vio y proyecta 12 meses con 500 simulaciones Monte Carlo.",
    "sku_lbl": "Producto",
    "skus": [
