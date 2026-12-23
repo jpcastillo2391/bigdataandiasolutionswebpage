@@ -31,10 +31,10 @@ Es un sitio **estático**: HTML, CSS y JavaScript sin servidor propio. Los mensa
 |---|---|---|
 | Inicio | `index.html` | Mensaje principal, cifras, las tres capas (datos, analítica, IA), vista previa de servicios y casos |
 | Servicios | `servicios.html` | Seis líneas de servicio, modelos predictivos por SKU, proceso de trabajo animado y tecnologías |
-| IA y pronósticos | `ia.html` | Laboratorio interactivo de pronóstico por SKU (SARIMA, Holt-Winters, ML y ensamble con Monte Carlo), familias de modelos, casos de uso, Databricks/AWS/Azure, IA generativa y preguntas frecuentes |
-| Casos de éxito | `casos.html` | Seis casos anónimos con reto, solución y resultado |
-| Demo en vivo | `demo.html` | Tablero de ventas interactivo (datos ficticios) y asistente de IA |
-| Proyectos | `proyectos.html` | Proyectos realizados, anónimos por industria y país, con contexto, trabajo y resultado |
+| Pronósticos | `pronosticos.html` | Tablero interactivo de ventas y pronóstico por país y producto (SARIMA, Holt-Winters, ML y ensamble con Monte Carlo), casos de uso, familias de modelos y preguntas frecuentes |
+| IA generativa | `ia-generativa.html` | Asistente de IA para conversar, cómo responde, qué construimos y preguntas frecuentes |
+| Arquitectura y datos | `arquitectura.html` | Recorrido interactivo de los datos (fuentes, ingesta, bronce, plata, oro, consumo) por nube, servicios y Databricks/AWS/Azure |
+| Proyectos | `proyectos.html` y `casos.html` | Proyectos realizados y casos de éxito, anónimos por industria; dos botones llevan de una página a la otra |
 | Nosotros | `nosotros.html` | Equipo fundador, forma de trabajo y sectores |
 | Contacto | `contacto.html` | Cotización (con Google Sign-In opcional), agenda con Calendly y WhatsApp |
 
@@ -46,9 +46,11 @@ En todas las páginas:
 - **Botón flotante de WhatsApp.** En móvil lo reemplaza una barra fija con *Solicitar cotización* y WhatsApp (excepto en Contacto).
 - **Selector de idioma** español / inglés.
 
-> El laboratorio de pronóstico (`ia.js`) entrena de verdad SARIMA(0,1,1)(0,1,1)₁₂, Holt-Winters y una regresión Ridge en el navegador sobre datos ficticios y deterministas, y calcula los rangos con 500 simulaciones Monte Carlo.
+> El tablero de pronóstico (`pronosticos.js`) entrena de verdad SARIMA(0,1,1)(0,1,1)₁₂, Holt-Winters y una regresión Ridge en el navegador sobre datos ficticios y deterministas, y calcula los rangos con 500 simulaciones Monte Carlo.
 
-> El asistente usa un modelo abierto real cuando `asistenteUrl` está configurado (ver [`asistente/`](asistente/README.md)). Mientras esté vacío, la Demo responde con los textos fijos de `bot.kb` y la página de IA no muestra el chat.
+> `ia.html` y `demo.html` ya no existen como páginas: `MOVED`, en `build.py`, genera redirecciones para no romper enlaces compartidos.
+
+> El asistente usa un modelo abierto real cuando `asistenteUrl` está configurado (ver [`asistente/`](asistente/README.md)). Mientras esté vacío, el chat responde con los textos fijos de `bot.kb`.
 
 ---
 
@@ -95,7 +97,9 @@ sequenceDiagram
 │   ├── base.html                 # Estructura común: banner, pestañas, cierre, pie
 │   ├── macros.html               # Tarjeta de servicio, tarjeta de caso e íconos
 │   ├── index.html  servicios.html  casos.html
-│   └── demo.html   proyectos.html  nosotros.html  contacto.html
+│   ├── pronosticos.html  ia-generativa.html  arquitectura.html
+│   ├── proyectos.html  nosotros.html  contacto.html
+│   └── movida.html               # Redirección de páginas que cambiaron de nombre
 └── static/                       # Se copia tal cual a dist/
     ├── config.js                 # ← CONFIGURACIÓN (correo, WhatsApp, Google…)
     ├── site.css                  # Estilos de todo el sitio
@@ -104,9 +108,9 @@ sequenceDiagram
     ├── db.js                     # Base de datos, sesión de Firebase y newsletter
     ├── visitas.js               # Registro de visitas y su vínculo con las cotizaciones
     ├── actividad.js             # Páginas, servicios, clics, cotización sin terminar y puntaje
-    ├── demo.js                   # Tablero de ejemplo y asistente
-    ├── asistente.js              # Chat del asistente (Demo e IA)
-    ├── ia.js                     # Laboratorio de pronóstico por SKU (modelos en el navegador)
+    ├── arquitectura.js          # Recorrido interactivo de la arquitectura
+    ├── asistente.js              # Chat del asistente (IA generativa)
+    ├── pronosticos.js           # Tablero de pronóstico por país y SKU (modelos en el navegador)
     └── hero.jpg                  # Imagen de marca
 ```
 
@@ -123,7 +127,9 @@ Cualquier cambio que se suba a `main` se publica solo en 1 o 2 minutos. Puede ed
 | Agregar un caso de éxito | Agregue un objeto a `cases` con `sector`, `t`, `m` (cifra), `ml` (texto de la cifra), `p` (reto), `s` (solución), `r` (resultado) y `tags` |
 | Agregar un proyecto | Agregue un objeto a `projects` en ambos JSON con `s` (industria), `t`, `p` (contexto), `w` (lista de lo que se hizo), `r` (resultado) y `tags`; opcionales: `c` (país), `m` (cifra) y `ml` (texto de la cifra) |
 | Cambiar el perfil de un fundador | `people` en ambos JSON |
-| Cambiar textos de IA y pronósticos (modelos, nubes, preguntas frecuentes) | `ai` en ambos JSON |
+| Cambiar textos de Pronósticos | `ai` en ambos JSON |
+| Cambiar textos de IA generativa | `genai` en ambos JSON |
+| Cambiar textos, pasos o datos de Arquitectura | `arch` en ambos JSON (`!` marca una celda con problema y `+` una corregida) |
 | Cambiar respuestas del asistente | `bot.kb`: lista de `[[palabras clave], "respuesta"]` |
 | Cambiar la confirmación que recibe el cliente | `contact.js.autoresponse` (`{name}` se reemplaza por su nombre) |
 | Cambiar correo, WhatsApp o activar Google, Calendly o Analytics | `static/config.js` |
@@ -149,7 +155,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
 | `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | proyecto `bigdataandiasolutions` |
 | `visitas` | Registro de visitas: `'europa'` (aviso solo allí), `'consentimiento'` (aviso en todos) o vacío para apagarlo | `'europa'` |
-| `asistenteUrl` | Conecta el chat de la Demo y de la página de IA con el modelo de [`asistente/`](asistente/README.md) | configurado |
+| `asistenteUrl` | Conecta el chat de IA generativa con el modelo de [`asistente/`](asistente/README.md) | configurado |
 | `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
 | `linkedin` | Enlace del pie | página de la empresa |
 | `linkedinJobs` | Botón de Carreras, al final de cada página | empleos de la empresa en LinkedIn |
@@ -237,7 +243,7 @@ Eventos que envía el sitio:
 | `whatsapp_click` | Clic en cualquier botón de WhatsApp |
 | `login` | Inicio de sesión con Google |
 | `newsletter_signup` | Suscripción al newsletter |
-| `demo_filter` / `demo_bot_question` | Uso de la demo |
+| `ia_lab_*` / `arq_*` / `demo_bot_question` | Uso del tablero de pronóstico, del recorrido de arquitectura y del chat |
 
 En GA4 marque `generate_lead` como **evento clave** para medir conversiones.
 

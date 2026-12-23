@@ -9,7 +9,7 @@ Cómo trabajamos:
 ${list(es.steps)}
 Fundadores: ${es.people.map(p => `${p.n} (${p.r})`).join('; ')}.
 Preguntas frecuentes:
-${list(es.ai.faq)}`;
+${list([...es.ai.faq, ...es.genai.faq, ...es.arch.faq])}`;
 
 /** Mensaje de sistema. `passages` son los fragmentos encontrados: [{name, text}]. */
 export function systemPrompt({instructions, passages, lang}) {

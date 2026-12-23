@@ -7,11 +7,20 @@
       <p class="lead">{{ c.home.lead }}</p>
       <div class="actions">
         <a class="btn btn-p" href="contacto">{{ c.cta_quote }}</a>
-        <a class="btn btn-o" href="demo">{{ c.home.demo_btn }}</a>
+        <a class="btn btn-o" href="pronosticos#lab">{{ c.home.demo_btn }}</a>
       </div>
     </div>
     <div class="stats">
       {% for v, l in c.home.stats %}<div class="card stat"><b class="grad">{{ v }}</b><span>{{ l }}</span></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.home.try.h }}</h2><p>{{ c.home.try.p }}</p></div>
+    <div class="grid3">
+      {% for href, t, d, btn in c.home.try["items"] %}<div class="card value try"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p><a class="btn btn-o" href="{{ href }}">{{ btn }} →</a></div>{% endfor %}
     </div>
   </div>
 </section>
@@ -27,7 +36,7 @@
 
 <section class="band">
   <div class="wrap">
-    <div class="head"><h2>{{ c.home.fc.h }}</h2><a class="btn btn-o btn-sm" href="ia">{{ c.home.fc.btn }} →</a></div>
+    <div class="head"><h2>{{ c.home.fc.h }}</h2><a class="btn btn-o btn-sm" href="pronosticos">{{ c.home.fc.btn }} →</a></div>
     <p class="lead" style="margin-top:-14px">{{ c.home.fc.p }}</p>
     <div class="grid3 fc-items">
       {% for t, d in c.home.fc["items"] %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}
@@ -49,10 +58,4 @@
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:clamp(22px,3vw,36px)">
-    <div><h2 style="font-size:clamp(24px,3vw,34px)">{{ c.home.demo_h }}</h2><p class="lead" style="margin-top:8px">{{ c.home.demo_p }}</p></div>
-    <a class="btn btn-p" href="demo">{{ c.home.demo_btn }} →</a>
-  </div>
-</section>
 {% endblock %}

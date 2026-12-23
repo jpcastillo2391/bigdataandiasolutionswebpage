@@ -1,0 +1,82 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% set R = c.arch %}{% set TR = R.tour %}{% set DA = c.services|selectattr('icon', 'equalto', 'arch')|first %}
+{% block main %}
+<section class="band">
+  <div class="wrap">
+    <h1 class="page-h">{{ R.h1 }}</h1>
+    <p class="lead">{{ R.lead }}</p>
+    <div class="actions">
+      <a class="btn btn-p" href="#recorrido">{{ R.cta }}</a>
+      <a class="btn btn-o" href="contacto?servicio={{ DA.t|urlencode }}">{{ c.cta_quote }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recorrido">
+  <div class="wrap card">
+    <div class="dash-top"><h2>{{ TR.h }} <span class="pill">{{ TR.note }}</span></h2></div>
+    <p class="note lab-p">{{ TR.p }}</p>
+    <div class="lab-ctl"><div><span class="ctl-l" id="arq-cloud-l">{{ TR.cloud_lbl }}</span><div class="seg" id="arq-cloud" role="group" aria-labelledby="arq-cloud-l"></div></div></div>
+    <div class="stages" id="arq-stages" role="group" aria-label="{{ TR.stage_lbl }}">
+      {%- for s in TR.stages %}
+      <button type="button" data-i="{{ loop.index0 }}" aria-pressed="false"><i>{{ loop.index }}</i><b>{{ s.t }}</b><span>{{ s.s }}</span></button>
+      {%- endfor %}
+    </div>
+    <div class="panel stage" id="arq-stage" aria-live="polite">
+      <div>
+        <h3 id="arq-t"></h3>
+        <p id="arq-d"></p>
+        <span class="ctl-l">{{ TR.tools_lbl }}</span>
+        <div class="tags ai-chips" id="arq-tools"></div>
+      </div>
+      <div>
+        <span class="ctl-l" id="arq-data-l">{{ TR.data_lbl }}</span>
+        <div class="tbl tbl-wrap" tabindex="0" role="region" aria-labelledby="arq-data-l"><table id="arq-table"></table></div>
+      </div>
+    </div>
+    <div class="actions stage-nav">
+      <button class="btn btn-o" type="button" id="arq-prev">← {{ TR.prev }}</button>
+      <button class="btn btn-p" type="button" id="arq-next">{{ TR.next }} →</button>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ R.do_h }}</h2><p>{{ R.do_p }}</p></div>
+    <div class="grid3">{% for t, d in R.do %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band" id="nubes">
+  <div class="wrap">
+    <div class="head"><h2>{{ R.cloud_h }}</h2><p>{{ R.cloud_p }}</p></div>
+    <div class="grid3 svc">
+      {% for k in R.clouds %}
+      <article class="card fam" style="--c:{{ k.c }}">
+        <h3 class="cloud-t">{{ k.t }}</h3>
+        <p>{{ k.p }}</p>
+        <ul>{% for x in k.l %}<li>{{ x }}</li>{% endfor %}</ul>
+        <p class="ideal">{{ k.ideal }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.ai.faq_h }}</h2></div>
+    {{ m.faq(R.faq) }}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap card cta-card">
+    <div><h2>{{ R.cta_h }}</h2><p class="lead">{{ R.cta_p }}</p></div>
+    <a class="btn btn-p" href="contacto?servicio={{ DA.t|urlencode }}">{{ c.cta_quote }} →</a>
+  </div>
+</section>
+<script type="application/json" id="i18n-arq">{{ TR|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}arquitectura.js?v={{ v["arquitectura.js"] }}"></script>{% endblock %}

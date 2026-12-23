@@ -102,7 +102,7 @@ if (Visit.enabled) {
   window.track = (name, params = {}) => {
     analytics(name, params);
     if (name === 'whatsapp_click') count('whatsapp');
-    else if (name.startsWith('ia_lab_')) count('laboratorio');
+    else if (/^(ia_lab|arq)_/.test(name)) count('laboratorio');
     else if (name.startsWith('demo_')) count('demo');
     else if (name === 'generate_lead') {
       if (params.method === 'form' || params.method === 'whatsapp') sent();

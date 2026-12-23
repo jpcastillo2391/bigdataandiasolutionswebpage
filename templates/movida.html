@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ c.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ c.moved }} · {{ c.brand }}</title>
+<link rel="canonical" href="{{ to }}">
+<script>
+const anchors = {{ anchors|tojson }}, to = {{ to|tojson }};
+location.replace(anchors[location.hash] || to + location.search + location.hash);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url={{ to }}"></noscript>
+</head>
+<body><p>{{ c.moved }}: <a href="{{ to }}">{{ c.titles[to] }}</a></p></body>
+</html>

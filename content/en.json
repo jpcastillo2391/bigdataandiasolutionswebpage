@@ -6,9 +6,9 @@
  "nav": {
   "index": "Home",
   "servicios": "Services",
-  "ia": "AI & forecasting",
-  "casos": "Case studies",
-  "demo": "Live demo",
+  "pronosticos": "Forecasting",
+  "ia-generativa": "Generative AI",
+  "arquitectura": "Data architecture",
   "proyectos": "Projects",
   "nosotros": "About us",
   "contacto": "Contact"
@@ -20,12 +20,13 @@
  "titles": {
   "index": "Data and AI for your business",
   "servicios": "Services",
-  "ia": "Artificial intelligence and predictive models",
-  "casos": "Case studies",
-  "demo": "Live demo",
+  "pronosticos": "Sales forecasting and predictive models",
+  "ia-generativa": "Generative AI for your company",
+  "arquitectura": "Data architecture",
   "proyectos": "Our projects",
   "nosotros": "About us",
-  "contacto": "Contact and quote"
+  "contacto": "Contact and quote",
+  "casos": "Case studies"
  },
  "desc": "SKU-level sales forecasting with SARIMA, stochastic models and machine learning, generative AI and data platforms on Databricks, AWS and Azure for companies in Central America and worldwide.",
  "home": {
@@ -68,9 +69,7 @@
   "more": "See all services",
   "cases_h": "Results from our team",
   "cases_more": "See case studies",
-  "demo_h": "Try it before you hire us",
-  "demo_p": "Explore a sample executive dashboard and chat with a demo AI assistant.",
-  "demo_btn": "Open live demo",
+  "demo_btn": "Try a forecast",
   "fc": {
    "h": "Know how much of each SKU you will sell",
    "p": "We forecast demand for every product, store and channel with statistical, stochastic and machine learning models, and tell you how confident we are in every number.",
@@ -89,6 +88,30 @@
     ]
    ],
    "btn": "See the forecasting lab"
+  },
+  "try": {
+   "h": "Try it before you hire us",
+   "p": "Three areas, each with something you can use right now.",
+   "items": [
+    [
+     "pronosticos#lab",
+     "Forecasting",
+     "Pick a country and a product and see how much will sell, with its safety range.",
+     "Try a forecast"
+    ],
+    [
+     "ia-generativa#asistente",
+     "Generative AI",
+     "Ask questions to an assistant that answers from our documents.",
+     "Chat with the assistant"
+    ],
+    [
+     "arquitectura#recorrido",
+     "Data architecture",
+     "Follow a sale from your systems to the dashboard and see it get corrected along the way.",
+     "Walk through the architecture"
+    ]
+   ]
   }
  },
  "services_h": "What we do",
@@ -234,12 +257,12 @@
  "cases": [
   {
    "sector": "Multilateral development bank",
-   "t": "Portfolio dashboard for the Board of Directors",
-   "m": "1 view",
-   "ml": "certified portfolio view",
+   "t": "Corporate dashboard for banking project execution",
+   "m": "12+",
+   "ml": "views in a single corporate dashboard",
    "p": "The Board needed to track open programs, approved amounts, expected disbursements and progress by country, and reporting was manual.",
-   "s": "Star-schema data mart with KPIs agreed with the business, and executive dashboards in Power BI.",
-   "r": "Directors now use a single certified view of the portfolio instead of manual reports.",
+   "s": "Star-schema data mart with KPIs agreed with the business, and one corporate Power BI dashboard with at least 12 views.",
+   "r": "The Board tracks project execution in a single dashboard, with a view for each question, instead of manual reports.",
    "tags": [
     "Power BI",
     "Star schema",
@@ -317,52 +340,6 @@
    ]
   }
  ],
- "demo_h": "Live demo",
- "demo_p": "Two realistic examples of what we build: an executive dashboard with a forecast and an AI assistant.",
- "dash": {
-  "h": "Executive sales dashboard",
-  "note": "Realistic example",
-  "region": "Region",
-  "all": "All",
-  "regions": [
-   "Guatemala",
-   "El Salvador",
-   "Honduras",
-   "Costa Rica"
-  ],
-  "k": [
-   "Year-to-date sales",
-   "Growth",
-   "Margin",
-   "Next-quarter forecast"
-  ],
-  "trend": "Monthly sales and forecast",
-  "actual": "Actual",
-  "forecast": "Forecast",
-  "by": "Sales by category",
-  "cats": [
-   "Beverages",
-   "Snacks",
-   "Dairy",
-   "Cleaning",
-   "Personal care"
-  ],
-  "months": [
-   "Jan",
-   "Feb",
-   "Mar",
-   "Apr",
-   "May",
-   "Jun",
-   "Jul",
-   "Aug",
-   "Sep",
-   "Oct",
-   "Nov",
-   "Dec"
-  ],
-  "unit": "USD thousands"
- },
  "bot": {
   "h": "AI assistant",
   "note": "Demo with predefined answers. In a real project we connect it to an LLM with your company's documents.",
@@ -401,7 +378,7 @@
      "stochastic",
      "monte carlo"
     ],
-    "Yes. We forecast sales for every SKU with SARIMA, Holt-Winters, Prophet, stochastic models (Monte Carlo, Markov) and machine learning (XGBoost, LightGBM, LSTM). We pick the best model per SKU and deliver confidence intervals. See the AI & forecasting tab."
+    "Yes. We forecast sales for every SKU with SARIMA, Holt-Winters, Prophet, stochastic models (Monte Carlo, Markov) and machine learning (XGBoost, LightGBM, LSTM). We pick the best model per SKU and deliver confidence intervals. You can try it on the Forecasting tab."
    ],
    [
     [
@@ -773,31 +750,24 @@
    "Chronos / TimesFM",
    "Hierarchical reconciliation"
   ],
-  "btn": "Explore AI and forecasting"
- },
- "demo_fc": {
-  "h": "Want to see SKU-level forecasting in detail?",
-  "p": "Compare SARIMA, Holt-Winters, machine learning and an ensemble, with confidence bands computed by Monte Carlo simulation.",
-  "btn": "Open the forecasting lab"
+  "btn": "Explore forecasting"
  },
  "ai": {
-  "h1": "Artificial intelligence and predictive models",
-  "lead": "We anticipate how your sales, inventory and customers will behave. We combine classical statistics, stochastic models, machine learning and generative AI, and run it on the cloud you already have: Databricks, AWS or Azure.",
+  "h1": "Know how much you will sell, product by product",
+  "lead": "We anticipate how your sales, inventory and customers will behave, and tell you how certain each number is. Try it right here: pick a country and a product.",
   "chips": [
    "SKU-level forecasting",
    "SARIMA and time series",
    "Stochastic models",
    "Machine learning",
    "Deep learning",
-   "Generative AI and agents",
-   "MLOps",
-   "Databricks · AWS · Azure"
+   "MLOps"
   ],
-  "cta_lab": "Try the lab",
+  "cta_lab": "Try a forecast",
   "lab": {
-   "h": "SKU forecasting lab",
+   "h": "Sales and forecast dashboard",
    "note": "Realistic example",
-   "p": "Pick a product and a model. Each model is trained right here in your browser on 36 months of sales, tested on the last 6 months it never saw, and projects 12 months with 500 Monte Carlo simulations.",
+   "p": "Pick a country, a product and a model; the whole dashboard updates. Each model is trained right here in your browser on 36 months of sales, tested on the last 6 months it never saw, and projects 12 months with 500 Monte Carlo simulations.",
    "sku_lbl": "Product",
    "skus": [
     "Soft drink 600 ml",
@@ -813,6 +783,8 @@
     "Ensemble"
    ],
    "k": [
+    "Sold in the last 12 months",
+    "Growth vs. previous year",
     "Next 3 months sales (P50)",
     "Safety stock (95% service)",
     "Test error (MAPE)",
@@ -854,7 +826,17 @@
    "promo_effect": "Estimated effect of each promotion: {p} on sales",
    "ens_info": "Average of SARIMA, Holt-Winters and machine learning: usually lowers the error and is more stable",
    "hw_info": "Triple exponential smoothing (level, trend and seasonality)",
-   "prod": "In the browser we use lightweight versions of each model. In a real project we use statsmodels, Prophet, LightGBM, PyTorch and foundation models, with drivers such as price, promotions, holidays, weather, inventory and macroeconomics."
+   "prod": "In the browser we use lightweight versions of each model. In a real project we use statsmodels, Prophet, LightGBM, PyTorch and foundation models, with drivers such as price, promotions, holidays, weather, inventory and macroeconomics.",
+   "region_lbl": "Country",
+   "all": "All",
+   "by_h": "Sales of this product by country",
+   "by_p": "Last 12 months, in units. Tap a country to see its forecast.",
+   "regions": [
+    "Guatemala",
+    "El Salvador",
+    "Honduras",
+    "Costa Rica"
+   ]
   },
   "models_h": "Models we use",
   "models_p": "No single model always wins. We test several families and pick, with data, the one that works best for each product and horizon.",
@@ -954,7 +936,7 @@
    }
   ],
   "uses_h": "What we can predict for your company",
-  "uses_p": "Some of the problems we solve with predictive models and AI.",
+  "uses_p": "Some of the problems we solve with predictive models.",
   "uses": [
    [
     "Sales and demand by SKU",
@@ -993,65 +975,6 @@
     "Data extraction from invoices and contracts, email classification and sentiment analysis."
    ]
   ],
-  "cloud_h": "What we do on Databricks, AWS and Azure",
-  "cloud_p": "We build on the cloud your company already uses. We are accredited Databricks Platform Architects on Azure and AWS.",
-  "clouds": [
-   {
-    "t": "Databricks",
-    "c": "#ff2e4d",
-    "p": "The lakehouse platform where data, forecasts and AI live together, governed.",
-    "l": [
-     "Lakehouse with Delta Lake and Medallion architecture (bronze, silver, gold)",
-     "Governance, lineage and permissions with Unity Catalog",
-     "Training thousands of per-SKU models in parallel with Spark (applyInPandas / pandas UDF)",
-     "Experiment tracking and model registry with MLflow",
-     "Feature Store to reuse features across models",
-     "Forecasting AutoML as a starting point",
-     "Model Serving for real-time or batch predictions",
-     "Mosaic AI: Vector Search, RAG and Agent Bricks for agents on your data",
-     "Lakehouse Monitoring to detect model and data drift",
-     "Jobs and Lakeflow to orchestrate retraining",
-     "AI/BI and Genie: natural language questions over your tables"
-    ],
-    "ideal": "Ideal if you want a single platform for data engineering, data science and AI, on Azure, AWS or GCP."
-   },
-   {
-    "t": "AWS",
-    "c": "#e0338f",
-    "p": "Managed services to train, deploy and scale models and generative AI applications.",
-    "l": [
-     "S3 data lake with AWS Glue, Athena and Lake Formation",
-     "Data warehouse and in-SQL ML with Amazon Redshift",
-     "Amazon SageMaker: notebooks, training, pipelines, registry and endpoints",
-     "SageMaker Unified Studio for data, analytics and AI in one place",
-     "SageMaker Canvas so analysts can build no-code forecasts",
-     "Amazon Bedrock: Claude, Llama and other LLMs with Knowledge Bases (RAG) and Guardrails",
-     "Bedrock Agents and AgentCore for production agents",
-     "Orchestration with Step Functions, Lambda and Amazon MWAA (Airflow)",
-     "Monitoring with SageMaker Model Monitor and CloudWatch",
-     "Textract and Comprehend for documents and text"
-    ],
-    "ideal": "Ideal if your operation already runs on AWS or you need to scale AI endpoints to many users."
-   },
-   {
-    "t": "Azure",
-    "c": "#2f7bff",
-    "p": "The end-to-end Microsoft ecosystem: data, models, generative AI and Power BI.",
-    "l": [
-     "Ingestion with Azure Data Factory and a lakehouse in Microsoft Fabric or ADLS",
-     "Azure Machine Learning: forecasting AutoML, training and pipelines",
-     "Many Models and hierarchical models for thousands of SKUs",
-     "Managed online and batch endpoints",
-     "Microsoft Foundry (formerly Azure AI Foundry): model catalog, agents and evaluation",
-     "Azure OpenAI and Azure AI Search for RAG assistants",
-     "Fabric Data Science and Real-Time Intelligence",
-     "Document Intelligence for invoices and forms",
-     "CI/CD with Azure DevOps or GitHub Actions",
-     "Forecasts published straight to Power BI and Copilot"
-    ],
-    "ideal": "Ideal if your company works with Microsoft 365, Dynamics or Power BI."
-   }
-  ],
   "flow_h": "From data to forecasts in production",
   "flow_p": "This is how we run a SKU forecasting system, on any cloud.",
   "flow": [
@@ -1080,34 +1003,6 @@
     "We compare forecast against actual sales and retrain automatically."
    ]
   ],
-  "genai_h": "Generative AI and agents",
-  "genai_p": "Beyond prediction, we put AI to work with your data and documents, keeping them private.",
-  "genai": [
-   [
-    "Assistants over your documents (RAG)",
-    "They answer from your manuals, policies and contracts, citing the source."
-   ],
-   [
-    "Data agents",
-    "\"How much of SKU 1043 will we sell in March?\": the agent queries the forecast and answers with the number and its range."
-   ],
-   [
-    "Natural language questions over your tables",
-    "Text to SQL on your lakehouse, honoring each user's permissions."
-   ],
-   [
-    "Document automation",
-    "Reading invoices, orders and forms, with validation and loading into your ERP."
-   ],
-   [
-    "Automatic summaries and reports",
-    "Plain-language explanations of why sales went up or down and which SKUs need attention."
-   ],
-   [
-    "Security and control",
-    "Models in your cloud or on your servers, guardrails, auditing and answer evaluation."
-   ]
-  ],
   "faq_h": "Frequently asked questions",
   "faq": [
    [
@@ -1127,10 +1022,6 @@
     "Yes. We publish forecasts to your data warehouse, to files, to Power BI or via API for SAP, Dynamics or any other ERP."
    ],
    [
-    "Do I have to switch clouds?",
-    "No. We work on Databricks, AWS, Azure or Fabric, on top of what you already have."
-   ],
-   [
     "Does my data stay private?",
     "Yes. Data and models live in your cloud account; we don't use them to train anything outside your company."
    ]
@@ -1146,25 +1037,41 @@
  "nav_sub": {
   "servicios": [
    [
-    "proceso",
+    "servicios#proceso",
     "How we work"
    ]
   ],
-  "ia": [
+  "pronosticos": [
    [
-    "lab",
-    "Forecasting lab"
+    "pronosticos#lab",
+    "Try a forecast"
    ]
   ],
-  "demo": [
+  "ia-generativa": [
    [
-    "asistente",
-    "AI assistant"
+    "ia-generativa#asistente",
+    "Chat with the assistant"
+   ]
+  ],
+  "arquitectura": [
+   [
+    "arquitectura#recorrido",
+    "Walk through the architecture"
+   ],
+   [
+    "arquitectura#nubes",
+    "Databricks, AWS and Azure"
+   ]
+  ],
+  "proyectos": [
+   [
+    "casos",
+    "Case studies"
    ]
   ],
   "contacto": [
    [
-    "llamada",
+    "contacto#llamada",
     "Book a call"
    ]
   ]
@@ -1245,14 +1152,16 @@
   {
    "s": "Multilateral banking",
    "c": "USA",
-   "t": "Executive dashboards for the board",
+   "t": "Corporate dashboard for project execution",
+   "m": "12+",
+   "ml": "views in a single corporate dashboard",
    "p": "The board tracked the operations portfolio through manual reports, with inconsistent definitions for each indicator.",
    "w": [
     "KPI definitions built from the board's own questions.",
     "Star-schema data mart reconciling portfolio, disbursement and execution data.",
-    "Dashboards for open programs, approved and committed amounts, expected disbursements and progress by country and program."
+    "One dashboard with at least 12 views: open programs, approved and committed amounts, expected disbursements and progress by country and program, among others."
    ],
-   "r": "Directors use a single certified view of portfolio progress instead of manual reports.",
+   "r": "Directors track project execution in a single corporate dashboard instead of manual reports.",
    "tags": [
     "Power BI",
     "Star schema",
@@ -1384,5 +1293,511 @@
   "h": "Careers",
   "p": "Passionate about data and AI? See the opportunities to join our team.",
   "cta": "See jobs on LinkedIn"
+ },
+ "moved": "This page has moved",
+ "work_nav": "Projects and case studies",
+ "genai": {
+  "h1": "Generative AI that works with your company's information",
+  "lead": "Assistants that answer from your documents, agents that query your data and processes that fill themselves in. Try one right here.",
+  "cta": "Chat with the assistant",
+  "how_h": "How an assistant answers",
+  "how_p": "It doesn't answer from memory: it searches your documents first, then writes.",
+  "how": [
+   [
+    "You upload your documents",
+    "Manuals, policies, contracts, catalogs or customer questions."
+   ],
+   [
+    "Someone asks",
+    "A customer, salesperson or manager types in plain language."
+   ],
+   [
+    "It finds what matters",
+    "It locates the paragraphs on that topic, even when the wording differs."
+   ],
+   [
+    "It answers and cites",
+    "It writes the answer and says which document it came from."
+   ]
+  ],
+  "cards_h": "What we can build for you",
+  "cards_p": "Always keeping your information private.",
+  "tools_h": "What we build it with",
+  "tools_p": "On the cloud you already use or on your own servers.",
+  "tools": [
+   "Databricks Mosaic AI",
+   "Agent Bricks",
+   "Amazon Bedrock",
+   "Azure OpenAI",
+   "Microsoft Foundry",
+   "Azure AI Search",
+   "Open models",
+   "RAG",
+   "Text to SQL"
+  ],
+  "faq": [
+   [
+    "Can the AI make up answers?",
+    "It can be wrong, like any model. That's why we limit it to your documents, ask it to cite its source and evaluate its answers before going live."
+   ],
+   [
+    "Do my documents stay private?",
+    "Yes. Documents and models live in your cloud or on your servers, and we don't use them to train anything outside your company."
+   ],
+   [
+    "Does it connect to my systems?",
+    "Yes. It can query your database, your ERP or your forecasts, honoring each user's permissions."
+   ]
+  ],
+  "cta_h": "Want an assistant built on your documents?",
+  "cta_p": "Tell us which questions you get every day and we'll suggest where to start.",
+  "cards": [
+   [
+    "Assistants over your documents (RAG)",
+    "They answer from your manuals, policies and contracts, citing the source."
+   ],
+   [
+    "Data agents",
+    "\"How much of SKU 1043 will we sell in March?\": the agent queries the forecast and answers with the number and its range."
+   ],
+   [
+    "Natural language questions over your tables",
+    "Text to SQL on your lakehouse, honoring each user's permissions."
+   ],
+   [
+    "Document automation",
+    "Reading invoices, orders and forms, with validation and loading into your ERP."
+   ],
+   [
+    "Automatic summaries and reports",
+    "Plain-language explanations of why sales went up or down and which SKUs need attention."
+   ],
+   [
+    "Security and control",
+    "Models in your cloud or on your servers, guardrails, auditing and answer evaluation."
+   ]
+  ]
+ },
+ "arch": {
+  "h1": "Data architecture: a single version of the truth",
+  "lead": "We connect your systems, fix the data and get it ready for decisions. Follow one sale, step by step, from the register to the dashboard.",
+  "cta": "Walk through the architecture",
+  "tour": {
+   "h": "Walk through the architecture",
+   "note": "Realistic example",
+   "p": "Pick your cloud and tap each step. You'll see what happens to the same data and which tools we use.",
+   "cloud_lbl": "Cloud",
+   "stage_lbl": "Step",
+   "tools_lbl": "Tools",
+   "data_lbl": "What the data looks like at this step",
+   "prev": "Previous",
+   "next": "Next",
+   "clouds": [
+    "Databricks",
+    "AWS",
+    "Azure"
+   ],
+   "stages": [
+    {
+     "t": "Sources",
+     "s": "Your systems",
+     "d": "The same sale lives in several systems, and each one writes it differently: different dates, different names, repeated rows and missing values.",
+     "th": [
+      "Source",
+      "Date",
+      "Product",
+      "Units",
+      "Price"
+     ],
+     "rows": [
+      [
+       "ERP",
+       "2026-03-02",
+       "BEV-600",
+       "120",
+       "$6.50"
+      ],
+      [
+       "Point of sale",
+       "!02/03/26",
+       "!Soft drink 600ml",
+       "80",
+       "!6.5"
+      ],
+      [
+       "Point of sale",
+       "!02/03/26",
+       "!Soft drink 600ml",
+       "!80 (repeated)",
+       "!6.5"
+      ],
+      [
+       "Excel",
+       "!Mar 2",
+       "!drink 600",
+       "!empty",
+       "$6.50"
+      ]
+     ],
+     "tools": [
+      [
+       "ERP / SAP",
+       "Point of sale",
+       "Excel",
+       "APIs"
+      ],
+      [
+       "ERP / SAP",
+       "Point of sale",
+       "Excel",
+       "APIs"
+      ],
+      [
+       "ERP / SAP",
+       "Point of sale",
+       "Excel",
+       "APIs"
+      ]
+     ]
+    },
+    {
+     "t": "Ingestion",
+     "s": "Connected",
+     "d": "We bring the data in automatically, with nobody copying and pasting. Each source arrives as often as the business needs.",
+     "th": [
+      "Source",
+      "How it arrives",
+      "Frequency",
+      "Rows"
+     ],
+     "rows": [
+      [
+       "ERP",
+       "Only what changed",
+       "Hourly",
+       "1"
+      ],
+      [
+       "Point of sale",
+       "API",
+       "Every 15 minutes",
+       "2"
+      ],
+      [
+       "Excel",
+       "File",
+       "Daily",
+       "1"
+      ]
+     ],
+     "tools": [
+      [
+       "Lakeflow Connect",
+       "Auto Loader",
+       "Lakeflow Jobs"
+      ],
+      [
+       "AWS Glue",
+       "AWS DMS",
+       "Amazon Kinesis"
+      ],
+      [
+       "Azure Data Factory",
+       "Event Hubs",
+       "Microsoft Fabric"
+      ]
+     ]
+    },
+    {
+     "t": "Bronze",
+     "s": "Faithful copy",
+     "d": "We store everything exactly as it arrived, with date and time. If a question comes up tomorrow, you can always go back to the original.",
+     "th": [
+      "Source",
+      "Date",
+      "Product",
+      "Units",
+      "Loaded"
+     ],
+     "rows": [
+      [
+       "ERP",
+       "2026-03-02",
+       "BEV-600",
+       "120",
+       "08:00"
+      ],
+      [
+       "Point of sale",
+       "!02/03/26",
+       "!Soft drink 600ml",
+       "80",
+       "08:15"
+      ],
+      [
+       "Point of sale",
+       "!02/03/26",
+       "!Soft drink 600ml",
+       "!80",
+       "08:15"
+      ],
+      [
+       "Excel",
+       "!Mar 2",
+       "!drink 600",
+       "!empty",
+       "09:00"
+      ]
+     ],
+     "tools": [
+      [
+       "Delta Lake",
+       "Unity Catalog"
+      ],
+      [
+       "Amazon S3",
+       "Lake Formation"
+      ],
+      [
+       "ADLS Gen2",
+       "OneLake"
+      ]
+     ]
+    },
+    {
+     "t": "Silver",
+     "s": "Clean data",
+     "d": "We unify dates, names and prices, remove repeats and set aside whatever doesn't add up so someone can review it.",
+     "th": [
+      "Date",
+      "Product",
+      "Units",
+      "Price",
+      "Review"
+     ],
+     "rows": [
+      [
+       "+2026-03-02",
+       "+BEV-600",
+       "120",
+       "$6.50",
+       "+Correct"
+      ],
+      [
+       "+2026-03-02",
+       "+BEV-600",
+       "80",
+       "+$6.50",
+       "+Unified, no repeats"
+      ],
+      [
+       "+2026-03-02",
+       "+BEV-600",
+       "!empty",
+       "$6.50",
+       "!Set aside: units missing"
+      ]
+     ],
+     "tools": [
+      [
+       "Apache Spark",
+       "Lakeflow Pipelines",
+       "Unity Catalog"
+      ],
+      [
+       "AWS Glue",
+       "PySpark",
+       "Glue Data Quality"
+      ],
+      [
+       "Azure Databricks",
+       "Fabric Spark",
+       "Microsoft Purview"
+      ]
+     ]
+    },
+    {
+     "t": "Gold",
+     "s": "Ready to decide",
+     "d": "We summarize with your business rules. Sales, finance and operations see the same number.",
+     "th": [
+      "Date",
+      "Product",
+      "Units",
+      "Sales"
+     ],
+     "rows": [
+      [
+       "2026-03-02",
+       "Soft drink 600 ml",
+       "+200",
+       "+$1,300.00"
+      ]
+     ],
+     "tools": [
+      [
+       "Databricks SQL",
+       "Delta Lake"
+      ],
+      [
+       "Amazon Redshift",
+       "Athena"
+      ],
+      [
+       "Fabric Warehouse",
+       "Semantic models"
+      ]
+     ]
+    },
+    {
+     "t": "Consumption",
+     "s": "Your team decides",
+     "d": "Everyone gets the information where they already work, with their own permissions.",
+     "th": [
+      "Who",
+      "What they get"
+     ],
+     "rows": [
+      [
+       "Management",
+       "Dashboard: $1,300.00 sold that day"
+      ],
+      [
+       "Sales",
+       "Next month's forecast for Soft drink 600 ml"
+      ],
+      [
+       "Purchasing",
+       "Suggested replenishment in the ERP"
+      ],
+      [
+       "Everyone",
+       "An assistant that answers questions about sales"
+      ]
+     ],
+     "tools": [
+      [
+       "AI/BI and Genie",
+       "Power BI",
+       "Model Serving"
+      ],
+      [
+       "Power BI",
+       "Tableau",
+       "Amazon SageMaker",
+       "Amazon Bedrock"
+      ],
+      [
+       "Power BI",
+       "Azure Machine Learning",
+       "Azure OpenAI"
+      ]
+     ]
+    }
+   ]
+  },
+  "do_h": "What we do for your data",
+  "do_p": "From the assessment to day-to-day operation.",
+  "do": [
+   [
+    "Assessment and roadmap",
+    "We review what you have and tell you what to modernize first."
+   ],
+   [
+    "Integrations and ETL",
+    "We connect ERP, SAP, APIs, files and databases in one automated flow."
+   ],
+   [
+    "Lakehouse and Data Warehouse",
+    "We design the platform where your data lives, organized in layers."
+   ],
+   [
+    "Migrations",
+    "We move your databases and legacy processes (SSIS, Informatica) to the cloud, in phases."
+   ],
+   [
+    "Governance, quality and security",
+    "Who sees what, where each figure came from and alerts when something is off."
+   ],
+   [
+    "Models for dashboards",
+    "Data marts and KPIs with a single definition across the company."
+   ]
+  ],
+  "faq": [
+   [
+    "Do I have to switch clouds?",
+    "No. We work on Databricks, AWS, Azure or Fabric, on top of what you already have."
+   ],
+   [
+    "Do operations have to stop for a migration?",
+    "We migrate in phases, validating before each cutover, so interruption is minimal."
+   ],
+   [
+    "Why bronze, silver and gold?",
+    "They are three quality levels: the original copy, the corrected data and the data ready for decisions. That way every number can be traced back to its source."
+   ]
+  ],
+  "cta_h": "Do your reports disagree with each other?",
+  "cta_p": "Tell us which systems you use and we'll suggest how to bring them together.",
+  "cloud_h": "What we do on Databricks, AWS and Azure",
+  "cloud_p": "We build on the cloud your company already uses. We are accredited Databricks Platform Architects on Azure and AWS.",
+  "clouds": [
+   {
+    "t": "Databricks",
+    "c": "#ff2e4d",
+    "p": "The lakehouse platform where data, forecasts and AI live together, governed.",
+    "l": [
+     "Lakehouse with Delta Lake and Medallion architecture (bronze, silver, gold)",
+     "Governance, lineage and permissions with Unity Catalog",
+     "Training thousands of per-SKU models in parallel with Spark (applyInPandas / pandas UDF)",
+     "Experiment tracking and model registry with MLflow",
+     "Feature Store to reuse features across models",
+     "Forecasting AutoML as a starting point",
+     "Model Serving for real-time or batch predictions",
+     "Mosaic AI: Vector Search, RAG and Agent Bricks for agents on your data",
+     "Lakehouse Monitoring to detect model and data drift",
+     "Jobs and Lakeflow to orchestrate retraining",
+     "AI/BI and Genie: natural language questions over your tables"
+    ],
+    "ideal": "Ideal if you want a single platform for data engineering, data science and AI, on Azure, AWS or GCP."
+   },
+   {
+    "t": "AWS",
+    "c": "#e0338f",
+    "p": "Managed services to train, deploy and scale models and generative AI applications.",
+    "l": [
+     "S3 data lake with AWS Glue, Athena and Lake Formation",
+     "Data warehouse and in-SQL ML with Amazon Redshift",
+     "Amazon SageMaker: notebooks, training, pipelines, registry and endpoints",
+     "SageMaker Unified Studio for data, analytics and AI in one place",
+     "SageMaker Canvas so analysts can build no-code forecasts",
+     "Amazon Bedrock: Claude, Llama and other LLMs with Knowledge Bases (RAG) and Guardrails",
+     "Bedrock Agents and AgentCore for production agents",
+     "Orchestration with Step Functions, Lambda and Amazon MWAA (Airflow)",
+     "Monitoring with SageMaker Model Monitor and CloudWatch",
+     "Textract and Comprehend for documents and text"
+    ],
+    "ideal": "Ideal if your operation already runs on AWS or you need to scale AI endpoints to many users."
+   },
+   {
+    "t": "Azure",
+    "c": "#2f7bff",
+    "p": "The end-to-end Microsoft ecosystem: data, models, generative AI and Power BI.",
+    "l": [
+     "Ingestion with Azure Data Factory and a lakehouse in Microsoft Fabric or ADLS",
+     "Azure Machine Learning: forecasting AutoML, training and pipelines",
+     "Many Models and hierarchical models for thousands of SKUs",
+     "Managed online and batch endpoints",
+     "Microsoft Foundry (formerly Azure AI Foundry): model catalog, agents and evaluation",
+     "Azure OpenAI and Azure AI Search for RAG assistants",
+     "Fabric Data Science and Real-Time Intelligence",
+     "Document Intelligence for invoices and forms",
+     "CI/CD with Azure DevOps or GitHub Actions",
+     "Forecasts published straight to Power BI and Copilot"
+    ],
+    "ideal": "Ideal if your company works with Microsoft 365, Dynamics or Power BI."
+   }
+  ]
  }
 }

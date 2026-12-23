@@ -2,6 +2,7 @@
 {% block main %}
 <section class="band">
   <div class="wrap">
+    {{ m.work_nav(c, page) }}
     <h1 class="page-h">{{ c.cases_h }}</h1>
     <p class="lead">{{ c.cases_p }}</p>
     <div class="grid2" style="margin-top:32px">{% for k in c.cases %}{{ m.case(k, c) }}{% endfor %}</div>

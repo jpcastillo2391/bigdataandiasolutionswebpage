@@ -46,9 +46,20 @@
 </article>
 {%- endmacro %}
 
-{# Chat del asistente (asistente.js). Con live_only solo aparece si hay una IA conectada en config.js. #}
-{% macro chat(c, style="", live_only=false) -%}
-<div class="card chat" id="asistente" style="{{ style }}"{% if live_only %} data-live-only hidden{% endif %}>
+{# Proyectos y Casos de éxito comparten pestaña: este par de botones lleva de una a la otra. #}
+{% macro work_nav(c, page) -%}
+<nav class="seg work-nav" aria-label="{{ c.work_nav }}">
+  {%- for k, t in [('proyectos', c.nav.proyectos), ('casos', c.titles.casos)] %}<a href="{{ k|url }}"{% if k == page %} aria-current="page"{% endif %}>{{ t }}</a>{% endfor -%}
+</nav>
+{%- endmacro %}
+
+{% macro faq(items) -%}
+<div class="faq">{% for q, a in items %}<details class="card"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+{%- endmacro %}
+
+{# Chat del asistente (asistente.js): IA real si hay una conectada en config.js; si no, respuestas predefinidas. #}
+{% macro chat(c) -%}
+<div class="card chat" id="asistente">
   <div><h2>{{ c.bot.h }}</h2><p class="note" id="bot-note">{{ c.bot.note }}</p></div>
   <div class="log" id="log" aria-live="polite"></div>
   <div class="qchips" id="chips" role="group" aria-label="{{ c.bot.h }}"></div>

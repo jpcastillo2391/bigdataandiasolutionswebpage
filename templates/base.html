@@ -31,11 +31,12 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ c.menu.open }}" data-open="{{ c.menu.open }}" data-close="{{ c.menu.close }}"><span></span><span></span><span></span></button>
     <a class="tabs-brand" href="./"><span>BIG DATA &amp; IA</span></a>
     <nav class="list" id="menu" aria-label="{{ c.menu.label }}">
+      {%- set section = 'proyectos' if page == 'casos' else page %}
       {%- for k, v in c.nav.items() %}
       <div class="item"{% if k == 'contacto' %} data-first{% endif %}>
-        <a href="{{ k|url }}"{% if k == page %} aria-current="page"{% endif %}>{{ v }}</a>
+        <a href="{{ k|url }}"{% if k == section %} aria-current="{{ 'page' if k == page else 'true' }}"{% endif %}>{{ v }}</a>
         {%- if k in c.nav_sub %}
-        <div class="sub">{% for id, t in c.nav_sub[k] %}<a href="{{ k|url }}#{{ id }}">{{ t }}</a>{% endfor %}</div>
+        <div class="sub">{% for href, t in c.nav_sub[k] %}<a href="{{ href }}">{{ t }}</a>{% endfor %}</div>
         {%- endif %}
       </div>
       {%- endfor %}
