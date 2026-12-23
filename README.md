@@ -34,6 +34,7 @@ Es un sitio **estático**: HTML, CSS y JavaScript sin servidor propio. Los mensa
 | Pronósticos | `pronosticos.html` | Tablero interactivo de ventas y pronóstico por país y producto (SARIMA, Holt-Winters, ML y ensamble con Monte Carlo), casos de uso, familias de modelos y preguntas frecuentes |
 | IA generativa | `ia-generativa.html` | Asistente de IA para conversar, cómo responde, qué construimos y preguntas frecuentes |
 | Arquitectura y datos | `arquitectura.html` | Recorrido interactivo de los datos (fuentes, ingesta, bronce, plata, oro, consumo) por nube, metodologías con ejemplos (Kimball, Data Vault 2.0, Inmon, SCD, CDC, DAMA), buenas prácticas y Databricks/AWS/Azure |
+| Demo en vivo | `demo.html` | Tablero directivo de ventas por país, categoría y producto: ventas, crecimiento y margen, con los mismos modelos, rangos y simulaciones que Pronósticos |
 | Proyectos | `proyectos.html` y `casos.html` | Proyectos realizados y casos de éxito, anónimos por industria; dos botones llevan de una página a la otra |
 | Nosotros | `nosotros.html` | Equipo fundador, forma de trabajo y sectores |
 | Contacto | `contacto.html` | Cotización (con Google Sign-In opcional), agenda con Calendly y WhatsApp |
@@ -46,9 +47,9 @@ En todas las páginas:
 - **Botón flotante de WhatsApp.** En móvil lo reemplaza una barra fija con *Solicitar cotización* y WhatsApp (excepto en Contacto).
 - **Selector de idioma** español / inglés.
 
-> El tablero de pronóstico (`pronosticos.js`) entrena de verdad SARIMA(0,1,1)(0,1,1)₁₂, Holt-Winters y una regresión Ridge en el navegador sobre datos ficticios y deterministas, y calcula los rangos con 500 simulaciones Monte Carlo.
+> El tablero de Pronósticos y de la Demo (`tablero.js`) entrena de verdad SARIMA(0,1,1)(0,1,1)₁₂, Holt-Winters y una regresión Ridge en el navegador sobre datos ficticios y deterministas, y calcula los rangos con 500 simulaciones Monte Carlo.
 
-> `ia.html` y `demo.html` ya no existen como páginas: `MOVED`, en `build.py`, genera redirecciones para no romper enlaces compartidos.
+> `ia.html` ya no existe como página: `MOVED`, en `build.py`, genera una redirección para no romper enlaces compartidos.
 
 > El asistente usa un modelo abierto real cuando `asistenteUrl` está configurado (ver [`asistente/`](asistente/README.md)). Mientras esté vacío, el chat responde con los textos fijos de `bot.kb`.
 
@@ -97,7 +98,7 @@ sequenceDiagram
 │   ├── base.html                 # Estructura común: banner, pestañas, cierre, pie
 │   ├── macros.html               # Tarjeta de servicio, tarjeta de caso e íconos
 │   ├── index.html  servicios.html  casos.html
-│   ├── pronosticos.html  ia-generativa.html  arquitectura.html
+│   ├── pronosticos.html  ia-generativa.html  arquitectura.html  demo.html
 │   ├── proyectos.html  nosotros.html  contacto.html
 │   └── movida.html               # Redirección de páginas que cambiaron de nombre
 └── static/                       # Se copia tal cual a dist/
@@ -108,9 +109,11 @@ sequenceDiagram
     ├── db.js                     # Base de datos, sesión de Firebase y newsletter
     ├── visitas.js               # Registro de visitas y su vínculo con las cotizaciones
     ├── actividad.js             # Páginas, servicios, clics, cotización sin terminar y puntaje
+    ├── tablero.js                # Motor compartido: modelos, gráfica y controles (Pronósticos y Demo)
+    ├── demo.js                   # Datos y filtros de la Demo en vivo
     ├── arquitectura.js          # Recorrido interactivo de la arquitectura
     ├── asistente.js              # Chat del asistente (IA generativa)
-    ├── pronosticos.js           # Tablero de pronóstico por país y SKU (modelos en el navegador)
+    ├── pronosticos.js           # Datos y filtros de Pronósticos
     └── hero.jpg                  # Imagen de marca
 ```
 
@@ -243,7 +246,7 @@ Eventos que envía el sitio:
 | `whatsapp_click` | Clic en cualquier botón de WhatsApp |
 | `login` | Inicio de sesión con Google |
 | `newsletter_signup` | Suscripción al newsletter |
-| `ia_lab_*` / `arq_*` / `demo_bot_question` | Uso del tablero de pronóstico, del recorrido de arquitectura y del chat |
+| `demo_filter` / `ia_lab_*` / `arq_*` / `demo_bot_question` | Uso del tablero de pronóstico, del recorrido de arquitectura y del chat |
 
 En GA4 marque `generate_lead` como **evento clave** para medir conversiones.
 

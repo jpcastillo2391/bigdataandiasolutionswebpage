@@ -33,7 +33,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .tabs .right{display:flex;gap:8px;align-items:center;flex:none}
 .tabs .list .item{display:contents}
 .burger,.tabs-brand,.tabs .list .sub,.tabs .list .menu-cta,.scrim{display:none}
-@media(min-width:961px) and (max-width:1240px){.tabs{padding:0 16px}.tabs .list{gap:0}.tabs .list a{font-size:14px;padding:8px 7px}}
+/* Con nueve pestañas, el botón de cotizar cede su lugar en pantallas medianas: Contacto sigue en el menú */
+@media(min-width:961px) and (max-width:1180px){.tabs .right>.btn{display:none}}
+@media(min-width:961px) and (max-width:1500px){.tabs{padding:0 14px}.tabs .list{gap:0}.tabs .list a{font-size:14px;padding:8px 7px}}
 
 /* Menú móvil: hamburguesa + panel desplegable con submenús */
 @media(max-width:960px){
@@ -327,6 +329,9 @@ button.bar[aria-pressed=true]{border-color:var(--vio);background:rgba(177,59,255
 .try .btn{margin-top:16px;white-space:normal}
 #lab-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 .lab-next{margin-top:24px}
+.dash{margin-top:32px}
+.pick{min-height:40px;max-width:100%;font:500 15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+#cats-back{margin-top:10px}
 /* La gráfica aprovecha el alto de la columna vecina */
 .lab-chart{display:flex;flex-direction:column}
 .lab-chart .fig-lg{flex:1 0 340px}
@@ -404,6 +409,7 @@ button.bar[aria-pressed=true]{border-color:var(--vio);background:rgba(177,59,255
   .seg button{flex:1 1 auto;padding:8px 10px}
   .lab-ctl{gap:14px}
   .lab-ctl>div{width:100%}
+  .pick{width:100%;font-size:16px;min-height:44px}
   .kpis{gap:8px}
   .kpi{padding:10px 12px}
   .kpi b{font-size:19px;white-space:normal}

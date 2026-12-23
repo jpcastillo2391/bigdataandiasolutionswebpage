@@ -9,6 +9,7 @@
   "pronosticos": "Pronósticos",
   "ia-generativa": "IA generativa",
   "arquitectura": "Arquitectura y datos",
+  "demo": "Demo en vivo",
   "proyectos": "Proyectos",
   "nosotros": "Nosotros",
   "contacto": "Contacto"
@@ -23,6 +24,7 @@
   "pronosticos": "Pronósticos de ventas y modelos predictivos",
   "ia-generativa": "IA generativa para su empresa",
   "arquitectura": "Arquitectura y datos",
+  "demo": "Demo en vivo",
   "proyectos": "Proyectos realizados",
   "nosotros": "Nosotros",
   "contacto": "Contacto y cotización",
@@ -91,8 +93,14 @@
   },
   "try": {
    "h": "Pruébelo antes de contratar",
-   "p": "Tres áreas, cada una con algo que usted puede usar ahora mismo.",
+   "p": "Cuatro áreas, cada una con algo que usted puede usar ahora mismo.",
    "items": [
+    [
+     "demo",
+     "Tablero directivo",
+     "Vea ventas, margen y crecimiento por país, categoría y producto.",
+     "Abrir la demo en vivo"
+    ],
     [
      "pronosticos#lab",
      "Pronósticos",
@@ -839,7 +847,8 @@
     "El Salvador",
     "Honduras",
     "Costa Rica"
-   ]
+   ],
+   "ml_info": "Regresión con tendencia y estacionalidad"
   },
   "models_h": "Modelos que usamos",
   "models_p": "No hay un modelo único que gane siempre. Probamos varias familias y elegimos, con datos, la que mejor funciona para cada producto y horizonte.",
@@ -1072,6 +1081,12 @@
    [
     "arquitectura#nubes",
     "Databricks, AWS y Azure"
+   ]
+  ],
+  "demo": [
+   [
+    "demo#tablero",
+    "Tablero directivo de ventas"
    ]
   ],
   "proyectos": [
@@ -2392,5 +2407,72 @@
     "Diccionario, diagramas y manual de operación, entregados a su equipo."
    ]
   ]
+ },
+ "demo_h": "Demo en vivo",
+ "demo_p": "Así se ve un tablero directivo terminado. Elija un país y un producto: ventas, crecimiento, margen y pronóstico se actualizan al instante.",
+ "demo_more": "Pruebe también",
+ "dash": {
+  "h": "Tablero directivo de ventas",
+  "note": "Ejemplo realista",
+  "region": "País",
+  "all": "Todos",
+  "regions": [
+   "Guatemala",
+   "El Salvador",
+   "Honduras",
+   "Costa Rica"
+  ],
+  "k": [
+   "Ventas de los últimos 12 meses",
+   "Crecimiento contra el año anterior",
+   "Margen",
+   "Venta próximos 3 meses (P50)",
+   "Error en prueba (MAPE)",
+   "Modelo campeón"
+  ],
+  "by": "Ventas por categoría",
+  "cats": [
+   "Bebidas",
+   "Snacks",
+   "Lácteos",
+   "Limpieza",
+   "Cuidado personal"
+  ],
+  "unit": "USD",
+  "product": "Producto",
+  "all_p": "Todos los productos",
+  "all_c": "Toda la categoría: {c}",
+  "by_prod": "Ventas por producto: {c}",
+  "by_note": "Últimos 12 meses. Toque una barra para entrar al detalle.",
+  "by_reg": "Ventas por país",
+  "back": "Ver todas las categorías",
+  "products": [
+   [
+    "Bebida 600 ml",
+    "Agua 1 L",
+    "Jugo familiar"
+   ],
+   [
+    "Snack familiar",
+    "Galletas",
+    "Nueces y semillas"
+   ],
+   [
+    "Leche 1 L",
+    "Yogur",
+    "Queso fresco"
+   ],
+   [
+    "Detergente 1 kg",
+    "Cloro 1 L",
+    "Jabón de platos"
+   ],
+   [
+    "Protector solar",
+    "Champú",
+    "Crema corporal"
+   ]
+  ],
+  "p": "Elija país, producto y modelo, o toque cualquier barra. Pase el cursor o el dedo por la gráfica para ver cada mes."
  }
 }

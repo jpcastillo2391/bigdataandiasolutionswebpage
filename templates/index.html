@@ -19,9 +19,7 @@
 <section class="band">
   <div class="wrap">
     <div class="head"><h2>{{ c.home.try.h }}</h2><p>{{ c.home.try.p }}</p></div>
-    <div class="grid3">
-      {% for href, t, d, btn in c.home.try["items"] %}<div class="card value try"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p><a class="btn btn-o" href="{{ href }}">{{ btn }} →</a></div>{% endfor %}
-    </div>
+    {{ m.tries(c.home.try["items"], "grid4") }}
   </div>
 </section>
 

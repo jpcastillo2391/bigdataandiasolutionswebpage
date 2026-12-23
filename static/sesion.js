@@ -58,7 +58,7 @@ async function signedIn({credential}) {
 }
 
 // ---------- Encabezado ----------
-const compact = matchMedia('(max-width: 1240px)'); // sin espacio para el texto: solo la "G"
+const compact = matchMedia('(max-width: 1500px)'); // sin espacio para el texto: solo la "G"
 async function drawButton() {
   if (user) return;
   slot.replaceChildren();

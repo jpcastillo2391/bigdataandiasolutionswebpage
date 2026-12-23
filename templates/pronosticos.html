@@ -22,37 +22,13 @@
     <div class="lab-ctl">
       <div><span class="ctl-l" id="lab-region-l">{{ LB.region_lbl }}</span><div class="seg" id="lab-region" role="group" aria-labelledby="lab-region-l"></div></div>
       <div><span class="ctl-l" id="lab-sku-l">{{ LB.sku_lbl }}</span><div class="seg" id="lab-sku" role="group" aria-labelledby="lab-sku-l"></div></div>
-      <div><span class="ctl-l" id="lab-model-l">{{ LB.model_lbl }}</span><div class="seg" id="lab-model" role="group" aria-labelledby="lab-model-l"></div></div>
+      {{ m.model_ctl(LB) }}
     </div>
-    <div class="kpis" id="lab-kpis"></div>
-    <div class="dgrid">
-      <div class="panel lab-chart">
-        <h3>{{ LB.chart }} ({{ LB.unit }})</h3>
-        <div class="fig fig-lg" id="lab-fig"><div class="tip" id="lab-tip" hidden></div></div>
-        <div class="legend">
-          <span><i></i>{{ LB.actual }}</span><span><i class="f"></i>{{ LB.forecast }}</span>
-          <span><i class="b80"></i>{{ LB.band80 }}</span><span><i class="b95"></i>{{ LB.band95 }}</span>
-          <span><i class="pr"></i>{{ LB.promo }}</span>
-        </div>
-        <label class="check"><input type="checkbox" id="lab-paths"> {{ LB.paths }}</label>
-        <p class="note" id="lab-info"></p>
-      </div>
-      <div class="panel">
+    {% call m.board(LB, LB.unit, promo=true) %}
         <h3>{{ LB.by_h }}</h3>
         <p class="note">{{ LB.by_p }}</p>
         <div class="bars" id="lab-by"></div>
-        <h3 class="lab-next">{{ LB.mape_h }}</h3>
-        <p class="note">{{ LB.mape_p }}</p>
-        <div class="bars" id="lab-mape"></div>
-      </div>
-    </div>
-    <details class="tbl">
-      <summary>{{ LB.table }}</summary>
-      <div class="tbl-wrap"><table>
-        <thead><tr>{% for h in LB.th %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
-        <tbody id="lab-table"></tbody>
-      </table></div>
-    </details>
+    {% endcall %}
     <p class="note">{{ LB.prod }}</p>
   </div>
 </section>
@@ -99,6 +75,6 @@
     <a class="btn btn-p" href="contacto?servicio={{ ML.t|urlencode }}">{{ c.cta_quote }} →</a>
   </div>
 </section>
-<script type="application/json" id="i18n-lab">{{ {'lab': LB, 'lang': c.lang}|tojson }}</script>
+{{ m.board_data(c) }}
 {% endblock %}
-{% block scripts %}<script src="{{ root }}pronosticos.js?v={{ v["pronosticos.js"] }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}tablero.js?v={{ v["tablero.js"] }}"></script><script src="{{ root }}pronosticos.js?v={{ v["pronosticos.js"] }}"></script>{% endblock %}

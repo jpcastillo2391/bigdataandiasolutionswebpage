@@ -53,6 +53,50 @@
 </nav>
 {%- endmacro %}
 
+{#- Tablero compartido por Pronósticos y la Demo (tablero.js). El bloque `call` pone los desgloses de cada página. #}
+{% macro board(LB, unit, promo=false) -%}
+    <div class="kpis" id="lab-kpis"></div>
+    <div class="dgrid">
+      <div class="panel lab-chart">
+        <h3>{{ LB.chart }} ({{ unit }})</h3>
+        <div class="fig fig-lg" id="lab-fig"><div class="tip" id="lab-tip" hidden></div></div>
+        <div class="legend">
+          <span><i></i>{{ LB.actual }}</span><span><i class="f"></i>{{ LB.forecast }}</span>
+          <span><i class="b80"></i>{{ LB.band80 }}</span><span><i class="b95"></i>{{ LB.band95 }}</span>
+          {% if promo %}<span><i class="pr"></i>{{ LB.promo }}</span>{% endif %}
+        </div>
+        <label class="check"><input type="checkbox" id="lab-paths"> {{ LB.paths }}</label>
+        <p class="note" id="lab-info"></p>
+      </div>
+      <div class="panel">
+        {{ caller() }}
+        <h3 class="lab-next">{{ LB.mape_h }}</h3>
+        <p class="note">{{ LB.mape_p }}</p>
+        <div class="bars" id="lab-mape"></div>
+      </div>
+    </div>
+    <details class="tbl">
+      <summary>{{ LB.table }}</summary>
+      <div class="tbl-wrap"><table>
+        <thead><tr>{% for h in LB.th %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody id="lab-table"></tbody>
+      </table></div>
+    </details>
+{%- endmacro %}
+
+{% macro model_ctl(LB) -%}
+<div><span class="ctl-l" id="lab-model-l">{{ LB.model_lbl }}</span><div class="seg" id="lab-model" role="group" aria-labelledby="lab-model-l"></div></div>
+{%- endmacro %}
+
+{% macro board_data(c) -%}
+<script type="application/json" id="i18n-lab">{{ {'lab': c.ai.lab, 'lang': c.lang}|tojson }}</script>
+{%- endmacro %}
+
+{# Tarjetas que llevan a lo que el visitante puede probar. #}
+{% macro tries(items, grid) -%}
+<div class="{{ grid }}">{% for href, t, d, btn in items %}<div class="card value try"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p><a class="btn btn-o" href="{{ href }}">{{ btn }} →</a></div>{% endfor %}</div>
+{%- endmacro %}
+
 {% macro faq(items) -%}
 <div class="faq">{% for q, a in items %}<details class="card"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
 {%- endmacro %}

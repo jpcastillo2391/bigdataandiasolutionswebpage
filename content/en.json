@@ -9,6 +9,7 @@
   "pronosticos": "Forecasting",
   "ia-generativa": "Generative AI",
   "arquitectura": "Data architecture",
+  "demo": "Live demo",
   "proyectos": "Projects",
   "nosotros": "About us",
   "contacto": "Contact"
@@ -23,6 +24,7 @@
   "pronosticos": "Sales forecasting and predictive models",
   "ia-generativa": "Generative AI for your company",
   "arquitectura": "Data architecture",
+  "demo": "Live demo",
   "proyectos": "Our projects",
   "nosotros": "About us",
   "contacto": "Contact and quote",
@@ -91,8 +93,14 @@
   },
   "try": {
    "h": "Try it before you hire us",
-   "p": "Three areas, each with something you can use right now.",
+   "p": "Four areas, each with something you can use right now.",
    "items": [
+    [
+     "demo",
+     "Executive dashboard",
+     "See sales, margin and growth by country, category and product.",
+     "Open the live demo"
+    ],
     [
      "pronosticos#lab",
      "Forecasting",
@@ -836,7 +844,8 @@
     "El Salvador",
     "Honduras",
     "Costa Rica"
-   ]
+   ],
+   "ml_info": "Regression with trend and seasonality"
   },
   "models_h": "Models we use",
   "models_p": "No single model always wins. We test several families and pick, with data, the one that works best for each product and horizon.",
@@ -1069,6 +1078,12 @@
    [
     "arquitectura#nubes",
     "Databricks, AWS and Azure"
+   ]
+  ],
+  "demo": [
+   [
+    "demo#tablero",
+    "Executive sales dashboard"
    ]
   ],
   "proyectos": [
@@ -2389,5 +2404,72 @@
     "Dictionary, diagrams and operations manual, handed to your team."
    ]
   ]
+ },
+ "demo_h": "Live demo",
+ "demo_p": "This is what a finished executive dashboard looks like. Pick a country and a product: sales, growth, margin and forecast update instantly.",
+ "demo_more": "Try these too",
+ "dash": {
+  "h": "Executive sales dashboard",
+  "note": "Realistic example",
+  "region": "Country",
+  "all": "All",
+  "regions": [
+   "Guatemala",
+   "El Salvador",
+   "Honduras",
+   "Costa Rica"
+  ],
+  "k": [
+   "Sales in the last 12 months",
+   "Growth vs. previous year",
+   "Margin",
+   "Next 3 months sales (P50)",
+   "Test error (MAPE)",
+   "Champion model"
+  ],
+  "by": "Sales by category",
+  "cats": [
+   "Beverages",
+   "Snacks",
+   "Dairy",
+   "Cleaning",
+   "Personal care"
+  ],
+  "unit": "USD",
+  "product": "Product",
+  "all_p": "All products",
+  "all_c": "Whole category: {c}",
+  "by_prod": "Sales by product: {c}",
+  "by_note": "Last 12 months. Tap a bar to drill down.",
+  "by_reg": "Sales by country",
+  "back": "See all categories",
+  "products": [
+   [
+    "Soft drink 600 ml",
+    "Water 1 L",
+    "Family juice"
+   ],
+   [
+    "Family snack",
+    "Cookies",
+    "Nuts and seeds"
+   ],
+   [
+    "Milk 1 L",
+    "Yogurt",
+    "Fresh cheese"
+   ],
+   [
+    "Detergent 1 kg",
+    "Bleach 1 L",
+    "Dish soap"
+   ],
+   [
+    "Sunscreen",
+    "Shampoo",
+    "Body lotion"
+   ]
+  ],
+  "p": "Pick a country, product and model, or tap any bar. Hover or slide over the chart to see each month."
  }
 }

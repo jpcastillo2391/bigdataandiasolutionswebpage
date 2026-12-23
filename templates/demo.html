@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% set D = c.dash %}{% set LB = c.ai.lab %}
+{% block main %}
+<section class="band">
+  <div class="wrap">
+    <h1 class="page-h">{{ c.demo_h }}</h1>
+    <p class="lead">{{ c.demo_p }}</p>
+    <div class="card dash" id="tablero">
+      <div class="dash-top"><h2>{{ D.h }} <span class="pill">{{ D.note }}</span></h2></div>
+      <p class="note lab-p">{{ D.p }}</p>
+      <div class="lab-ctl">
+        <div><span class="ctl-l" id="lab-region-l">{{ D.region }}</span><div class="seg" id="lab-region" role="group" aria-labelledby="lab-region-l"></div></div>
+        <div><label class="ctl-l" for="lab-product">{{ D.product }}</label><select class="pick" id="lab-product"></select></div>
+        {{ m.model_ctl(LB) }}
+      </div>
+      {% call m.board(LB, D.unit) %}
+        <h3 id="cats-h"></h3>
+        <p class="note">{{ D.by_note }}</p>
+        <div class="bars" id="lab-cats"></div>
+        <button class="btn btn-o btn-sm" type="button" id="cats-back" hidden>← {{ D.back }}</button>
+        <h3 class="lab-next">{{ D.by_reg }}</h3>
+        <div class="bars" id="lab-by"></div>
+      {% endcall %}
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.demo_more }}</h2></div>
+    {{ m.tries(c.home.try["items"][1:], "grid3") }}
+  </div>
+</section>
+<script type="application/json" id="i18n">{{ D|tojson }}</script>
+{{ m.board_data(c) }}
+{% endblock %}
+{% block scripts %}<script src="{{ root }}tablero.js?v={{ v["tablero.js"] }}"></script><script src="{{ root }}demo.js?v={{ v["demo.js"] }}"></script>{% endblock %}
