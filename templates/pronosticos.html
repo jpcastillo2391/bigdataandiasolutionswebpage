@@ -20,12 +20,13 @@
     </div>
     <p class="note lab-p">{{ LB.p }}</p>
     <div class="lab-ctl">
+      <div><span class="ctl-l" id="lab-region-l">{{ LB.region_lbl }}</span><div class="seg" id="lab-region" role="group" aria-labelledby="lab-region-l"></div></div>
       <div><span class="ctl-l" id="lab-sku-l">{{ LB.sku_lbl }}</span><div class="seg" id="lab-sku" role="group" aria-labelledby="lab-sku-l"></div></div>
       <div><span class="ctl-l" id="lab-model-l">{{ LB.model_lbl }}</span><div class="seg" id="lab-model" role="group" aria-labelledby="lab-model-l"></div></div>
     </div>
     <div class="kpis" id="lab-kpis"></div>
     <div class="dgrid">
-      <div class="panel">
+      <div class="panel lab-chart">
         <h3>{{ LB.chart }} ({{ LB.unit }})</h3>
         <div class="fig fig-lg" id="lab-fig"><div class="tip" id="lab-tip" hidden></div></div>
         <div class="legend">
@@ -37,7 +38,10 @@
         <p class="note" id="lab-info"></p>
       </div>
       <div class="panel">
-        <h3>{{ LB.mape_h }}</h3>
+        <h3>{{ LB.by_h }}</h3>
+        <p class="note">{{ LB.by_p }}</p>
+        <div class="bars" id="lab-by"></div>
+        <h3 class="lab-next">{{ LB.mape_h }}</h3>
         <p class="note">{{ LB.mape_p }}</p>
         <div class="bars" id="lab-mape"></div>
       </div>
@@ -77,22 +81,6 @@
 
 <section class="band">
   <div class="wrap">
-    <div class="head"><h2>{{ A.cloud_h }}</h2><p>{{ A.cloud_p }}</p></div>
-    <div class="grid3 svc">
-      {% for k in A.clouds %}
-      <article class="card fam" style="--c:{{ k.c }}">
-        <h3 class="cloud-t">{{ k.t }}</h3>
-        <p>{{ k.p }}</p>
-        <ul>{% for x in k.l %}<li>{{ x }}</li>{% endfor %}</ul>
-        <p class="ideal">{{ k.ideal }}</p>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
     <div class="head"><h2>{{ A.flow_h }}</h2><p>{{ A.flow_p }}</p></div>
     <ol class="flow">{% for t, d in A.flow %}<li class="card"><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol>
   </div>
@@ -100,16 +88,8 @@
 
 <section class="band">
   <div class="wrap">
-    <div class="head"><h2>{{ A.genai_h }}</h2><p>{{ A.genai_p }}</p></div>
-    <div class="grid3">{% for t, d in A.genai %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
-    {{ m.chat(c, "margin-top:20px", live_only=true) }}
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
     <div class="head"><h2>{{ A.faq_h }}</h2></div>
-    <div class="faq">{% for q, a in A.faq %}<details class="card"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
+    {{ m.faq(A.faq) }}
   </div>
 </section>
 
@@ -119,6 +99,6 @@
     <a class="btn btn-p" href="contacto?servicio={{ ML.t|urlencode }}">{{ c.cta_quote }} →</a>
   </div>
 </section>
-<script type="application/json" id="i18n-ia">{{ {'lab': LB, 'lang': c.lang}|tojson }}</script>
+<script type="application/json" id="i18n-lab">{{ {'lab': LB, 'lang': c.lang}|tojson }}</script>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}ia.js?v={{ v["ia.js"] }}"></script><script src="{{ root }}asistente.js?v={{ v["asistente.js"] }}"></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}pronosticos.js?v={{ v["pronosticos.js"] }}"></script>{% endblock %}

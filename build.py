@@ -19,7 +19,9 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
-PAGES = ("index", "servicios", "ia", "casos", "demo", "proyectos", "nosotros", "contacto")
+PAGES = ("index", "servicios", "pronosticos", "ia-generativa", "arquitectura", "proyectos", "casos", "nosotros", "contacto")
+# Páginas que cambiaron de nombre: (destino, {ancla vieja: destino}). Conservan vivos los enlaces ya compartidos.
+MOVED = {"ia": ("pronosticos", {}), "demo": ("pronosticos", {"#asistente": "ia-generativa#asistente"})}
 LANGS = {"es": "", "en": "en/"}  # idioma -> subcarpeta
 
 
@@ -81,6 +83,9 @@ def build() -> None:
         alt = "../" if sub else "en/"
         for page in PAGES:
             html = env.get_template(f"{page}.html").render(c=content, page=page, root=root, alt=alt, **shared)
+            (out_dir / f"{page}.html").write_text(html, encoding="utf-8")
+        for page, (to, anchors) in MOVED.items():
+            html = env.get_template("movida.html").render(c=content, to=to, anchors=anchors)
             (out_dir / f"{page}.html").write_text(html, encoding="utf-8")
     print(f"OK -> {DIST}")
 

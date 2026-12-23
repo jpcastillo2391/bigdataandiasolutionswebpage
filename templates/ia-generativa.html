@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% set G = c.genai %}{% set LLM = c.services|selectattr('icon', 'equalto', 'llm')|first %}
+{% block main %}
+<section class="band">
+  <div class="wrap">
+    <h1 class="page-h">{{ G.h1 }}</h1>
+    <p class="lead">{{ G.lead }}</p>
+    <div class="actions">
+      <a class="btn btn-p" href="#asistente">{{ G.cta }}</a>
+      <a class="btn btn-o" href="contacto?servicio={{ LLM.t|urlencode }}">{{ c.cta_quote }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">{{ m.chat(c) }}</div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ G.how_h }}</h2><p>{{ G.how_p }}</p></div>
+    <ol class="flow flow4">{% for t, d in G.how %}<li class="card"><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}</ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ G.cards_h }}</h2><p>{{ G.cards_p }}</p></div>
+    <div class="grid3">{% for t, d in G.cards %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ G.tools_h }}</h2><p>{{ G.tools_p }}</p></div>
+    <div class="tags ai-chips">{% for t in G.tools %}<span>{{ t }}</span>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>{{ c.ai.faq_h }}</h2></div>
+    {{ m.faq(G.faq) }}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap card cta-card">
+    <div><h2>{{ G.cta_h }}</h2><p class="lead">{{ G.cta_p }}</p></div>
+    <a class="btn btn-p" href="contacto?servicio={{ LLM.t|urlencode }}">{{ c.cta_quote }} →</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}asistente.js?v={{ v["asistente.js"] }}"></script>{% endblock %}

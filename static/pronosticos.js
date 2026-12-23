@@ -1,13 +1,14 @@
-// Laboratorio de pronóstico por SKU: datos ficticios y modelos ligeros que se entrenan en el navegador.
+// Tablero de ventas y pronóstico por país y SKU: datos ficticios y modelos ligeros que se entrenan en el navegador.
 // Todos los modelos trabajan sobre log(ventas) para que estacionalidad y promociones sean multiplicativas.
 {
-const T = JSON.parse(document.getElementById('i18n-ia').textContent);
+const T = JSON.parse(document.getElementById('i18n-lab').textContent);
 const L = T.lab;
 const $ = id => document.getElementById(id);
 const loc = T.lang === 'es' ? 'es-GT' : 'en-US';
 const nf = new Intl.NumberFormat(loc, {maximumFractionDigits: 0});
 const pf = new Intl.NumberFormat(loc, {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1});
 const pfs = new Intl.NumberFormat(loc, {style: 'percent', maximumFractionDigits: 0, signDisplay: 'exceptZero'});
+const pfg = new Intl.NumberFormat(loc, {style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero'});
 const f2 = new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 2});
 // Eje compacto para pantallas angostas: 12000 -> 12k ("12 mil" no cabe en el margen).
 const cf = {format: v => v >= 1000 ? `${+(v / 1000).toFixed(1)}k` : String(v)};
@@ -173,14 +174,32 @@ const SKUS = [
   {base: 900, g: .01, lift: .12, sd: .07, promos: [1, 13, 25, 37],
     season: [1.25, 1.35, 1.6, 1.7, 1.3, .95, .8, .75, .7, .72, .8, 1.0]},
 ];
+// Países, en el orden de `lab.regions`: parte de la venta de cada SKU y crecimiento mensual adicional.
+const REGIONS = [
+  {share: [.38, .34, .42, .24], g: .001},
+  {share: [.22, .26, .20, .27], g: -.003},
+  {share: [.18, .22, .21, .15], g: .004},
+  {share: [.22, .18, .17, .34], g: -.001},
+];
+const ALL = -1; // suma de los países
 const cache = new Map();
 
-function analyze(i) {
-  if (cache.has(i)) return cache.get(i);
-  const def = SKUS[i], r = rng(101 + i * 7919);
-  const promo = Array.from({length: HIST + H}, (_, t) => +def.promos.includes(t));
-  const y = Array.from({length: HIST}, (_, t) => Math.round(
-    def.base * (1 + def.g) ** t * def.season[t % 12] * (1 + def.lift * promo[t]) * Math.exp(def.sd * normal(r))));
+const promoOf = i => Array.from({length: HIST + H}, (_, t) => +SKUS[i].promos.includes(t));
+const history = SKUS.map((def, i) => {
+  const promo = promoOf(i);
+  return REGIONS.map(({share, g}, k) => {
+    const r = rng(101 + i * 7919 + k * 104729);
+    return Array.from({length: HIST}, (_, t) => Math.round(def.base * share[i] * (1 + def.g + g) ** t
+      * def.season[t % 12] * (1 + def.lift * promo[t]) * Math.exp(def.sd * normal(r))));
+  });
+});
+const salesOf = (i, reg) => reg === ALL ? history[i][0].map((_, t) => sum(history[i].map(y => y[t]))) : history[i][reg];
+const lastYear = y => sum(y.slice(-12));
+
+function analyze(i, reg) {
+  const key = `${i}:${reg}`;
+  if (cache.has(key)) return cache.get(key);
+  const promo = promoOf(i), y = salesOf(i, reg), r = rng(7 + i * 7919 + (reg + 1) * 15485863);
   const z = y.map(Math.log);
   // Validación en el tiempo: se entrena sin los últimos TEST meses y se mide el error en ellos.
   const errors = runAll(z.slice(0, HIST - TEST), promo, TEST, 0, r).map(f => mape(y.slice(HIST - TEST), f.point.map(Math.exp)));
@@ -192,14 +211,15 @@ function analyze(i) {
     return {point: f.point.map(Math.exp), q, paths: paths.slice(0, SHOWN_PATHS), info: f.info,
       p50: quantile(next3, .5), safety: quantile(next3, .95) - quantile(next3, .5)};
   });
-  const out = {y, promo, errors, champion, models};
-  cache.set(i, out);
+  const growth = lastYear(y) / sum(y.slice(-24, -12)) - 1;
+  const out = {y, promo, errors, champion, models, year: lastYear(y), growth};
+  cache.set(key, out);
   return out;
 }
 
 // ---------- Interfaz ----------
 const label = t => `${L.months[t % 12]} ${String(START_YEAR + Math.floor(t / 12)).slice(2)}`;
-let sku = 0, model = null, showPaths = false;
+let sku = 0, region = ALL, model = null, showPaths = false;
 
 function segment(el, labels, current, badge) {
   el.innerHTML = labels.map((l, i) =>
@@ -211,18 +231,25 @@ function bindSegment(el, onPick) {
     if (b) onPick(+b.dataset.i);
   });
 }
+function pickRegion(reg) {
+  region = reg; model = null; render();
+  track('ia_lab_region', {region: L.regions[reg] || L.all});
+}
+bindSegment($('lab-region'), i => pickRegion(i - 1)); // el primer botón es "Todos"
+bindSegment($('lab-by'), i => pickRegion(i));
 bindSegment($('lab-sku'), i => { sku = i; model = null; render(); track('ia_lab_sku', {sku: L.skus[i]}); });
 bindSegment($('lab-model'), i => { model = i; render(); track('ia_lab_model', {model: L.models[i]}); });
 bindSegment($('lab-mape'), i => { model = i; render(); });
 $('lab-paths').addEventListener('change', e => { showPaths = e.target.checked; draw(); });
 
 function render() {
-  const A = analyze(sku);
+  const A = analyze(sku, region);
   if (model === null) model = A.champion;
   const M = A.models[model];
+  segment($('lab-region'), [L.all, ...L.regions], region + 1);
   segment($('lab-sku'), L.skus, sku);
   segment($('lab-model'), L.models, model, A.champion);
-  const k = [nf.format(M.p50), nf.format(M.safety), pf.format(A.errors[model]), L.models[A.champion]];
+  const k = [nf.format(A.year), pfg.format(A.growth), nf.format(M.p50), nf.format(M.safety), pf.format(A.errors[model]), L.models[A.champion]];
   $('lab-kpis').innerHTML = k.map((v, i) => `<div class="kpi"><span>${L.k[i]}</span><b>${v}</b></div>`).join('');
   $('lab-info').textContent = M.info;
   const max = Math.max(...A.errors);
@@ -231,6 +258,13 @@ function render() {
       <span>${L.models[i]}${i === A.champion ? ` <em class="champ">${L.champion}</em>` : ''}</span>
       <span class="t"><i style="width:${(e / max * 100).toFixed(1)}%"></i></span>
       <b>${pf.format(e)}</b>
+    </button>`).join('');
+  const totals = L.regions.map((_, i) => lastYear(salesOf(sku, i))), top = Math.max(...totals);
+  $('lab-by').innerHTML = L.regions.map((name, i) => `
+    <button type="button" class="bar" data-i="${i}" aria-pressed="${i === region}">
+      <span>${name}</span>
+      <span class="t"><i style="width:${(totals[i] / top * 100).toFixed(1)}%"></i></span>
+      <b>${nf.format(totals[i])}</b>
     </button>`).join('');
   $('lab-table').innerHTML = M.q.map((q, k) =>
     `<tr><th scope="row">${label(HIST + k)}</th><td>${nf.format(M.point[k])}</td><td>${nf.format(q[1])} – ${nf.format(q[3])}</td><td>${nf.format(q[0])} – ${nf.format(q[4])}</td></tr>`).join('');
@@ -243,7 +277,7 @@ let geo = null;
 function draw() {
   const W = fig.clientWidth, Hh = fig.clientHeight;
   if (!W) return;
-  const A = analyze(sku), M = A.models[model], N = HIST + H;
+  const A = analyze(sku, region), M = A.models[model], N = HIST + H;
   const narrow = W < 520, fy = narrow ? cf : nf;
   const m = {l: narrow ? 36 : 52, r: narrow ? 8 : 14, t: 14, b: 28};
   const top = Math.max(...A.y, ...M.q.map(q => q[4])) * 1.08;
@@ -278,7 +312,7 @@ function draw() {
 
 function hover(ev) {
   if (!geo) return;
-  const A = analyze(sku), M = A.models[model];
+  const A = analyze(sku, region), M = A.models[model];
   const rect = fig.getBoundingClientRect(), px = ev.clientX - rect.left;
   const t = Math.round((px - geo.m.l) / (geo.W - geo.m.l - geo.m.r) * (geo.N - 1));
   if (t < 0 || t >= geo.N) return leave();
