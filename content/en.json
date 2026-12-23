@@ -1059,6 +1059,14 @@
     "Walk through the architecture"
    ],
    [
+    "arquitectura#metodologias",
+    "Methodologies: Kimball, Data Vault, DAMA"
+   ],
+   [
+    "arquitectura#buenas-practicas",
+    "Best practices"
+   ],
+   [
     "arquitectura#nubes",
     "Databricks, AWS and Azure"
    ]
@@ -1798,6 +1806,588 @@
     ],
     "ideal": "Ideal if your company works with Microsoft 365, Dynamics or Power BI."
    }
+  ],
+  "guide": {
+   "h": "Methodologies we work with",
+   "pill": "Realistic example",
+   "p": "Tap a methodology to see what it is, when it fits and what the data looks like. They all use the same customer: a store that moves to another city.",
+   "topic_lbl": "Methodology",
+   "when_lbl": "When it fits",
+   "how_lbl": "How we apply it",
+   "view_lbl": "See it with data",
+   "ref_lbl": "Reference",
+   "topics": [
+    {
+     "t": "Kimball",
+     "s": "Dimensional model for dashboards",
+     "d": "It organizes data the way the business asks for it: what happened in the center (facts), surrounded by who, what, where and when (dimensions). This is the star schema.",
+     "when": "When the priority is fast, easy-to-understand dashboards for sales, finance or inventory.",
+     "l": [
+      "Four steps: choose the process, define what each row means, the dimensions and the facts",
+      "Shared dimensions, so every area means the same customer and product",
+      "A matrix of processes and dimensions (bus matrix) to grow in stages"
+     ],
+     "ref": [
+      "Kimball Group",
+      "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling/"
+     ],
+     "views": [
+      {
+       "n": "Facts",
+       "note": "One row per product sold on each invoice. Only keys and quantities.",
+       "th": [
+        "Date",
+        "Customer",
+        "Product",
+        "Units",
+        "Sales"
+       ],
+       "rows": [
+        [
+         "20260302",
+         "101",
+         "12",
+         "+200",
+         "+$1,300.00"
+        ],
+        [
+         "20260320",
+         "245",
+         "12",
+         "+60",
+         "+$390.00"
+        ]
+       ]
+      },
+      {
+       "n": "Customer dimension",
+       "note": "Describes who bought. It provides the dashboard's filters and labels.",
+       "th": [
+        "Key",
+        "Code",
+        "Customer",
+        "City"
+       ],
+       "rows": [
+        [
+         "101",
+         "C-07",
+         "Corner Store",
+         "Guatemala City"
+        ],
+        [
+         "245",
+         "C-07",
+         "Corner Store",
+         "Quetzaltenango"
+        ]
+       ]
+      },
+      {
+       "n": "Result",
+       "note": "Once joined, every sale stays in the city where it really happened.",
+       "th": [
+        "City",
+        "Units",
+        "Sales"
+       ],
+       "rows": [
+        [
+         "Guatemala City",
+         "200",
+         "+$1,300.00"
+        ],
+        [
+         "Quetzaltenango",
+         "60",
+         "+$390.00"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Data Vault 2.0",
+     "s": "Complete, auditable history",
+     "d": "It splits data into three pieces: what identifies (hubs), what relates (links) and what describes and changes (satellites). Rows are only added, so nothing is lost.",
+     "when": "When there are many sources that change often and every figure must be traceable, as in banking, insurance or healthcare.",
+     "l": [
+      "Hash keys, so tables load in parallel",
+      "Load date and source on every row, for auditing",
+      "One vault for raw data and another with business rules; star schemas on top for dashboards"
+     ],
+     "ref": [
+      "Data Vault 2.0 at Microsoft",
+      "https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/data-vault-2-0-modelling-on-synapse-data-warehouse/ba-p/4003349"
+     ],
+     "views": [
+      {
+       "n": "Hub",
+       "note": "Only the customer's identity. Stored once.",
+       "th": [
+        "Hash key",
+        "Code",
+        "Loaded",
+        "Source"
+       ],
+       "rows": [
+        [
+         "a3f9…",
+         "C-07",
+         "2024-01-10",
+         "ERP"
+        ]
+       ]
+      },
+      {
+       "n": "Link",
+       "note": "The relationship between a customer and a product they bought.",
+       "th": [
+        "Hash key",
+        "Customer",
+        "Product",
+        "Loaded",
+        "Source"
+       ],
+       "rows": [
+        [
+         "7c1e…",
+         "a3f9…",
+         "d802…",
+         "2026-03-02",
+         "ERP"
+        ]
+       ]
+      },
+      {
+       "n": "Satellite",
+       "note": "What describes the customer. A change adds a row; the previous one is kept.",
+       "th": [
+        "Customer",
+        "Loaded",
+        "City",
+        "Source"
+       ],
+       "rows": [
+        [
+         "a3f9…",
+         "2024-01-10",
+         "Guatemala City",
+         "ERP"
+        ],
+        [
+         "a3f9…",
+         "+2026-03-15",
+         "+Quetzaltenango",
+         "ERP"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Inmon",
+     "s": "One integrated corporate warehouse",
+     "d": "A central warehouse for the whole company is built first, with no repeated data (third normal form). Each area's models come from it.",
+     "when": "When the company needs to integrate many areas under common definitions before building dashboards.",
+     "l": [
+      "A corporate model agreed with every area",
+      "Normalized tables: each fact lives in one place",
+      "Data marts per area, fed from the central warehouse"
+     ],
+     "views": [
+      {
+       "n": "Customers",
+       "note": "Each customer points to its city without repeating the name.",
+       "th": [
+        "Code",
+        "Customer",
+        "City"
+       ],
+       "rows": [
+        [
+         "C-07",
+         "Corner Store",
+         "09"
+        ]
+       ]
+      },
+      {
+       "n": "Cities",
+       "note": "A city's name is corrected only once, here.",
+       "th": [
+        "Code",
+        "City",
+        "Country"
+       ],
+       "rows": [
+        [
+         "01",
+         "Guatemala City",
+         "Guatemala"
+        ],
+        [
+         "09",
+         "Quetzaltenango",
+         "Guatemala"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "SCD",
+     "s": "What to do when a value changes",
+     "d": "Slowly Changing Dimensions define whether history is kept. That is what stops past sales from moving to another city when a customer relocates.",
+     "when": "Whenever a customer, product, salesperson or price changes over time and affects your reports.",
+     "l": [
+      "The type is decided with the business, column by column",
+      "Type 2 for what affects results: city, category, salesperson",
+      "Type 1 to fix errors, such as a misspelled name"
+     ],
+     "ref": [
+      "Kimball Group, types 0 to 7",
+      "https://www.kimballgroup.com/2013/02/design-tip-152-slowly-changing-dimension-types-0-4-5-6-7/"
+     ],
+     "views": [
+      {
+       "n": "Type 1",
+       "note": "Overwrites the value. Simple, but history is lost.",
+       "th": [
+        "Code",
+        "Customer",
+        "City"
+       ],
+       "rows": [
+        [
+         "C-07",
+         "Corner Store",
+         "!Quetzaltenango"
+        ]
+       ]
+      },
+      {
+       "n": "Type 2",
+       "note": "Adds a row with validity dates. Each sale keeps the city it had at the time.",
+       "th": [
+        "Key",
+        "Code",
+        "City",
+        "From",
+        "To",
+        "Current"
+       ],
+       "rows": [
+        [
+         "101",
+         "C-07",
+         "Guatemala City",
+         "2024-01-10",
+         "2026-03-14",
+         "No"
+        ],
+        [
+         "+245",
+         "C-07",
+         "+Quetzaltenango",
+         "+2026-03-15",
+         "9999-12-31",
+         "+Yes"
+        ]
+       ]
+      },
+      {
+       "n": "Type 3",
+       "note": "Adds a column. Keeps only the previous value.",
+       "th": [
+        "Code",
+        "Customer",
+        "Current city",
+        "Previous city"
+       ],
+       "rows": [
+        [
+         "C-07",
+         "Corner Store",
+         "+Quetzaltenango",
+         "Guatemala City"
+        ]
+       ]
+      },
+      {
+       "n": "Type 6",
+       "note": "Combines the others: history by row, plus the current value on every row.",
+       "th": [
+        "Key",
+        "Code",
+        "Historical city",
+        "Current city",
+        "From",
+        "Current"
+       ],
+       "rows": [
+        [
+         "101",
+         "C-07",
+         "Guatemala City",
+         "+Quetzaltenango",
+         "2024-01-10",
+         "No"
+        ],
+        [
+         "245",
+         "C-07",
+         "Quetzaltenango",
+         "+Quetzaltenango",
+         "2026-03-15",
+         "Yes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "CDC",
+     "s": "Move only what changed",
+     "d": "Change Data Capture detects inserts, updates and deletes in the source system and moves only those, instead of copying the whole table.",
+     "when": "When tables are large, near-real-time data is needed or the sales system can't take extra load.",
+     "l": [
+      "Reading the transaction log when the database allows it",
+      "Repeatable loads: if something fails, it retries without duplicating",
+      "Periodic reconciliation against the source"
+     ],
+     "views": [
+      {
+       "n": "Captured changes",
+       "note": "Three events, even if the table has millions of rows.",
+       "th": [
+        "Time",
+        "Operation",
+        "Code",
+        "City"
+       ],
+       "rows": [
+        [
+         "08:02",
+         "Insert",
+         "C-88",
+         "Antigua"
+        ],
+        [
+         "08:15",
+         "Update",
+         "C-07",
+         "+Quetzaltenango"
+        ],
+        [
+         "08:31",
+         "Delete",
+         "C-31",
+         "!Cobán"
+        ]
+       ]
+      },
+      {
+       "n": "Updated table",
+       "note": "The delete is flagged, not erased, so the evidence remains.",
+       "th": [
+        "Code",
+        "City",
+        "Status"
+       ],
+       "rows": [
+        [
+         "+C-88",
+         "+Antigua",
+         "Active"
+        ],
+        [
+         "C-07",
+         "+Quetzaltenango",
+         "Active"
+        ],
+        [
+         "C-31",
+         "Cobán",
+         "!Deleted 08:31"
+        ]
+       ]
+      },
+      {
+       "n": "Methods",
+       "note": "We choose based on what your system allows.",
+       "th": [
+        "Method",
+        "Detects deletes",
+        "Load on source"
+       ],
+       "rows": [
+        [
+         "Transaction log",
+         "+Yes",
+         "+Low"
+        ],
+        [
+         "Triggers",
+         "+Yes",
+         "!Medium"
+        ],
+        [
+         "Modified date",
+         "!No",
+         "Medium"
+        ],
+        [
+         "Comparing full copies",
+         "+Yes",
+         "!High"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "DAMA-DMBOK",
+     "s": "Data governance",
+     "d": "DAMA International's reference guide for managing data as a company asset. It organizes the work into 11 areas, with data governance at the center.",
+     "when": "When nobody knows who owns a figure, each area calculates it differently or a regulation must be met.",
+     "l": [
+      "Maturity assessment and priorities, not all 11 areas at once",
+      "Owners per domain: customers, products, finance",
+      "Glossary, catalog, lineage and quality rules"
+     ],
+     "ref": [
+      "DAMA International",
+      "https://www.dama.org/"
+     ],
+     "views": [
+      {
+       "n": "The 11 areas",
+       "note": "Each area answers a question your company has.",
+       "th": [
+        "Area",
+        "Question it answers"
+       ],
+       "rows": [
+        [
+         "Data governance",
+         "Who decides and who is accountable?"
+        ],
+        [
+         "Architecture",
+         "How does everything connect?"
+        ],
+        [
+         "Modeling and design",
+         "How is data organized?"
+        ],
+        [
+         "Storage and operations",
+         "Where does it live and who looks after it?"
+        ],
+        [
+         "Security",
+         "Who can see what?"
+        ],
+        [
+         "Integration and interoperability",
+         "How does it travel between systems?"
+        ],
+        [
+         "Documents and content",
+         "What do we do with contracts and files?"
+        ],
+        [
+         "Reference and master data",
+         "Which is the official customer list?"
+        ],
+        [
+         "Data warehousing and business intelligence",
+         "Where do reports come from?"
+        ],
+        [
+         "Metadata",
+         "What does each field mean?"
+        ],
+        [
+         "Quality",
+         "Can I trust this number?"
+        ]
+       ]
+      },
+      {
+       "n": "A documented figure",
+       "note": "This is how a KPI is documented.",
+       "th": [
+        "Field",
+        "Value"
+       ],
+       "rows": [
+        [
+         "Name",
+         "Net sales"
+        ],
+        [
+         "Definition",
+         "Invoiced sales minus returns and discounts"
+        ],
+        [
+         "Owner",
+         "Finance management"
+        ],
+        [
+         "Source",
+         "ERP, invoicing module"
+        ],
+        [
+         "Quality rule",
+         "Never empty; reconciled with accounting every month"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bp_h": "Best practices in every project",
+  "bp_p": "What keeps a platform working after it is delivered.",
+  "bp": [
+   [
+    "Detail first",
+    "We define what each row represents before designing a table. It prevents double counting."
+   ],
+   [
+    "Repeatable loads",
+    "A process can run again without duplicating or losing data."
+   ],
+   [
+    "Automated quality tests",
+    "Blanks, duplicates, ranges and totals are checked on every load, not when someone complains."
+   ],
+   [
+    "Reconciliation with the source",
+    "Counts and amounts are compared with the source system before publishing."
+   ],
+   [
+    "Lineage and catalog",
+    "Every number can be traced to its origin, and every field has a definition and an owner."
+   ],
+   [
+    "Least-privilege access",
+    "Role-based permissions, with personal data protected or masked."
+   ],
+   [
+    "Everything under version control",
+    "Reviewed code, with development, test and production environments."
+   ],
+   [
+    "Monitoring and costs",
+    "Alerts when a process fails or runs late, and control over cloud spending."
+   ],
+   [
+    "Living documentation",
+    "Dictionary, diagrams and operations manual, handed to your team."
+   ]
   ]
  }
 }

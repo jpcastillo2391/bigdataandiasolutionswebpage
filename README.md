@@ -33,7 +33,7 @@ Es un sitio **estático**: HTML, CSS y JavaScript sin servidor propio. Los mensa
 | Servicios | `servicios.html` | Seis líneas de servicio, modelos predictivos por SKU, proceso de trabajo animado y tecnologías |
 | Pronósticos | `pronosticos.html` | Tablero interactivo de ventas y pronóstico por país y producto (SARIMA, Holt-Winters, ML y ensamble con Monte Carlo), casos de uso, familias de modelos y preguntas frecuentes |
 | IA generativa | `ia-generativa.html` | Asistente de IA para conversar, cómo responde, qué construimos y preguntas frecuentes |
-| Arquitectura y datos | `arquitectura.html` | Recorrido interactivo de los datos (fuentes, ingesta, bronce, plata, oro, consumo) por nube, servicios y Databricks/AWS/Azure |
+| Arquitectura y datos | `arquitectura.html` | Recorrido interactivo de los datos (fuentes, ingesta, bronce, plata, oro, consumo) por nube, metodologías con ejemplos (Kimball, Data Vault 2.0, Inmon, SCD, CDC, DAMA), buenas prácticas y Databricks/AWS/Azure |
 | Proyectos | `proyectos.html` y `casos.html` | Proyectos realizados y casos de éxito, anónimos por industria; dos botones llevan de una página a la otra |
 | Nosotros | `nosotros.html` | Equipo fundador, forma de trabajo y sectores |
 | Contacto | `contacto.html` | Cotización (con Google Sign-In opcional), agenda con Calendly y WhatsApp |

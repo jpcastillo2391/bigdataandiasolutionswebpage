@@ -41,6 +41,43 @@
   </div>
 </section>
 
+{% set GD = R.guide %}
+<section class="band" id="metodologias">
+  <div class="wrap card">
+    <div class="dash-top"><h2>{{ GD.h }} <span class="pill">{{ GD.pill }}</span></h2></div>
+    <p class="note lab-p">{{ GD.p }}</p>
+    <div class="stages topics" id="met-topics" role="group" aria-label="{{ GD.topic_lbl }}">
+      {%- for t in GD.topics %}
+      <button type="button" aria-pressed="false"><b>{{ t.t }}</b><span>{{ t.s }}</span></button>
+      {%- endfor %}
+    </div>
+    <div class="panel stage" aria-live="polite">
+      <div>
+        <h3 id="met-t"></h3>
+        <p id="met-d"></p>
+        <span class="ctl-l">{{ GD.when_lbl }}</span>
+        <p id="met-when"></p>
+        <span class="ctl-l">{{ GD.how_lbl }}</span>
+        <ul class="ticks" id="met-how"></ul>
+        <p class="note" id="met-ref">{{ GD.ref_lbl }}: <a target="_blank" rel="noopener"></a></p>
+      </div>
+      <div>
+        <span class="ctl-l" id="met-view-l">{{ GD.view_lbl }}</span>
+        <div class="seg" id="met-views" role="group" aria-labelledby="met-view-l"></div>
+        <p class="met-note" id="met-note"></p>
+        <div class="tbl tbl-wrap" tabindex="0" role="region" aria-labelledby="met-view-l"><table id="met-table"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="buenas-practicas">
+  <div class="wrap">
+    <div class="head"><h2>{{ R.bp_h }}</h2><p>{{ R.bp_p }}</p></div>
+    <div class="grid3">{% for t, d in R.bp %}<div class="card value"><h3 class="grad">{{ t }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <div class="head"><h2>{{ R.do_h }}</h2><p>{{ R.do_p }}</p></div>
@@ -77,6 +114,6 @@
     <a class="btn btn-p" href="contacto?servicio={{ DA.t|urlencode }}">{{ c.cta_quote }} →</a>
   </div>
 </section>
-<script type="application/json" id="i18n-arq">{{ TR|tojson }}</script>
+<script type="application/json" id="i18n-arq">{{ {'tour': TR, 'guide': R.guide}|tojson }}</script>
 {% endblock %}
 {% block scripts %}<script src="{{ root }}arquitectura.js?v={{ v["arquitectura.js"] }}"></script>{% endblock %}

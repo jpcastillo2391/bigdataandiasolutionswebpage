@@ -1062,6 +1062,14 @@
     "Recorra la arquitectura"
    ],
    [
+    "arquitectura#metodologias",
+    "Metodologías: Kimball, Data Vault, DAMA"
+   ],
+   [
+    "arquitectura#buenas-practicas",
+    "Buenas prácticas"
+   ],
+   [
     "arquitectura#nubes",
     "Databricks, AWS y Azure"
    ]
@@ -1801,6 +1809,588 @@
     ],
     "ideal": "Ideal si su empresa trabaja con Microsoft 365, Dynamics o Power BI."
    }
+  ],
+  "guide": {
+   "h": "Metodologías con las que trabajamos",
+   "pill": "Ejemplo realista",
+   "p": "Toque una metodología para ver qué es, cuándo conviene y cómo se ven los datos. En todas usamos el mismo cliente: una tienda que se muda de ciudad.",
+   "topic_lbl": "Metodología",
+   "when_lbl": "Cuándo conviene",
+   "how_lbl": "Cómo lo aplicamos",
+   "view_lbl": "Véalo con datos",
+   "ref_lbl": "Referencia",
+   "topics": [
+    {
+     "t": "Kimball",
+     "s": "Modelo dimensional para tableros",
+     "d": "Organiza los datos como los pregunta el negocio: en el centro lo que pasó (hechos) y alrededor quién, qué, dónde y cuándo (dimensiones). Es el modelo estrella.",
+     "when": "Cuando la prioridad es tener tableros rápidos y fáciles de entender para ventas, finanzas o inventario.",
+     "l": [
+      "Cuatro pasos: elegir el proceso, definir el detalle de cada fila, las dimensiones y los hechos",
+      "Dimensiones compartidas, para que todas las áreas hablen del mismo cliente y producto",
+      "Matriz de procesos y dimensiones (bus matrix) para crecer por etapas"
+     ],
+     "ref": [
+      "Kimball Group",
+      "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling/"
+     ],
+     "views": [
+      {
+       "n": "Hechos",
+       "note": "Una fila por cada producto vendido en cada factura. Solo claves y cantidades.",
+       "th": [
+        "Fecha",
+        "Cliente",
+        "Producto",
+        "Unidades",
+        "Venta"
+       ],
+       "rows": [
+        [
+         "20260302",
+         "101",
+         "12",
+         "+200",
+         "+Q1,300.00"
+        ],
+        [
+         "20260320",
+         "245",
+         "12",
+         "+60",
+         "+Q390.00"
+        ]
+       ]
+      },
+      {
+       "n": "Dimensión cliente",
+       "note": "Describe a quién se le vendió. Da los filtros y títulos del tablero.",
+       "th": [
+        "Clave",
+        "Código",
+        "Cliente",
+        "Ciudad"
+       ],
+       "rows": [
+        [
+         "101",
+         "C-07",
+         "Tienda La Esquina",
+         "Guatemala"
+        ],
+        [
+         "245",
+         "C-07",
+         "Tienda La Esquina",
+         "Quetzaltenango"
+        ]
+       ]
+      },
+      {
+       "n": "Resultado",
+       "note": "Al unirlas, cada venta queda en la ciudad donde de verdad ocurrió.",
+       "th": [
+        "Ciudad",
+        "Unidades",
+        "Venta"
+       ],
+       "rows": [
+        [
+         "Guatemala",
+         "200",
+         "+Q1,300.00"
+        ],
+        [
+         "Quetzaltenango",
+         "60",
+         "+Q390.00"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Data Vault 2.0",
+     "s": "Historia completa y auditable",
+     "d": "Separa los datos en tres piezas: lo que identifica (hubs), lo que relaciona (links) y lo que describe y cambia (satélites). Solo se agregan filas, así que nada se pierde.",
+     "when": "Cuando hay muchas fuentes que cambian seguido y se necesita rastrear cada dato, como en banca, seguros o salud.",
+     "l": [
+      "Claves hash, para cargar las tablas en paralelo",
+      "Fecha de carga y origen en cada fila, para auditoría",
+      "Bóveda de datos crudos y otra con reglas de negocio; encima, modelos estrella para los tableros"
+     ],
+     "ref": [
+      "Data Vault 2.0 en Microsoft",
+      "https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/data-vault-2-0-modelling-on-synapse-data-warehouse/ba-p/4003349"
+     ],
+     "views": [
+      {
+       "n": "Hub",
+       "note": "Solo la identidad del cliente. Se guarda una vez.",
+       "th": [
+        "Clave hash",
+        "Código",
+        "Cargado",
+        "Origen"
+       ],
+       "rows": [
+        [
+         "a3f9…",
+         "C-07",
+         "2024-01-10",
+         "ERP"
+        ]
+       ]
+      },
+      {
+       "n": "Link",
+       "note": "La relación entre un cliente y un producto que compró.",
+       "th": [
+        "Clave hash",
+        "Cliente",
+        "Producto",
+        "Cargado",
+        "Origen"
+       ],
+       "rows": [
+        [
+         "7c1e…",
+         "a3f9…",
+         "d802…",
+         "2026-03-02",
+         "ERP"
+        ]
+       ]
+      },
+      {
+       "n": "Satélite",
+       "note": "Lo que describe al cliente. Un cambio agrega una fila; la anterior se conserva.",
+       "th": [
+        "Cliente",
+        "Cargado",
+        "Ciudad",
+        "Origen"
+       ],
+       "rows": [
+        [
+         "a3f9…",
+         "2024-01-10",
+         "Guatemala",
+         "ERP"
+        ],
+        [
+         "a3f9…",
+         "+2026-03-15",
+         "+Quetzaltenango",
+         "ERP"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Inmon",
+     "s": "Un almacén corporativo integrado",
+     "d": "Primero se construye un almacén central para toda la empresa, sin datos repetidos (tercera forma normal). De ahí salen los modelos de cada área.",
+     "when": "Cuando la empresa necesita integrar muchas áreas con definiciones comunes antes de crear tableros.",
+     "l": [
+      "Modelo corporativo acordado con todas las áreas",
+      "Tablas normalizadas: cada dato vive en un solo lugar",
+      "Data marts por área, alimentados desde el almacén central"
+     ],
+     "views": [
+      {
+       "n": "Clientes",
+       "note": "Cada cliente apunta a su ciudad, sin repetir el nombre.",
+       "th": [
+        "Código",
+        "Cliente",
+        "Ciudad"
+       ],
+       "rows": [
+        [
+         "C-07",
+         "Tienda La Esquina",
+         "09"
+        ]
+       ]
+      },
+      {
+       "n": "Ciudades",
+       "note": "El nombre de la ciudad se corrige una sola vez, aquí.",
+       "th": [
+        "Código",
+        "Ciudad",
+        "País"
+       ],
+       "rows": [
+        [
+         "01",
+         "Guatemala",
+         "Guatemala"
+        ],
+        [
+         "09",
+         "Quetzaltenango",
+         "Guatemala"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "SCD",
+     "s": "Qué hacer cuando un dato cambia",
+     "d": "Las dimensiones que cambian lentamente (Slowly Changing Dimensions) definen si se conserva o no la historia. De eso depende que las ventas pasadas no cambien de lugar cuando un cliente se muda.",
+     "when": "Siempre que un cliente, producto, vendedor o precio cambie con el tiempo y afecte sus reportes.",
+     "l": [
+      "El tipo se decide con el negocio, columna por columna",
+      "Tipo 2 para lo que afecta los resultados: ciudad, categoría, vendedor",
+      "Tipo 1 para corregir errores, como un nombre mal escrito"
+     ],
+     "ref": [
+      "Kimball Group, tipos 0 a 7",
+      "https://www.kimballgroup.com/2013/02/design-tip-152-slowly-changing-dimension-types-0-4-5-6-7/"
+     ],
+     "views": [
+      {
+       "n": "Tipo 1",
+       "note": "Se sobrescribe. Simple, pero la historia se pierde.",
+       "th": [
+        "Código",
+        "Cliente",
+        "Ciudad"
+       ],
+       "rows": [
+        [
+         "C-07",
+         "Tienda La Esquina",
+         "!Quetzaltenango"
+        ]
+       ]
+      },
+      {
+       "n": "Tipo 2",
+       "note": "Se agrega una fila con vigencia. Cada venta conserva la ciudad de su momento.",
+       "th": [
+        "Clave",
+        "Código",
+        "Ciudad",
+        "Desde",
+        "Hasta",
+        "Actual"
+       ],
+       "rows": [
+        [
+         "101",
+         "C-07",
+         "Guatemala",
+         "2024-01-10",
+         "2026-03-14",
+         "No"
+        ],
+        [
+         "+245",
+         "C-07",
+         "+Quetzaltenango",
+         "+2026-03-15",
+         "9999-12-31",
+         "+Sí"
+        ]
+       ]
+      },
+      {
+       "n": "Tipo 3",
+       "note": "Se agrega una columna. Guarda solo el valor anterior.",
+       "th": [
+        "Código",
+        "Cliente",
+        "Ciudad actual",
+        "Ciudad anterior"
+       ],
+       "rows": [
+        [
+         "C-07",
+         "Tienda La Esquina",
+         "+Quetzaltenango",
+         "Guatemala"
+        ]
+       ]
+      },
+      {
+       "n": "Tipo 6",
+       "note": "Combina los anteriores: historia por fila y, además, el valor actual en todas.",
+       "th": [
+        "Clave",
+        "Código",
+        "Ciudad histórica",
+        "Ciudad actual",
+        "Desde",
+        "Actual"
+       ],
+       "rows": [
+        [
+         "101",
+         "C-07",
+         "Guatemala",
+         "+Quetzaltenango",
+         "2024-01-10",
+         "No"
+        ],
+        [
+         "245",
+         "C-07",
+         "Quetzaltenango",
+         "+Quetzaltenango",
+         "2026-03-15",
+         "Sí"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "CDC",
+     "s": "Mover solo lo que cambió",
+     "d": "La captura de cambios (Change Data Capture) detecta altas, cambios y bajas en el sistema de origen y lleva solo eso, en lugar de copiar la tabla completa.",
+     "when": "Cuando las tablas son grandes, se necesitan datos casi en tiempo real o no se puede cargar de trabajo al sistema de ventas.",
+     "l": [
+      "Lectura del registro de transacciones cuando la base de datos lo permite",
+      "Cargas repetibles: si algo falla, se reintenta sin duplicar",
+      "Conciliación periódica contra el origen"
+     ],
+     "views": [
+      {
+       "n": "Cambios capturados",
+       "note": "Tres eventos, aunque la tabla tenga millones de filas.",
+       "th": [
+        "Hora",
+        "Operación",
+        "Código",
+        "Ciudad"
+       ],
+       "rows": [
+        [
+         "08:02",
+         "Alta",
+         "C-88",
+         "Antigua"
+        ],
+        [
+         "08:15",
+         "Cambio",
+         "C-07",
+         "+Quetzaltenango"
+        ],
+        [
+         "08:31",
+         "Baja",
+         "C-31",
+         "!Cobán"
+        ]
+       ]
+      },
+      {
+       "n": "Tabla actualizada",
+       "note": "La baja se marca, no se borra: así queda la evidencia.",
+       "th": [
+        "Código",
+        "Ciudad",
+        "Estado"
+       ],
+       "rows": [
+        [
+         "+C-88",
+         "+Antigua",
+         "Activo"
+        ],
+        [
+         "C-07",
+         "+Quetzaltenango",
+         "Activo"
+        ],
+        [
+         "C-31",
+         "Cobán",
+         "!Baja 08:31"
+        ]
+       ]
+      },
+      {
+       "n": "Métodos",
+       "note": "Elegimos según lo que permita su sistema.",
+       "th": [
+        "Método",
+        "Detecta bajas",
+        "Carga al origen"
+       ],
+       "rows": [
+        [
+         "Registro de transacciones",
+         "+Sí",
+         "+Baja"
+        ],
+        [
+         "Disparadores (triggers)",
+         "+Sí",
+         "!Media"
+        ],
+        [
+         "Fecha de modificación",
+         "!No",
+         "Media"
+        ],
+        [
+         "Comparar copias completas",
+         "+Sí",
+         "!Alta"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "DAMA-DMBOK",
+     "s": "Gobierno de los datos",
+     "d": "Es la guía de referencia de DAMA International para administrar los datos como un activo de la empresa. Organiza el trabajo en 11 áreas, con el gobierno de datos al centro.",
+     "when": "Cuando nadie sabe quién es dueño de un dato, cada área calcula distinto o hay que cumplir una regulación.",
+     "l": [
+      "Diagnóstico de madurez y prioridades, no las 11 áreas a la vez",
+      "Responsables por dominio: clientes, productos, finanzas",
+      "Glosario, catálogo, linaje y reglas de calidad"
+     ],
+     "ref": [
+      "DAMA International",
+      "https://www.dama.org/"
+     ],
+     "views": [
+      {
+       "n": "Las 11 áreas",
+       "note": "Cada área responde una pregunta de su empresa.",
+       "th": [
+        "Área",
+        "Pregunta que responde"
+       ],
+       "rows": [
+        [
+         "Gobierno de datos",
+         "¿Quién decide y quién responde?"
+        ],
+        [
+         "Arquitectura",
+         "¿Cómo se conecta todo?"
+        ],
+        [
+         "Modelado y diseño",
+         "¿Cómo se organizan los datos?"
+        ],
+        [
+         "Almacenamiento y operaciones",
+         "¿Dónde viven y quién los cuida?"
+        ],
+        [
+         "Seguridad",
+         "¿Quién puede ver qué?"
+        ],
+        [
+         "Integración e interoperabilidad",
+         "¿Cómo viajan entre sistemas?"
+        ],
+        [
+         "Documentos y contenido",
+         "¿Qué hacemos con contratos y archivos?"
+        ],
+        [
+         "Datos maestros y de referencia",
+         "¿Cuál es la lista oficial de clientes?"
+        ],
+        [
+         "Data warehousing e inteligencia de negocios",
+         "¿De dónde salen los reportes?"
+        ],
+        [
+         "Metadatos",
+         "¿Qué significa cada campo?"
+        ],
+        [
+         "Calidad",
+         "¿Puedo confiar en esta cifra?"
+        ]
+       ]
+      },
+      {
+       "n": "Ficha de un dato",
+       "note": "Así queda documentado un indicador.",
+       "th": [
+        "Campo",
+        "Valor"
+       ],
+       "rows": [
+        [
+         "Nombre",
+         "Venta neta"
+        ],
+        [
+         "Definición",
+         "Venta facturada menos devoluciones y descuentos"
+        ],
+        [
+         "Responsable",
+         "Gerencia de finanzas"
+        ],
+        [
+         "Origen",
+         "ERP, módulo de facturación"
+        ],
+        [
+         "Regla de calidad",
+         "Nunca vacía; concilia con contabilidad cada mes"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "bp_h": "Buenas prácticas en cada proyecto",
+  "bp_p": "Lo que hace que una plataforma siga funcionando después de entregarla.",
+  "bp": [
+   [
+    "El detalle primero",
+    "Definimos qué representa cada fila antes de diseñar una tabla. Evita sumas duplicadas."
+   ],
+   [
+    "Cargas repetibles",
+    "Un proceso se puede volver a correr sin duplicar ni perder datos."
+   ],
+   [
+    "Pruebas de calidad automáticas",
+    "Vacíos, duplicados, rangos y totales se revisan en cada carga, no cuando alguien reclama."
+   ],
+   [
+    "Conciliación con el origen",
+    "Conteos y montos se comparan contra el sistema fuente antes de publicar."
+   ],
+   [
+    "Linaje y catálogo",
+    "Cada cifra se rastrea hasta su origen, y cada campo tiene definición y responsable."
+   ],
+   [
+    "Acceso mínimo necesario",
+    "Permisos por rol y datos personales protegidos o enmascarados."
+   ],
+   [
+    "Todo en control de versiones",
+    "Código revisado, con ambientes de desarrollo, pruebas y producción."
+   ],
+   [
+    "Monitoreo y costos",
+    "Alertas cuando un proceso falla o se atrasa, y control del gasto en la nube."
+   ],
+   [
+    "Documentación viva",
+    "Diccionario, diagramas y manual de operación, entregados a su equipo."
+   ]
   ]
  }
 }
