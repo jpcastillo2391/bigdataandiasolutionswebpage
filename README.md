@@ -1,4 +1,4 @@
-# Big Data & IA Solutions: sitio web
+# Big Data & AI Solutions: sitio web
 
 Sitio corporativo de **Soluciones de Inteligencia y Datos Avanzados, S.A.**
 
