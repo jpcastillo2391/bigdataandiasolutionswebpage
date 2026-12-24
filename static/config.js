@@ -46,10 +46,13 @@ window.SITE = Object.freeze({
   // Google Analytics 4: ID de medición, p. ej. 'G-XXXXXXXXXX'.
   gaId: 'G-WNWVWGP6Y2',
 
-  // Página de LinkedIn de la empresa.
-  linkedin: 'https://www.linkedin.com/company/big-data-ia-solutions/',
+  // Página pública de LinkedIn de la empresa (id 144220253). No usar enlaces /admin/ ni con el id: piden iniciar sesión.
+  linkedin: 'https://www.linkedin.com/company/big-data-ai-solutions/',
   // Empleos en LinkedIn (sección Carreras, al final de cada página).
-  linkedinJobs: 'https://www.linkedin.com/company/big-data-ia-solutions/jobs/',
+  linkedinJobs: 'https://www.linkedin.com/company/big-data-ai-solutions/jobs/',
+
+  // Perfil de Instagram de la empresa.
+  instagram: 'https://www.instagram.com/bigdata.ai.solutions/',
 
   get formEndpoint() {
     return this.web3formsKey ? 'https://api.web3forms.com/submit' : `https://formsubmit.co/ajax/${this.formToken || this.email}`;
