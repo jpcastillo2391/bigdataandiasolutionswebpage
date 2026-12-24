@@ -109,7 +109,7 @@ sequenceDiagram
     ├── visitas.js               # Registro de visitas y su vínculo con las cotizaciones
     ├── actividad.js             # Páginas, servicios, clics, cotización sin terminar y puntaje
     ├── arquitectura.js          # Recorrido interactivo de la arquitectura
-    ├── asistente.js              # Chat del asistente (IA generativa)
+    ├── asistente.js              # Chat del asistente (botón flotante y página IA generativa)
     ├── pronosticos.js           # Tablero de pronóstico por país y SKU (modelos en el navegador)
     └── hero.jpg                  # Imagen de marca
 ```
@@ -155,7 +155,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `calendlyUrl` | Activa la agenda en la pestaña *Agendar llamada* | vacío |
 | `firebase` | `projectId` y `apiKey`: activan la base de datos de mensajes y el newsletter | proyecto `bigdataandiasolutions` |
 | `visitas` | Registro de visitas: `'europa'` (aviso solo allí), `'consentimiento'` (aviso en todos) o vacío para apagarlo | `'europa'` |
-| `asistenteUrl` | Conecta el chat de IA generativa con el modelo de [`asistente/`](asistente/README.md) | configurado |
+| `asistenteUrl` | Conecta el chat (botón flotante y página IA generativa) con el modelo de [`asistente/`](asistente/README.md) | configurado |
 | `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
 | `linkedin` | Enlace del pie | página de la empresa |
 | `instagram` | Enlace del pie | perfil de la empresa |
@@ -245,6 +245,7 @@ Eventos que envía el sitio:
 | `login` | Inicio de sesión con Google |
 | `newsletter_signup` | Suscripción al newsletter |
 | `ia_lab_*` / `arq_*` / `demo_bot_question` | Uso del tablero de pronóstico, del recorrido de arquitectura y del chat |
+| `bot_open` | Se abrió la ventana flotante del asistente |
 
 En GA4 marque `generate_lead` como **evento clave** para medir conversiones.
 

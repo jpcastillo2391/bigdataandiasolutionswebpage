@@ -57,13 +57,21 @@
 <div class="faq">{% for q, a in items %}<details class="card"><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</div>
 {%- endmacro %}
 
-{# Chat del asistente (asistente.js): IA real si hay una conectada en config.js; si no, respuestas predefinidas. #}
-{% macro chat(c) -%}
-<div class="card chat" id="asistente">
-  <div><h2>{{ c.bot.h }}</h2><p class="note" id="bot-note">{{ c.bot.note }}</p></div>
+{% set WA_SVG %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>{% endset %}
+{% set BOT_SVG %}<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.6a1.6 1.6 0 0 1 .9 2.9V6H17a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-3.6L9 22.4V19H7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h4.1V4.5A1.6 1.6 0 0 1 12 1.6zM9 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-6 4.6V16h6v-1.4zM1.5 10.5H3v4H1.5zm19.5 0h1.5v4H21z"/></svg>{% endset %}
+
+{# Chat del asistente (asistente.js), uno por página: IA real si hay una conectada en config.js; si no, respuestas predefinidas.
+   `floating`: ventana emergente de la esquina, cerrada hasta que se pulsa el botón. #}
+{% macro chat(c, floating=false) -%}
+<div class="card chat{{ ' chat-float' if floating }}" id="asistente"{% if floating %} role="dialog" aria-labelledby="bot-h" hidden{% endif %}>
+  <div class="chat-top">
+    <div><h2 id="bot-h">{{ c.bot.h }}</h2><p class="note" id="bot-note">{{ c.bot.note }}</p></div>
+    {% if floating %}<button class="chat-x" type="button" aria-label="{{ c.bot.close }}">×</button>{% endif %}
+  </div>
   <div class="log" id="log" aria-live="polite"></div>
   <div class="qchips" id="chips" role="group" aria-label="{{ c.bot.h }}"></div>
   <form class="ask" id="ask"><input id="q" autocomplete="off" maxlength="600" placeholder="{{ c.bot.ph }}" aria-label="{{ c.bot.ph }}"><button class="btn btn-p" type="submit">{{ c.bot.send }}</button></form>
+  <a class="chat-human" id="bot-human" data-wa="{{ c.bot.wa }}">{{ WA_SVG|safe }}{{ c.bot.human }}</a>
   <script type="application/json" id="i18n-bot">{{ {'bot': c.bot, 'lang': c.lang}|tojson }}</script>
 </div>
 {%- endmacro %}
