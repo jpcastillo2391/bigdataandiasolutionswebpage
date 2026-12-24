@@ -158,6 +158,7 @@ Es el único archivo de configuración. **Si deja un valor vacío (`''`), esa fu
 | `asistenteUrl` | Conecta el chat de IA generativa con el modelo de [`asistente/`](asistente/README.md) | configurado |
 | `gaId` | Activa Google Analytics 4 (`G-XXXXXXXXXX`) | `G-WNWVWGP6Y2` |
 | `linkedin` | Enlace del pie | página de la empresa |
+| `instagram` | Enlace del pie | perfil de la empresa |
 | `linkedinJobs` | Botón de Carreras, al final de cada página | empleos de la empresa en LinkedIn |
 
 ---
