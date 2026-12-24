@@ -1,6 +1,6 @@
 {
  "lang": "es",
- "brand": "Big Data & IA Solutions",
+ "brand": "Big Data & AI Solutions",
  "legal": "Soluciones de Inteligencia y Datos Avanzados, S.A.",
  "switch": "English",
  "nav": {
@@ -348,11 +348,11 @@
   "wa_q": "Mi consulta",
   "h": "Asistente de IA",
   "note": "Demo con respuestas predefinidas. En un proyecto real lo conectamos a un LLM con los documentos de su empresa.",
-  "note_ai": "IA real: un modelo abierto que responde con nuestros documentos. Puede equivocarse; no escriba datos confidenciales.",
+  "note_ai": "Asistente propio: funciona en nuestra nube de Cloudflare y responde con nuestros documentos. No es ChatGPT ni otro chat comercial. Puede equivocarse; no escriba datos confidenciales.",
   "source": "Fuente",
   "busy": "Recibimos muchas preguntas seguidas. Espere un minuto e intente de nuevo.",
   "down": "El asistente no está disponible en este momento. Escríbanos desde la pestaña Contacto o por WhatsApp y le respondemos.",
-  "hello": "Hola, soy el asistente de Big Data & IA Solutions. Pregúnteme por servicios, tiempos, costos o cómo empezar.",
+  "hello": "Hola, soy el asistente de Big Data & AI Solutions. Pregúnteme por servicios, tiempos, costos o cómo empezar.",
   "ph": "Escriba su pregunta…",
   "send": "Enviar",
   "chips": [
@@ -619,7 +619,7 @@
     "when": "Inicio",
     "verified": "Correo verificado con Google"
    },
-   "autoresponse": "Hola {name}, gracias por escribirnos. Recibimos su solicitud de cotización y pronto alguien de nuestro equipo se pondrá en contacto con usted. Saludos, Big Data & IA Solutions."
+   "autoresponse": "Hola {name}, gracias por escribirnos. Recibimos su solicitud de cotización y pronto alguien de nuestro equipo se pondrá en contacto con usted. Saludos, Big Data & AI Solutions."
   }
  },
  "news": {
