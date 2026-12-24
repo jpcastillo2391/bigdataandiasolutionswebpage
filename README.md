@@ -99,6 +99,7 @@ sequenceDiagram
 │   ├── index.html  servicios.html  casos.html
 │   ├── pronosticos.html  ia-generativa.html  arquitectura.html
 │   ├── proyectos.html  nosotros.html  contacto.html
+│   ├── compartir.html            # Vista previa en WhatsApp y redes, e íconos
 │   └── movida.html               # Redirección de páginas que cambiaron de nombre
 └── static/                       # Se copia tal cual a dist/
     ├── config.js                 # ← CONFIGURACIÓN (correo, WhatsApp, Google…)
@@ -111,7 +112,9 @@ sequenceDiagram
     ├── arquitectura.js          # Recorrido interactivo de la arquitectura
     ├── asistente.js              # Chat del asistente (botón flotante y página IA generativa)
     ├── pronosticos.js           # Tablero de pronóstico por país y SKU (modelos en el navegador)
-    └── hero.jpg                  # Imagen de marca
+    ├── hero.jpg                  # Imagen de marca
+    ├── compartir.jpg             # Imagen al compartir el enlace (1200×630)
+    └── favicon.svg  icono.png    # Ícono de la pestaña y del celular
 ```
 
 ---
@@ -135,6 +138,7 @@ Cualquier cambio que se suba a `main` se publica solo en 1 o 2 minutos. Puede ed
 | Cambiar correo, WhatsApp o activar Google, Calendly o Analytics | `static/config.js` |
 | Cambiar colores o tipografía | Variables `:root` al inicio de `static/site.css` |
 | Cambiar la imagen del banner | Reemplace `static/hero.jpg` (proporción 16:9) |
+| Cambiar la imagen que sale al compartir el enlace | Reemplace `static/compartir.jpg` (1200×630, menos de 600 KB) |
 | Agregar una pestaña nueva | Cree `templates/nueva.html` (extiende `base.html`), agréguela a `PAGES` en `build.py` y a `nav` y `titles` en ambos JSON |
 
 > **Ojo con el JSON:** una coma de más o comillas sin cerrar rompen el build. Si el workflow falla en "Run python build.py", revise el último JSON que editó (puede validarlo en jsonlint.com).
@@ -266,8 +270,9 @@ Requisitos que ya están configurados:
    - Cuatro registros **A** para `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`.
    - Un registro **CNAME** para `www` → `jpcastillo2391.github.io`.
 3. En **Settings → Pages → Custom domain** escriba el dominio y guarde. Cuando valide, active **Enforce HTTPS**.
-4. Agregue el dominio a los *Orígenes autorizados* de Google Sign-In.
-5. Para el correo de la empresa (`contacto@sudominio.com`) use Zoho Mail (tiene plan gratis) o Google Workspace. Luego cambie `email` en `config.js` y active FormSubmit de nuevo.
+4. En `build.py` cambie `SITE_URL` por la dirección nueva (con `/` al final): de ahí sale la vista previa al compartir.
+5. Agregue el dominio a los *Orígenes autorizados* de Google Sign-In.
+6. Para el correo de la empresa (`contacto@sudominio.com`) use Zoho Mail (tiene plan gratis) o Google Workspace. Luego cambie `email` en `config.js` y active FormSubmit de nuevo.
 
 ---
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{{ c.moved }} · {{ c.brand }}</title>
-<link rel="canonical" href="{{ to }}">
+{% with page = to %}{% include "compartir.html" %}{% endwith %}
 <script>
 const anchors = {{ anchors|tojson }}, to = {{ to|tojson }};
 location.replace(anchors[location.hash] || to + location.search + location.hash);
