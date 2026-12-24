@@ -1,0 +1,21 @@
+{#- Vista previa al compartir (WhatsApp, LinkedIn, Facebook, X) e íconos. Las direcciones van completas:
+    esas redes no resuelven rutas relativas. Requiere `page`, `site`, `v` y `root`. #}
+{%- set home = site ~ ("" if c.lang == "es" else c.lang ~ "/") %}
+{%- set image = site ~ "compartir.jpg?v=" ~ v["compartir.jpg"] %}
+<link rel="canonical" href="{{ page|url(home) }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ c.brand }}">
+<meta property="og:locale" content="{{ 'es_GT' if c.lang == 'es' else 'en_US' }}">
+<meta property="og:url" content="{{ page|url(home) }}">
+<meta property="og:title" content="{{ c.titles[page] }} · {{ c.brand }}">
+<meta property="og:description" content="{{ c.home.h1 }}">
+<meta property="og:image" content="{{ image }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ c.brand }} · {{ c.legal }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ root }}icono.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="{{ root }}icono.png">
+

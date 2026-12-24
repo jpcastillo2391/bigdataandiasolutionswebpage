@@ -9,9 +9,7 @@
 if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);</script>
 <title>{{ c.titles[page] }} · {{ c.brand }}</title>
 <meta name="description" content="{{ c.desc }}">
-<meta property="og:title" content="{{ c.brand }}">
-<meta property="og:description" content="{{ c.desc }}">
-<meta property="og:image" content="{{ root }}hero.jpg">
+{% include "compartir.html" %}
 <link rel="alternate" hreflang="{{ 'en' if c.lang == 'es' else 'es' }}" href="{{ page|url(alt) }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">

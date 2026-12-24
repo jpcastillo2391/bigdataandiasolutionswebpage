@@ -19,6 +19,8 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
+# Dirección pública del sitio, con / final. Al pasar a un dominio propio se cambia solo aquí.
+SITE_URL = "https://jpcastillo2391.github.io/bigdataandiasolutionswebpage/"
 PAGES = ("index", "servicios", "pronosticos", "ia-generativa", "arquitectura", "proyectos", "casos", "nosotros", "contacto")
 # Páginas que cambiaron de nombre: (destino, {ancla vieja: destino}). Conservan vivos los enlaces ya compartidos.
 MOVED = {"ia": ("pronosticos", {}), "demo": ("pronosticos", {"#asistente": "ia-generativa#asistente"})}
@@ -62,9 +64,9 @@ def serve(port: int = 8000) -> None:
 
 
 def asset_versions() -> dict[str, str]:
-    """Hash corto por archivo CSS/JS: el navegador descarga la versión nueva tras cada cambio."""
+    """Hash corto por archivo: navegadores y redes sociales descargan la versión nueva tras cada cambio."""
     return {f.name: hashlib.sha256(f.read_bytes()).hexdigest()[:10]
-            for f in (ROOT / "static").iterdir() if f.suffix in {".css", ".js"}}
+            for f in (ROOT / "static").iterdir() if f.suffix in {".css", ".js", ".jpg"}}
 
 
 def build() -> None:
@@ -74,7 +76,7 @@ def build() -> None:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True, undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True)
     env.filters["url"] = page_url
-    shared = {"waves": waves_svg(), "year": dt.date.today().year, "v": asset_versions()}
+    shared = {"waves": waves_svg(), "year": dt.date.today().year, "v": asset_versions(), "site": SITE_URL}
     for lang, sub in LANGS.items():
         content = json.loads((ROOT / "content" / f"{lang}.json").read_text(encoding="utf-8"))
         out_dir = DIST / sub
@@ -85,7 +87,7 @@ def build() -> None:
             html = env.get_template(f"{page}.html").render(c=content, page=page, root=root, alt=alt, **shared)
             (out_dir / f"{page}.html").write_text(html, encoding="utf-8")
         for page, (to, anchors) in MOVED.items():
-            html = env.get_template("movida.html").render(c=content, to=to, anchors=anchors)
+            html = env.get_template("movida.html").render(c=content, to=to, anchors=anchors, root=root, **shared)
             (out_dir / f"{page}.html").write_text(html, encoding="utf-8")
     print(f"OK -> {DIST}")
 
