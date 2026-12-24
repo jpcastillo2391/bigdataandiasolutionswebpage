@@ -1,4 +1,4 @@
-{%- set WA_SVG -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>{%- endset -%}
+{%- from "macros.html" import WA_SVG, BOT_SVG, chat -%}
 <!doctype html>
 <html lang="{{ c.lang }}">
 <head>
@@ -137,6 +137,13 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
   <div><button class="btn btn-p btn-sm" type="button">{{ c.visit.yes }}</button><button class="btn btn-o btn-sm" type="button">{{ c.visit.no }}</button></div>
 </section>
 <a class="wa-float" data-wa aria-label="WhatsApp">{{ WA_SVG|safe }}</a>
+{#- Asistente flotante. En IA generativa el chat ya está en la página: el botón solo lleva hasta él. #}
+{% if page == 'ia-generativa' %}
+<a class="bot-float" href="#asistente" aria-label="{{ c.bot.open }}">{{ BOT_SVG|safe }}</a>
+{% else %}
+<button class="bot-float" type="button" aria-expanded="false" aria-controls="asistente" aria-label="{{ c.bot.open }}">{{ BOT_SVG|safe }}</button>
+{{ chat(c, floating=true) }}
+{% endif %}
 {% if page != 'contacto' %}
 {#- Solo móvil: contacto siempre a un toque. En Contacto se omite para no tapar el formulario. #}
 <nav class="mbar" aria-label="{{ c.nav.contacto }}">
@@ -150,6 +157,7 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
 <script src="{{ root }}sesion.js?v={{ v["sesion.js"] }}"></script>
 <script src="{{ root }}visitas.js?v={{ v["visitas.js"] }}"></script>
 <script src="{{ root }}actividad.js?v={{ v["actividad.js"] }}"></script>
+<script src="{{ root }}asistente.js?v={{ v["asistente.js"] }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

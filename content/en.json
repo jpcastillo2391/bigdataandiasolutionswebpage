@@ -341,6 +341,11 @@
   }
  ],
  "bot": {
+  "open": "Open the AI assistant",
+  "close": "Close the assistant",
+  "human": "Talk to a person on WhatsApp",
+  "wa": "Hi, I was using the assistant on your website and would like to talk to a person.",
+  "wa_q": "My question",
   "h": "AI assistant",
   "note": "Demo with predefined answers. In a real project we connect it to an LLM with your company's documents.",
   "note_ai": "Real AI: an open model that answers from our documents. It can make mistakes; please don't type confidential data.",

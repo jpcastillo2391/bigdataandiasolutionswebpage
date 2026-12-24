@@ -341,6 +341,11 @@
   }
  ],
  "bot": {
+  "open": "Abrir el asistente de IA",
+  "close": "Cerrar el asistente",
+  "human": "Hable con una persona por WhatsApp",
+  "wa": "Hola, vengo del asistente de su página web y quiero hablar con una persona.",
+  "wa_q": "Mi consulta",
   "h": "Asistente de IA",
   "note": "Demo con respuestas predefinidas. En un proyecto real lo conectamos a un LLM con los documentos de su empresa.",
   "note_ai": "IA real: un modelo abierto que responde con nuestros documentos. Puede equivocarse; no escriba datos confidenciales.",
