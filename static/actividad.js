@@ -103,7 +103,7 @@ if (Visit.enabled) {
     analytics(name, params);
     if (name === 'whatsapp_click') count('whatsapp');
     else if (/^(ia_lab|arq)_/.test(name)) count('laboratorio');
-    else if (name.startsWith('demo_')) count('demo');
+    else if (name === 'asistente_pregunta') count('demo');
     else if (name === 'generate_lead') {
       if (params.method === 'form' || params.method === 'whatsapp') sent();
       else count('agenda'); // booking o calendly

@@ -14,7 +14,11 @@ window.startAnalytics = () => {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag('js', new Date());
-  gtag('config', SITE.gaId);
+  // `content_group` junta español e inglés; el evento por pestaña (ver_nosotros, ver_ia_generativa…) lleva el nombre
+  // propio porque Analytics no muestra los parámetros en sus informes sin configurarlos antes.
+  const page = body.dataset.page;
+  gtag('config', SITE.gaId, {content_group: page});
+  gtag('event', `ver_${page.replaceAll('-', '_')}`);
 };
 
 // ---------- Banner fijo que se compacta y se desvanece ----------

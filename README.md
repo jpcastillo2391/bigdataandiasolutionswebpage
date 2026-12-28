@@ -248,8 +248,12 @@ Eventos que envía el sitio:
 | `whatsapp_click` | Clic en cualquier botón de WhatsApp |
 | `login` | Inicio de sesión con Google |
 | `newsletter_signup` | Suscripción al newsletter |
-| `ia_lab_*` / `arq_*` / `demo_bot_question` | Uso del tablero de pronóstico, del recorrido de arquitectura y del chat |
-| `bot_open` | Se abrió la ventana flotante del asistente |
+| `ver_inicio`, `ver_servicios`, `ver_pronosticos`, `ver_ia_generativa`, `ver_arquitectura`, `ver_proyectos`, `ver_casos`, `ver_nosotros`, `ver_contacto` | Entrada a cada pestaña, en español o inglés |
+| `asistente_abrir` | Se abrió la ventana flotante del asistente |
+| `asistente_pregunta` | Le preguntaron algo al asistente (`origen`: `escrita` o `sugerida`). No se envía el texto |
+| `ia_lab_*` / `arq_*` | Uso del tablero de pronóstico y del recorrido de arquitectura |
+
+**Dónde verlos:** en **Informes → Tiempo real** al momento; en **Interacción → Eventos** y **Páginas y pantallas** tras 24 a 48 horas. En ese último, elija la dimensión **Grupo de contenido** para comparar pestañas y su tiempo de interacción medio con los dos idiomas juntos.
 
 En GA4 marque `generate_lead` como **evento clave** para medir conversiones.
 
