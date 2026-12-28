@@ -60,14 +60,14 @@ async function live(question) {
 }
 
 let waiting = false;
-async function ask(question) {
+async function ask(question, origen = 'escrita') {
   question = question.trim();
   if (!question || waiting) return;
   waiting = send.disabled = true;
   add('me', question);
   handoff(question);
   const el = add('bot typing', '…');
-  track('demo_bot_question');
+  track('asistente_pregunta', {origen, pagina: document.body.dataset.page}); // nunca el texto: puede traer datos personales
   let reply;
   try { reply = await (url ? live(question) : canned(question)); }
   catch (err) { console.error('Asistente:', err); reply = {error: B.down}; }
@@ -85,7 +85,7 @@ for (const {role, content, sources} of history) cite(add(role === 'user' ? 'me' 
 const lastQuestion = history.findLast(m => m.role === 'user');
 if (lastQuestion) handoff(lastQuestion.content);
 // Sugerencias en una sola fila desplazable: no le quitan alto a la conversación.
-chips.append(...B.chips.map(text => Object.assign(document.createElement('button'), {type: 'button', textContent: text, onclick: () => ask(text)})));
+chips.append(...B.chips.map(text => Object.assign(document.createElement('button'), {type: 'button', textContent: text, onclick: () => ask(text, 'sugerida')})));
 form.addEventListener('submit', e => { e.preventDefault(); if (waiting) return; ask(input.value); input.value = ''; });
 
 // ---------- Botón flotante ----------
@@ -98,7 +98,7 @@ if (chat.classList.contains('chat-float')) {
     bottom();
     // En pantallas táctiles el foco abriría el teclado y taparía la conversación.
     if (matchMedia('(hover: hover)').matches) input.focus();
-    track('bot_open', {page: location.pathname});
+    track('asistente_abrir', {pagina: document.body.dataset.page});
   };
   launcher.addEventListener('click', () => setOpen(true));
   chat.querySelector('.chat-x').addEventListener('click', () => setOpen(false));
