@@ -1,10 +1,11 @@
 // Asistente con IA de la web: un modelo abierto en Workers AI que responde con los documentos del panel.
 //
 //   POST /chat               público  {messages: [{role, content}], lang} -> {answer, sources}
-//   GET  /                   panel para subir documentos y escribir instrucciones
+//   GET  /                   panel para subir documentos, escribir instrucciones y leer lo que preguntan
 //   /api/*                   panel; requiere la clave (Authorization: Bearer …)
 //
-// En KV: `vec:<id>` vectores (metadatos: nombre, fragmentos, fecha) · `txt:<id>` textos · `instrucciones`.
+// En KV: `vec:<id>` vectores (metadatos: nombre, fragmentos, fecha) · `txt:<id>` textos · `instrucciones`
+// · `preg:<orden>:<id>` lo que preguntan los visitantes: {date, question, answer, sources, lang}.
 // El plan gratis da 10 ms de CPU por solicitud, por eso el panel divide el documento y lo envía por lotes.
 import panel from './panel.html';
 import {quantize, topK} from './busqueda.js';
@@ -14,6 +15,7 @@ const EMBEDDINGS = '@cf/baai/bge-m3';
 const MAX_QUESTION = 600, MAX_TURNS = 6, PASSAGES = 5;
 const MAX_BATCH = 16, MAX_CHUNK = 2000, MAX_FILE = 10e6, MAX_INSTRUCTIONS = 4000;
 const MIN_PASSWORD = 12;
+const QUESTIONS_PAGE = 30, QUESTION_TTL = 365 * 24 * 3600; // segundos: se borran solas al año
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -70,21 +72,47 @@ function citeSources(text, passages) {
   return {answer, sources: [...sources]};
 }
 
-async function chat(request, env) {
+/** Guarda la pregunta sin IP ni otro dato del visitante. Un fallo al guardar no afecta la respuesta. */
+async function saveQuestion(env, record) {
+  const now = Date.now();
+  // KV lista en orden alfabético: con la fecha invertida, lo más reciente sale primero.
+  const key = `preg:${String(1e13 - now).padStart(13, '0')}:${crypto.randomUUID()}`;
+  try {
+    await env.KV.put(key, JSON.stringify({date: new Date(now).toISOString(), ...record}), {expirationTtl: QUESTION_TTL});
+  } catch (err) { console.error('Guardar pregunta:', err); }
+}
+
+async function chat(request, env, ctx) {
   const {success} = await env.LIMITE_CHAT.limit({key: clientIp(request)});
   check(success, 429, 'Demasiadas preguntas seguidas');
   const input = await body(request);
   const turns = readConversation(input);
+  // Solo lo que llega desde la web; las pruebas del panel no se guardan.
+  const save = reply => {
+    if (fromSite(request, env)) ctx.waitUntil(saveQuestion(env, {question: turns.at(-1).content, lang: input.lang === 'en' ? 'en' : 'es', ...reply}));
+  };
+  let reply;
+  try {
+    reply = await answer(env, turns, input.lang);
+  } catch (err) {
+    save({answer: '', sources: []}); // sin respuesta también interesa: es un cliente que se quedó esperando
+    throw err;
+  }
+  save(reply);
+  return Response.json(reply);
+}
+
+async function answer(env, turns, lang) {
   const [passages, instructions] = await Promise.all([findPassages(env, turns), env.KV.get('instrucciones')]);
   const result = await env.AI.run(env.MODELO, {
-    messages: [{role: 'system', content: systemPrompt({instructions, passages, lang: input.lang})}, ...turns],
+    messages: [{role: 'system', content: systemPrompt({instructions, passages, lang})}, ...turns],
     max_completion_tokens: 500,
     temperature: 0.2,
     chat_template_kwargs: {enable_thinking: false}, // sin razonamiento previo: más rápido y gasta menos cuota
   });
   const text = result.choices?.[0]?.message?.content;
   check(text, 502, 'El modelo no respondió');
-  return Response.json(citeSources(text, passages));
+  return citeSources(text, passages);
 }
 
 // ---------- Panel ----------
@@ -142,12 +170,25 @@ const api = {
     await Promise.all([env.KV.delete(`vec:${id}`), env.KV.delete(`txt:${id}`)]);
     return Response.json({ok: true});
   },
+  // De la más reciente a la más antigua, por páginas.
+  async 'GET /api/preguntas'(request, env) {
+    const cursor = new URL(request.url).searchParams.get('cursor');
+    const page = await env.KV.list({prefix: 'preg:', limit: QUESTIONS_PAGE, cursor});
+    const items = await Promise.all(page.keys.map(async ({name}) => ({id: name, ...await env.KV.get(name, 'json')})));
+    return Response.json({items: items.filter(q => q.question), cursor: page.list_complete ? null : page.cursor});
+  },
+  async 'DELETE /api/preguntas'(request, env) {
+    const id = new URL(request.url).searchParams.get('id');
+    check(id?.startsWith('preg:'), 400, 'Falta la pregunta');
+    await env.KV.delete(id);
+    return Response.json({ok: true});
+  },
 };
 
 // ---------- Rutas ----------
-async function route(request, env) {
+async function route(request, env, ctx) {
   const key = `${request.method} ${new URL(request.url).pathname}`;
-  if (key === 'POST /chat') return chat(request, env);
+  if (key === 'POST /chat') return chat(request, env, ctx);
   if (key === 'GET /') {
     return new Response(panel, {headers: {
       'Content-Type': 'text/html; charset=utf-8',
@@ -160,20 +201,20 @@ async function route(request, env) {
   return api[key](request, env);
 }
 
+const fromSite = (request, env) => env.ORIGENES.split(',').some(o => o.trim() === request.headers.get('Origin'));
+
 function corsHeaders(request, env) {
-  const origin = request.headers.get('Origin');
-  const allowed = env.ORIGENES.split(',').map(o => o.trim());
-  if (new URL(request.url).pathname !== '/chat' || !allowed.includes(origin)) return {Vary: 'Origin'};
-  return {'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin'};
+  if (new URL(request.url).pathname !== '/chat' || !fromSite(request, env)) return {Vary: 'Origin'};
+  return {'Access-Control-Allow-Origin': request.headers.get('Origin'), 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin'};
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const cors = corsHeaders(request, env);
     if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers: cors});
     let response;
     try {
-      response = await route(request, env);
+      response = await route(request, env, ctx);
     } catch (err) {
       if (!(err instanceof HttpError)) console.error(err);
       // Lo inesperado suele ser la cuota diaria agotada; el detalle queda en los registros de Cloudflare.

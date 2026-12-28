@@ -348,7 +348,7 @@
   "wa_q": "Mi consulta",
   "h": "Asistente de IA",
   "note": "Demo con respuestas predefinidas. En un proyecto real lo conectamos a un LLM con los documentos de su empresa.",
-  "note_ai": "Asistente propio: funciona en nuestra nube de Cloudflare y responde con nuestros documentos. No es ChatGPT ni otro chat comercial. Puede equivocarse; no escriba datos confidenciales.",
+  "note_ai": "Asistente propio: funciona en nuestra nube de Cloudflare y responde con nuestros documentos. No es ChatGPT ni otro chat comercial. Puede equivocarse. Guardamos lo que pregunta para atenderle mejor; no escriba datos confidenciales.",
   "source": "Fuente",
   "busy": "Recibimos muchas preguntas seguidas. Espere un minuto e intente de nuevo.",
   "down": "El asistente no está disponible en este momento. Escríbanos desde la pestaña Contacto o por WhatsApp y le respondemos.",
@@ -640,7 +640,7 @@
   "open": "Privacidad",
   "ask": "¿Acepta cookies? Las usamos para darle seguimiento.",
   "more": "Qué guardamos",
-  "p": "Guardamos su IP, ubicación aproximada, dispositivo y actividad en este sitio para conocer qué le interesa y dar seguimiento a su cotización. Si rechaza, dejamos de registrarlo en este navegador.",
+  "p": "Guardamos su IP, ubicación aproximada, dispositivo y actividad en este sitio para conocer qué le interesa y dar seguimiento a su cotización. Si rechaza, dejamos de registrarlo en este navegador. Lo que pregunta al asistente de IA se guarda aparte, sin su IP, hasta por un año.",
   "yes": "Aceptar",
   "no": "Rechazar"
  },
