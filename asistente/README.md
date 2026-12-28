@@ -20,6 +20,7 @@ Abra la dirección del Worker y entre con la clave:
 
 - **Documentos:** PDF con texto, Word, Excel, TXT, Markdown o CSV, o texto escrito ahí mismo.
 - **Instrucciones:** tono, qué ofrecer y qué no responder.
+- **Lo que preguntan:** cada pregunta de los visitantes con su fecha y la respuesta. No se guarda la IP, las pruebas del panel no cuentan y se borran solas al año (`QUESTION_TTL`, en `src/index.js`).
 - **Probar:** pregunte antes de que lo haga un cliente.
 
 Los servicios, la forma de trabajo y las preguntas frecuentes de la web ya los conoce (`content/es.json`).
@@ -29,6 +30,7 @@ Los servicios, la forma de trabajo y las preguntas frecuentes de la web ya los c
 ## Límites
 
 - 10,000 neuronas gratis al día. Una pregunta gasta unas 35 (estimado con los precios publicados), es decir, unas 250 preguntas diarias. En el plan gratis, al agotarse falla hasta las 00:00 UTC y no cobra.
+- El plan gratis de KV guarda 1,000 preguntas al día; si se pasa, el chat sigue respondiendo.
 - 10 preguntas por minuto por IP y 600 fragmentos por documento.
 - Para usar un dominio propio, agréguelo en `ORIGENES`, en `wrangler.jsonc`.
 

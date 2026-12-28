@@ -21,6 +21,7 @@ button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:2px solid var(--vio);outline-offset:2px}
 ul{list-style:none;margin:0;padding:0}
 li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+li>div{min-width:0}li details{margin-top:4px}li details p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}summary{cursor:pointer;color:var(--mute);font-size:14px}
 li b{overflow-wrap:anywhere}li small{display:block;color:var(--mute)}
 [role=status]{min-height:1.5em;margin:0;color:var(--ink)}
 .bad{color:#ff7d90!important}
@@ -34,6 +35,13 @@ li b{overflow-wrap:anywhere}li small{display:block;color:var(--mute)}
     <button>Entrar</button>
   </form>
   <div id="app" hidden style="display:grid;gap:20px">
+    <section>
+      <h2>Lo que preguntan</h2>
+      <p>Preguntas de los visitantes, de la más reciente a la más antigua. Tardan hasta un minuto en aparecer y se borran solas al año.</p>
+      <ul id="asked"></ul>
+      <p id="none" hidden>Todavía no hay preguntas.</p>
+      <button type="button" id="more" hidden>Ver más</button>
+    </section>
     <section>
       <h2>Documentos</h2>
       <p>El asistente responde con esto a cualquier visitante de la web: no suba nada confidencial. Los cambios tardan hasta un minuto.</p>
@@ -130,19 +138,42 @@ async function readFile(file) {
   return (await (await call('/api/convertir', {method: 'POST', body: form})).json()).text;
 }
 
-function addDoc({id, name, chunks, date}) {
+// Fila con botón de borrar. `label` es lo que lee el lector de pantalla.
+function addRow(list, path, label, done, ...content) {
   const li = document.createElement('li'), info = document.createElement('div'), del = document.createElement('button');
-  info.append(Object.assign(document.createElement('b'), {textContent: name}),
-    Object.assign(document.createElement('small'), {textContent: `${chunks} fragmentos · ${new Date(date).toLocaleDateString('es-GT')}`}));
+  info.append(...content);
   Object.assign(del, {type: 'button', className: 'del', textContent: 'Borrar'});
-  del.setAttribute('aria-label', `Borrar ${name}`);
+  del.setAttribute('aria-label', `Borrar ${label}`);
   del.addEventListener('click', () => run(del, async () => {
-    await call(`/api/documentos?id=${encodeURIComponent(id)}`, {method: 'DELETE'});
+    await call(path, {method: 'DELETE'});
     li.remove();
-    say(`${name} borrado.`);
+    say(done);
   }));
   li.append(info, del);
-  $('docs').append(li);
+  $(list).append(li);
+}
+const el = (tag, textContent) => Object.assign(document.createElement(tag), {textContent});
+
+function addDoc({id, name, chunks, date}) {
+  addRow('docs', `/api/documentos?id=${encodeURIComponent(id)}`, name, `${name} borrado.`, el('b', name), el('small', `${chunks} fragmentos · ${new Date(date).toLocaleDateString('es-GT')}`));
+}
+
+function addQuestion({id, date, question, answer, sources, lang}) {
+  const when = new Date(date).toLocaleString('es-GT', {dateStyle: 'medium', timeStyle: 'short'});
+  const reply = document.createElement('details');
+  reply.append(el('summary', 'Ver respuesta'), el('p', answer + (sources.length ? `\n\nFuente: ${sources.join(', ')}` : '')));
+  addRow('asked', `/api/preguntas?id=${encodeURIComponent(id)}`, `la pregunta: ${question}`, 'Pregunta borrada.',
+    el('b', question), el('small', `${when}${lang === 'en' ? ' · en inglés' : ''}`),
+    answer ? reply : Object.assign(el('small', 'Sin respuesta: la IA no estaba disponible.'), {className: 'bad'}));
+}
+
+let cursor = '';
+async function loadQuestions() {
+  const page = await (await call(`/api/preguntas${cursor && `?cursor=${encodeURIComponent(cursor)}`}`)).json();
+  page.items.forEach(addQuestion);
+  cursor = page.cursor || '';
+  $('more').hidden = !cursor;
+  $('none').hidden = $('asked').childElementCount > 0;
 }
 
 async function run(button, task) {
@@ -161,7 +192,11 @@ async function enter() {
   $('instructions').value = state.instructions;
   $('model').textContent = `Modelo: ${state.model}`;
   say('');
+  cursor = '';
+  $('asked').replaceChildren();
+  await loadQuestions().catch(err => say(err.message, true)); // el resto del panel sirve aunque esto falle
 }
+$('more').addEventListener('click', () => run($('more'), loadQuestions));
 
 onSubmit('login', () => { key = $('key').value; return enter(); });
 onSubmit('upload', async () => {

@@ -348,7 +348,7 @@
   "wa_q": "My question",
   "h": "AI assistant",
   "note": "Demo with predefined answers. In a real project we connect it to an LLM with your company's documents.",
-  "note_ai": "Our own assistant: it runs in our Cloudflare cloud and answers from our documents. It isn't ChatGPT or another commercial chatbot. It can make mistakes; please don't type confidential data.",
+  "note_ai": "Our own assistant: it runs in our Cloudflare cloud and answers from our documents. It isn't ChatGPT or another commercial chatbot. It can make mistakes. We save what you ask so we can serve you better; please don't type confidential data.",
   "source": "Source",
   "busy": "Too many questions in a row. Please wait a minute and try again.",
   "down": "The assistant isn't available right now. Write to us from the Contact tab or on WhatsApp and we'll get back to you.",
@@ -637,7 +637,7 @@
   "open": "Privacy",
   "ask": "Do you accept cookies? We use them to follow up with you.",
   "more": "What we store",
-  "p": "We store your IP address, approximate location, device and activity on this site to learn what interests you and to follow up on your quote. If you decline, we stop recording you in this browser.",
+  "p": "We store your IP address, approximate location, device and activity on this site to learn what interests you and to follow up on your quote. If you decline, we stop recording you in this browser. What you ask the AI assistant is stored separately, without your IP address, for up to a year.",
   "yes": "Accept",
   "no": "Decline"
  },
