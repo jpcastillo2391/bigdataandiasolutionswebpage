@@ -22,12 +22,12 @@ if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.p
 <header class="top">
   <div class="banner">
     <img src="{{ root }}hero.jpg" alt="{{ c.brand }} · {{ c.legal }}">
-    <a class="mark" href="./" aria-label="{{ c.nav.index }}"><span>BIG DATA &amp; IA SOLUTIONS</span></a>
+    <a class="mark" href="./" aria-label="{{ c.nav.index }}"><span>BIG DATA &amp; AI SOLUTIONS</span></a>
   </div>
   <div class="tabs">
     {#- Móvil: botón hamburguesa + marca; el menú se despliega como panel (site.js). #}
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{ c.menu.open }}" data-open="{{ c.menu.open }}" data-close="{{ c.menu.close }}"><span></span><span></span><span></span></button>
-    <a class="tabs-brand" href="./"><span>BIG DATA &amp; IA</span></a>
+    <a class="tabs-brand" href="./"><span>BIG DATA &amp; AI</span></a>
     <nav class="list" id="menu" aria-label="{{ c.menu.label }}">
       {%- set section = 'proyectos' if page == 'casos' else page %}
       {%- for k, v in c.nav.items() %}

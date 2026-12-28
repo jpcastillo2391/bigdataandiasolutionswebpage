@@ -1,6 +1,6 @@
 {
  "lang": "en",
- "brand": "Big Data & IA Solutions",
+ "brand": "Big Data & AI Solutions",
  "legal": "Soluciones de Inteligencia y Datos Avanzados, S.A.",
  "switch": "Español",
  "nav": {
@@ -348,11 +348,11 @@
   "wa_q": "My question",
   "h": "AI assistant",
   "note": "Demo with predefined answers. In a real project we connect it to an LLM with your company's documents.",
-  "note_ai": "Real AI: an open model that answers from our documents. It can make mistakes; please don't type confidential data.",
+  "note_ai": "Our own assistant: it runs in our Cloudflare cloud and answers from our documents. It isn't ChatGPT or another commercial chatbot. It can make mistakes; please don't type confidential data.",
   "source": "Source",
   "busy": "Too many questions in a row. Please wait a minute and try again.",
   "down": "The assistant isn't available right now. Write to us from the Contact tab or on WhatsApp and we'll get back to you.",
-  "hello": "Hi, I'm the Big Data & IA Solutions assistant. Ask me about services, timelines, costs or how to get started.",
+  "hello": "Hi, I'm the Big Data & AI Solutions assistant. Ask me about services, timelines, costs or how to get started.",
   "ph": "Type your question…",
   "send": "Send",
   "chips": [
@@ -616,7 +616,7 @@
     "when": "Start",
     "verified": "Email verified with Google"
    },
-   "autoresponse": "Hi {name}, thank you for reaching out. We received your quote request and someone from our team will contact you shortly. Best regards, Big Data & IA Solutions."
+   "autoresponse": "Hi {name}, thank you for reaching out. We received your quote request and someone from our team will contact you shortly. Best regards, Big Data & AI Solutions."
   }
  },
  "news": {
